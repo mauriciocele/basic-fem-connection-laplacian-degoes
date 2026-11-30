@@ -1,5 +1,16 @@
-% the triangle of Worked example 1 laid out in the plane from its three lengths
+% the reference triangle and its image under M: the triangle of Worked example 1 in the plane, from its three lengths
 \begin{tikzpicture}[scale=1.7]
+  % the reference triangle
+  \begin{scope}[shift={(-2.1,0)}]
+    \filldraw[draw=black!70, fill=black!5, line width=0.6pt] (0,0) -- (1,0) -- (0,1) -- cycle;
+    \draw[gray!60, -{Stealth[length=2mm]}] (-0.15,0) -- (1.3,0) node[right] {$\xi_1$};
+    \draw[gray!60, -{Stealth[length=2mm]}] (0,-0.15) -- (0,1.3) node[above] {$\xi_2$};
+    \fill (0,0) circle (1.1pt) node[below left] {$\hat P_1$};
+    \fill (1,0) circle (1.1pt) node[below] {$\hat P_2$};
+    \fill (0,1) circle (1.1pt) node[left] {$\hat P_3$};
+  \end{scope}
+  \draw[-{Stealth[length=2.5mm]}, line width=0.7pt] (-0.9,1.2) to[bend left=20] node[above] {$M$} (-0.2,1.2);
+  % the layout
   \filldraw[draw=blue!60!black, fill=blue!10, line width=0.6pt] (0,0) -- (2,0) -- (0,1.4142) -- cycle;
   \draw[gray!60, -{Stealth[length=2mm]}] (-0.2,0) -- (2.45,0) node[right] {$t_f$};
   \draw[gray!60, -{Stealth[length=2mm]}] (0,-0.2) -- (0,1.75);
@@ -13,5 +24,6 @@
   \node[red!70!black, font=\scriptsize] at (45:0.4) {$\alpha_1$};
   \draw[red!70!black] (1.72,0) arc (180:144.74:0.28);
   \node[red!70!black, font=\scriptsize] at (1.5,0.11) {$\alpha_2$};
-  \node[font=\scriptsize, align=left, anchor=north west] at (0.15,-0.32) {$\bar x_1 = (0, 0)$, $\bar x_2 = (\ell_{12}, 0)$,\\ $\bar x_3 = \ell_{13} (\cos\alpha_1, \sin\alpha_1)$};
+  \node[font=\scriptsize, anchor=north] at (1,-0.3) {$\bar x_2 = (m_{11}, 0)$, \ $\bar x_3 = (m_{12}, m_{22})$};
+  \node[font=\scriptsize, anchor=north] at (-1.6,-0.3) {$\bar x_a = M\hat P_a$};
 \end{tikzpicture}

@@ -201,15 +201,15 @@ static Eigen::VectorXcd solve(Mesh& mesh, const intrinsic::Geometry& G, double d
 	std::vector<double> mass(n, 0.0);
 	std::map<std::pair<int, int>, Complex> A;
 	for (Face& f : mesh.getFaces()) {
-		Vertex* v[3];
-		Edge* h[3];
+		Vertex* v[3]; Edge* h[3];
 		intrinsic::faceCorners(f, v, h);
 		const intrinsic::FaceGeometry& g = G.faces[f.ID];
+		const double area = 0.5 * g.M.determinant(); const Eigen::Matrix2d MinvT = g.M.inverse().transpose();
 		for (int a = 0; a < 3; ++a) {
-			mass[v[a]->ID] += g.area / 3.0;
+			mass[v[a]->ID] += area / 3.0;
 			for (int b = 0; b < 3; ++b) {
 				const Complex transport = a == b ? Complex(1.0) : g.rho[b] * std::conj(g.rho[a]);
-				A[{ v[a]->ID, v[b]->ID }] += dt * g.area * g.grad[a].dot(g.grad[b]) * transport;
+				A[{ v[a]->ID, v[b]->ID }] += dt * area * (MinvT * intrinsic::refGrad[a]).dot(MinvT * intrinsic::refGrad[b]) * transport;
 			}
 		}
 	}
@@ -647,9 +647,9 @@ static void workedExamplesIntrinsic(const std::string& dir) {
 		printf("  Gram matrix from lengths: [%g %g; %g %g]\n", l12 * l12, 0.5 * (l12 * l12 + l13 * l13 - l23 * l23),
 		       0.5 * (l12 * l12 + l13 * l13 - l23 * l23), l13 * l13);
 		intrinsic::layOut(g);
-		printf("  Heron: area = %.6f; angles %.4f %.4f %.4f degrees\n", g.area, g.angle[0] * 180 / M_PI,
-		       g.angle[1] * 180 / M_PI, g.angle[2] * 180 / M_PI);
-		printf("  layout: (%g, %g), (%g, %g), (%.6f, %.6f)\n", g.x[0].x(), g.x[0].y(), g.x[1].x(), g.x[1].y(), g.x[2].x(), g.x[2].y());
+		printf("  M = [%.6f %.6f; %g %.6f]; area = det(M) / 2 = %.6f\n", g.M(0, 0), g.M(0, 1), g.M(1, 0), g.M(1, 1), g.area);
+		printf("  angles %.4f %.4f %.4f degrees\n", g.angle[0] * 180 / M_PI, g.angle[1] * 180 / M_PI, g.angle[2] * 180 / M_PI);
+		printf("  M * reference vertices: (%g, %g), (%g, %g), (%.6f, %.6f)\n", g.x[0].x(), g.x[0].y(), g.x[1].x(), g.x[1].y(), g.x[2].x(), g.x[2].y());
 		for (int a = 0; a < 3; ++a) printf("  grad phi_%d = (%.6f, %.6f), |grad|^2 = %.6f\n", a + 1, g.grad[a].x(), g.grad[a].y(),
 		                                   g.grad[a].squaredNorm());
 		printf("  stiffness A grad phi_a . grad phi_b:\n");

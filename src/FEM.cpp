@@ -930,13 +930,20 @@ void DestroyWindow()
 
 /**
  * Part III in the matrix form of Part I: the element of AssembleStiffnessElementEmbedded2 with its three ingredients
- * taken from the edge lengths alone (IntrinsicConnection.h). The gradients are the 2D gradients of the layout
- * (eq. intrinsic_gradient), the area is Heron's, and the vertex-to-face rotation R_a is the 2x2 matrix of the corner
- * connection e^{T rho_a^f} (eq. intrinsic_rho). The block (a, b) is A_f (grad phi_a . grad phi_b) R_a^T R_b, the real
- * form of the complex entry A_f (grad phi_a . grad phi_b) e^{T (rho_b - rho_a)} (eq. intrinsic_element).
+ * taken from the edge lengths alone (IntrinsicConnection.h). Part I maps the reference triangle into space with the
+ * 3x2 matrix B; here the 2x2 matrix M of the face maps it into the plane of the face (eq. face_map). The area is
+ * det(M) / 2 (eq. face_area), the gradients are M^{-T} times the reference gradients (eq. intrinsic_gradient), and
+ * the vertex-to-face rotation R_a is the 2x2 matrix of the corner connection e^{T rho_a^f} (eq. intrinsic_rho).
+ * The block (a, b) is A_f (grad phi_a . grad phi_b) R_a^T R_b (eq. intrinsic_element).
  */
 Matrix66d AssembleStiffnessElementIntrinsic(const Face& face, const intrinsic::Geometry& G) {
 	const intrinsic::FaceGeometry& g = G.faces[face.ID];
+	const Eigen::Matrix2d& M = g.M;
+	const Eigen::Matrix2d MinvT = M.inverse().transpose();
+	const double faceArea = 0.5 * M.determinant();
+	//grad N_a = M^-T (-1, -1), M^-T (1, 0), M^-T (0, 1)
+	Eigen::Vector2d gradN[3];
+	for (int a = 0; a < 3; ++a) gradN[a] = MinvT * intrinsic::refGrad[a];
 	Eigen::Matrix2d R[3];
 	for (int a = 0; a < 3; ++a) {
 		const double c = g.rho[a].real(), s = g.rho[a].imag();
@@ -947,7 +954,7 @@ Matrix66d AssembleStiffnessElementIntrinsic(const Face& face, const intrinsic::G
 	elementMatrix.setZero();
 	for (int i = 0; i < 3; ++i) { // for each test function
 		for (int j = 0; j < 3; ++j) { // for each shape function
-			const double w = g.area * g.grad[i].dot(g.grad[j]);
+			const double w = faceArea * gradN[i].dot(gradN[j]);
 			if (i == j) elementMatrix.block<2,2>(i * 2, j * 2) = w * Eigen::Matrix2d::Identity();
 			else        elementMatrix.block<2,2>(i * 2, j * 2) = w * R[i].transpose() * R[j];
 		}

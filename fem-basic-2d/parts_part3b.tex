@@ -2,7 +2,7 @@
 \section{Stage 5, the Faces: Flat Charts Known Only by Their Edge Lengths}
 \label{section:int_triangle}
 
-\paragraph{What we want.} Stage 5 is the discretization: the mesh and the finite dimensional space. Stage 4 ended with three ingredients that Stage 5 must supply: the metric, the connection form and the changes of frame between charts. This section supplies the first two on each face. The chart of a face is the reference triangle, or the layout of the face in the plane, and its Jacobian is the same at every point of the face. We want to show two things. First, everything the finite element method needs from a face, other than the rotations at its corners, is a function of the three edge lengths, and we compute it from them. Second, in the chart of a face, with a constant frame, the connection form vanishes.
+\paragraph{What we want.} Stage 5 is the discretization: the mesh and the finite dimensional space. Stage 4 ended with three ingredients that Stage 5 must supply: the metric, the connection form and the changes of frame between charts. This section supplies the first two on each face. The chart of a face is the reference triangle, as in Part~\ref{part:matrix}, and its Jacobian is the same at every point of the face. Part~\ref{part:matrix} carried the reference triangle into space with the $3\times 2$ matrix $B$; here a $2\times 2$ matrix $M$, computed from the three lengths, carries it into a plane, and every quantity of the face is derived from $M$. We want to show two things. First, everything the finite element method needs from a face, other than the rotations at its corners, is a function of the three edge lengths, and we compute it from them. Second, in the chart of a face, with a constant frame, the connection form vanishes.
 
 \subsection{The metric of a face is its Gram matrix}
 
@@ -158,14 +158,128 @@ The area of a face, the gradients' inner products $\nabla\phi_a \cdot \nabla\phi
 \end{prop}
 So the matrix $B$, which Part~\ref{part:matrix} needed in order to find the gradients as vectors of space, was carrying more than the method uses: the method uses only $B^T B$. This settles item 1 of the list of Section~\ref{section:int_meaning}. For the triangle of Example~\ref{ex:triangle}, $G_f = \left(\begin{smallmatrix} 4 & 0 \\ 0 & 2\end{smallmatrix}\right)$, so $G_{11} = 4$, $G_{12} = 0$, $G_{22} = 2$ and $\det G_f = 4\cdot 2 - 0 = 8$. Step 5 gives $|\nabla\phi_2|^2 = \frac28 = \frac14$, $|\nabla\phi_3|^2 = \frac48 = \frac12$, $\nabla\phi_2 \cdot \nabla\phi_3 = \frac08 = 0$ and $|\nabla\phi_1|^2 = \frac{2 - 0 + 4}{8} = \frac68 = \frac34$, the numbers found there with the vectors of space.
 
-\subsection{Heron's formula and the angles}
+\subsection{A map from the reference triangle into a plane}
+\label{section:int_face_map}
 
-The program does not invert $G_f$. It uses two classical formulas that give the area and the angles directly from the lengths, and then draws the triangle in the plane (next subsection). With the half perimeter $\sigma = \frac12 (\ell_{12} + \ell_{13} + \ell_{23})$, \emph{Heron's formula} is
+\paragraph{What we want.} Proposition~\ref{prop:metric_only} says that the face is known, for the finite element method, by its metric $G_f$. Computing with $G_f$ directly has one inconvenience. The coordinates $\xi$ of the reference triangle are skewed on the face: the two unit steps $(1, 0)$ and $(0, 1)$ are carried to the edges $e_1$ and $e_2$, which have the lengths $\ell_{12}$ and $\ell_{13}$ and meet at the angle $\alpha_1$, not at a right angle. So every length, every angle and every gradient in these coordinates needs $G_f$ or its inverse, as in Step 4 above. Part~\ref{part:matrix} avoided this with the matrix $B$, which carries the reference triangle into space, where vectors are measured with the plain dot product. We do the same, with a plane instead of space: we look for a $2 \times 2$ matrix $M$ that carries the reference triangle onto a triangle of the plane $\R^2$ with the same three lengths as the face. Then $M$ takes the place of $B$ in every formula: the area, the gradients and the angles of the face all come from $M$, and since $M$ is square, it has an inverse.
+
+\paragraph{The condition on $M$.} Map the reference triangle with
+\begin{equation*}
+\bar F(\xi) = M\,\xi, \qquad \xi \in \hat K ,
+\end{equation*}
+and write $\bar x = M\xi$ for the points of the image, a triangle of the plane. A small step $d\xi$ of the reference triangle is carried to the step $M\,d\xi$ of the plane. The three lines of the paragraph \emph{Lengths and angles}, with $M$ in place of $B$, give its squared length,
+\begin{align*}
+|M\, d\xi|^2 &= (M\, d\xi)^T (M\, d\xi) && \text{($|v|^2 = v^Tv$ with $v = M\,d\xi$)} \\
+&= (d\xi^T M^T)(M\, d\xi) && \text{($(M\,d\xi)^T = d\xi^TM^T$)} \\
+&= d\xi^T (M^T M)\, d\xi && \text{(associativity),}
+\end{align*}
+and the same three lines with two steps give $(M\,d\xi)\cdot(M\,d\eta) = d\xi^T(M^TM)\,d\eta$. On the face, the same step $d\xi$ has the squared length $d\xi^T G_f\, d\xi$ and the inner products $d\xi^T G_f\, d\eta$. So the triangle of the plane measures every length and every angle exactly as the face does when
+\begin{equation}
+\label{eqn:face_map}
+\bar x = M\,\xi, \qquad M^T M = G_f .
+\end{equation}
+The matrix $B$ satisfies $B^TB = G_f$ too (by~(\ref{eqn:metric})), but it is $3 \times 2$ and needs the positions. The matrix $M$ is $2 \times 2$, and we shall compute it from $G_f$, that is, from the three lengths. Its two columns are two vectors of the plane with the same lengths and the same angle as the two edges $e_1$ and $e_2$ in space.
+
+In the coordinates $\bar x$ of the plane the metric is the identity: a step $d\bar x = M\,d\xi$ has the squared length $|d\bar x|^2 = d\bar x^T d\bar x$ in the plane, and the computation above shows that this equals $d\xi^T G_f\, d\xi$, its squared length on the face. So the coordinates $\bar x$ are \emph{orthonormal} on the face. In the language of Section~\ref{section:r3_displacement}, $\bar x$ is another chart of the face, with Jacobian $h = M$ with respect to $\xi$ and metric $G = I$ with respect to $\bar x$ itself.
+
+\paragraph{Many solutions, one choice.} If $M$ satisfies~(\ref{eqn:face_map}), so does $QM$ for every rotation $Q$ of the plane:
+\begin{align*}
+(QM)^T(QM) &= (M^TQ^T)(QM) && \text{(transpose of a product)} \\
+&= M^T(Q^TQ)M && \text{(associativity)} \\
+&= M^T I M = M^TM = G_f && \text{($Q^TQ = I$, property (c)).}
+\end{align*}
+Turning the image triangle in its plane changes nothing that the ant can measure. We fix the turn by two requirements. First, the first edge of the face lies along the positive $x$ axis: the image $M(1, 0)^T$ of the first reference edge, which is the first column of $M$, is $(m_{11}, 0)$ with $m_{11} > 0$. Second, the image is counterclockwise, like the reference triangle: the third vertex lies above the first edge, $m_{22} > 0$. So $M$ is \emph{upper triangular},
+\begin{equation*}
+M = \begin{pmatrix} m_{11} & m_{12} \\ 0 & m_{22} \end{pmatrix}, \qquad m_{11} > 0,\quad m_{22} > 0 .
+\end{equation*}
+
+\paragraph{Solving $M^TM = G_f$, entry by entry.} The transpose swaps the off-diagonal entries, $M^T = \left(\begin{smallmatrix} m_{11} & 0 \\ m_{12} & m_{22} \end{smallmatrix}\right)$. Multiply row by column:
+\begin{align*}
+M^TM &= \begin{pmatrix} m_{11} & 0 \\ m_{12} & m_{22} \end{pmatrix}\begin{pmatrix} m_{11} & m_{12} \\ 0 & m_{22} \end{pmatrix} && \text{(substitute)} \\
+&= \begin{pmatrix} m_{11}\, m_{11} + 0 \cdot 0 & m_{11}\, m_{12} + 0 \cdot m_{22} \\ m_{12}\, m_{11} + m_{22} \cdot 0 & m_{12}\, m_{12} + m_{22}\, m_{22} \end{pmatrix} && \text{(row times column)} \\
+&= \begin{pmatrix} m_{11}^2 & m_{11}\, m_{12} \\ m_{11}\, m_{12} & m_{12}^2 + m_{22}^2 \end{pmatrix} && \text{(the zeros drop out).}
+\end{align*}
+Set it equal to~(\ref{eqn:gram})~[\,$G_{11} = \ell_{12}^2,\ G_{12} = \frac12(\ell_{12}^2 + \ell_{13}^2 - \ell_{23}^2),\ G_{22} = \ell_{13}^2$\,] and solve for one unknown at a time, in the order in which they appear.
+\begin{itemize}
+\item \emph{Entry $(1,1)$:} $m_{11}^2 = G_{11} = \ell_{12}^2$. With $m_{11} > 0$, the positive square root: $m_{11} = \ell_{12}$.
+\item \emph{Entry $(1,2)$:} $m_{11}\, m_{12} = G_{12}$. Divide by $m_{11} = \ell_{12}$: $m_{12} = G_{12}/\ell_{12}$.
+\item \emph{Entry $(2,2)$:} $m_{12}^2 + m_{22}^2 = G_{22} = \ell_{13}^2$. Subtract $m_{12}^2$: $m_{22}^2 = \ell_{13}^2 - m_{12}^2$. With $m_{22} > 0$: $m_{22} = \sqrt{\ell_{13}^2 - m_{12}^2}$.
+\end{itemize}
+The entry $(2,1)$ of $M^TM$ is the same as the entry $(1,2)$, as is the entry $(2,1)$ of $G_f$: it gives nothing new. Altogether,
+\begin{equation}
+\label{eqn:face_map_entries}
+\begin{gathered}
+M = \begin{pmatrix} m_{11} & m_{12} \\ 0 & m_{22} \end{pmatrix}, \\
+m_{11} = \ell_{12}, \qquad m_{12} = \frac{G_{12}}{\ell_{12}} = \frac{\ell_{12}^2 + \ell_{13}^2 - \ell_{23}^2}{2\,\ell_{12}}, \qquad m_{22} = \sqrt{\ell_{13}^2 - m_{12}^2} .
+\end{gathered}
+\end{equation}
+Three lines of arithmetic from the three lengths. Writing a symmetric matrix as $M^TM$ with $M$ upper triangular is called the \emph{Cholesky factorization}; for a $2 \times 2$ matrix, the three bullets above are the whole algorithm.
+
+\paragraph{The square root is real.} The number under the root is positive for every triangle of positive area. Substitute $m_{12} = G_{12}/\ell_{12}$ and put everything over $\ell_{12}^2$:
+\begin{align*}
+\ell_{13}^2 - m_{12}^2 &= \ell_{13}^2 - \frac{G_{12}^2}{\ell_{12}^2} && \text{(substitute $m_{12}$)} \\
+&= \frac{\ell_{12}^2\,\ell_{13}^2 - G_{12}^2}{\ell_{12}^2} && \text{(common denominator)} \\
+&= \frac{G_{11}\,G_{22} - G_{12}^2}{\ell_{12}^2} && \text{($G_{11} = \ell_{12}^2$, $G_{22} = \ell_{13}^2$)} \\
+&= \frac{\det G_f}{\ell_{12}^2} && \text{(the rule for $\det$)} \\
+&= \frac{4A_f^2}{\ell_{12}^2} && \text{($\det G_f = 4A_f^2$, the area paragraph).}
+\end{align*}
+So $m_{22} = \sqrt{4A_f^2/\ell_{12}^2} = 2A_f/\ell_{12}$: twice the area over the base, the \emph{height} of the triangle over its first edge. The program does not use this form, because it does not know $A_f$ yet; it will compute $A_f$ from $M$.
+
+\paragraph{The meaning of the entries.} The end of the first subsection of this section found $G_{12} = e_1\cdot e_2 = \ell_{12}\,\ell_{13}\cos\alpha_1$. Then $m_{12} = G_{12}/\ell_{12} = \ell_{13}\cos\alpha_1$, and
+\begin{equation*}
+m_{22}^2 = \ell_{13}^2 - \ell_{13}^2\cos^2\alpha_1 = \ell_{13}^2\,(1 - \cos^2\alpha_1) = \ell_{13}^2\sin^2\alpha_1 ,
+\end{equation*}
+so $m_{22} = \ell_{13}\sin\alpha_1$, since both are positive. The second column of $M$ is $\ell_{13}\,(\cos\alpha_1, \sin\alpha_1)$: the second edge, of length $\ell_{13}$, turned by the angle $\alpha_1$ from the first. This is what one would draw by hand. The program never needs $\alpha_1$ to build $M$; it gets the angles from $M$ below.
+
+\paragraph{The face in the plane.} The vertices of the image are the images $\bar x_a = M\hat P_a$ of the three reference vertices $\hat P_1 = (0, 0)$, $\hat P_2 = (1, 0)$, $\hat P_3 = (0, 1)$ of Section~\ref{section:gradients}. A matrix times $(1, 0)$ is its first column, and times $(0, 1)$ its second column:
+\begin{equation}
+\label{eqn:layout}
+\begin{gathered}
+\bar x_1 = M\begin{pmatrix} 0 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}, \qquad \bar x_2 = M\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} m_{11} \\ 0 \end{pmatrix} = \begin{pmatrix} \ell_{12} \\ 0 \end{pmatrix}, \\
+\bar x_3 = M\begin{pmatrix} 0 \\ 1 \end{pmatrix} = \begin{pmatrix} m_{12} \\ m_{22} \end{pmatrix} .
+\end{gathered}
+\end{equation}
+We call this triangle the \emph{layout} of the face (Figure~\ref{fig:layout}). Because $M$ is linear, each edge of the layout is $M$ times the corresponding edge of the reference triangle, $\bar x_b - \bar x_a = M\hat P_b - M\hat P_a = M(\hat P_b - \hat P_a)$. The three reference edges, counterclockwise, are
+\begin{equation*}
+\hat P_2 - \hat P_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad \hat P_3 - \hat P_2 = \begin{pmatrix} -1 \\ 1 \end{pmatrix}, \qquad \hat P_1 - \hat P_3 = \begin{pmatrix} 0 \\ -1 \end{pmatrix} .
+\end{equation*}
+As a check, the three edges of the layout have the right lengths. The first two are the columns of $M$: $|\bar x_2 - \bar x_1|^2 = m_{11}^2 = \ell_{12}^2$ by the entry $(1,1)$, and $|\bar x_3 - \bar x_1|^2 = m_{12}^2 + m_{22}^2 = \ell_{13}^2$ by the entry $(2,2)$. For the third,
+\begin{align*}
+|\bar x_3 - \bar x_2|^2 &= (m_{12} - m_{11})^2 + (m_{22} - 0)^2 && \text{(components)} \\
+&= m_{12}^2 - 2\,m_{11}\,m_{12} + m_{11}^2 + m_{22}^2 && \text{(expand)} \\
+&= (m_{12}^2 + m_{22}^2) - 2\,m_{11}\,m_{12} + m_{11}^2 && \text{(regroup)} \\
+&= \ell_{13}^2 - 2\,G_{12} + \ell_{12}^2 && \text{(the entries of $M^TM$)} \\
+&= \ell_{23}^2 && \text{(law of cosines).}
+\end{align*}
+And it is counterclockwise, because $m_{22} > 0$ puts $\bar x_3$ above the first edge: walking $\bar x_1 \to \bar x_2 \to \bar x_3$, the inside of the triangle is on the left, as in the reference triangle.
+
+\begin{figure}[t]
+\centering
+\adjustbox{max width=0.36\linewidth}{\input{figures/fig_layout_3d}}\hfill
+\adjustbox{max width=0.60\linewidth}{\input{figures/fig_layout_2d}}
+\caption{Left: the triangle of Example~\ref{ex:triangle} in space; Part~\ref{part:intrinsic} reads only its three edge lengths. Right: the reference triangle and its image under the matrix $M$ of~(\ref{eqn:face_map_entries}), the layout~(\ref{eqn:layout}), a copy of the face in the plane with the same lengths, and the face frame $t_f$ along its first edge. Every quantity of the method is computed from $M$.}
+\label{fig:layout}
+\end{figure}
+
+\subsection{Everything a face needs, from $M$}
+
+\paragraph{The area.} A linear map multiplies all areas by its determinant. We see it here directly. The unit square of the reference plane, with the sides $(1, 0)$ and $(0, 1)$, is carried to the parallelogram with the sides $M(1, 0)^T = (m_{11}, 0)$ and $M(0, 1)^T = (m_{12}, m_{22})$, the two columns of $M$. Its base lies on the $x$ axis with the length $m_{11}$, and its height is the second component $m_{22}$ of the other side, so its area is base times height, $m_{11}\, m_{22}$. That is the determinant, $\det M = m_{11}\,m_{22} - m_{12}\cdot 0 = m_{11}\,m_{22}$. The reference triangle is half of the unit square, cut along the diagonal from $(1, 0)$ to $(0, 1)$; $M$ carries the diagonal to the edge from $\bar x_2$ to $\bar x_3$, which cuts the parallelogram in half. So
+\begin{equation}
+\label{eqn:face_area}
+A_f = \tfrac12 \det M = \tfrac12\, m_{11}\, m_{22} .
+\end{equation}
+This is the area element integrated over the reference triangle: $A_f = \int_{\hat K} \det M\; d\xi_1 d\xi_2 = \det M \cdot \frac12$. It agrees with the area paragraph, because the determinant of a product is the product of the determinants and a transpose has the same determinant:
+\begin{equation*}
+\det G_f = \det(M^TM) = \det M^T\,\det M = (\det M)^2, \quad \tfrac12\det M = \tfrac12\sqrt{\det G_f}
+\end{equation*}
+(the positive root, since $\det M = m_{11}m_{22} > 0$).
+
+\paragraph{A check: Heron's formula.} Multiplying out $\frac12\sqrt{\det G_f}$ with the entries~(\ref{eqn:gram}) gives a classical formula. With the half perimeter $\sigma = \frac12(\ell_{12} + \ell_{13} + \ell_{23})$, \emph{Heron's formula} is
 \begin{equation}
 \label{eqn:heron}
 A_f = \sqrt{\sigma (\sigma - \ell_{12})(\sigma - \ell_{13})(\sigma - \ell_{23})} .
 \end{equation}
-It is $\frac12 \sqrt{\det G_f}$ with the entries~(\ref{eqn:gram}) multiplied out and factored. To see it, write $a = \ell_{12}$, $b = \ell_{13}$, $c = \ell_{23}$, so that $G_{11} = a^2$, $G_{22} = b^2$, $G_{12} = \frac12(a^2 + b^2 - c^2)$:
+To see it, write $a = \ell_{12}$, $b = \ell_{13}$, $c = \ell_{23}$, so that $G_{11} = a^2$, $G_{22} = b^2$, $G_{12} = \frac12(a^2 + b^2 - c^2)$:
 \begin{align*}
 4\det G_f &= 4a^2b^2 - (a^2 + b^2 - c^2)^2 && \text{($\det$)} \\
 &= \big(2ab - (a^2 + b^2 - c^2)\big) \\ &\qquad\cdot\big(2ab + (a^2 + b^2 - c^2)\big) && \text{($p^2 - q^2$)} \\
@@ -174,81 +288,133 @@ It is $\frac12 \sqrt{\det G_f}$ with the entries~(\ref{eqn:gram}) multiplied out
 &= (2\sigma - 2a)(2\sigma - 2b)(2\sigma - 2c)(2\sigma) && \text{($2\sigma = a{+}b{+}c$)} \\
 &= 16\, \sigma(\sigma - a)(\sigma - b)(\sigma - c) .
 \end{align*}
-Then $A_f^2 = \frac14\det G_f = \frac{1}{16}\cdot 4\det G_f = \sigma(\sigma - a)(\sigma - b)(\sigma - c)$, which is~(\ref{eqn:heron}). The \emph{law of cosines} gives each angle from the three lengths: we found above that the off-diagonal entry of~(\ref{eqn:gram}) is both $\frac12(\ell_{12}^2 + \ell_{13}^2 - \ell_{23}^2)$ and $\ell_{12}\ell_{13}\cos\alpha_1$; dividing by $\ell_{12}\ell_{13}$,
-\begin{equation}
-\label{eqn:law_of_cosines}
-\cos\alpha_1 = \frac{\ell_{12}^2 + \ell_{13}^2 - \ell_{23}^2}{2\, \ell_{12}\, \ell_{13}} ,
-\end{equation}
-at the corner $x_1$, between the edges of lengths $\ell_{12}$ and $\ell_{13}$ and opposite to the edge of length $\ell_{23}$. At the other two corners the formula is the same with the lengths relabeled: the two sides that meet at the corner in the denominator and first in the numerator, the opposite side with the minus sign. These two formulas are the only places where the lengths enter the program: everything else about a face is computed from its area and its angles.
+Then $A_f^2 = \frac14\det G_f = \frac{1}{16}\cdot 4\det G_f = \sigma(\sigma - a)(\sigma - b)(\sigma - c)$, which is~(\ref{eqn:heron}). The program uses~(\ref{eqn:face_area}); Heron's formula is the same number written with the lengths.
 
-In the code, Heron's formula and the law of cosines are two one-line functions:
-\lstinputlisting[firstline=31, lastline=40, firstnumber=31]{../src/IntrinsicConnection.h}
-In \code{heronArea}, the variable \code{s} on line 33 is the half perimeter $\sigma$, and line 34 is~(\ref{eqn:heron})~[\,$A_f = \sqrt{\sigma(\sigma - \ell_{12})(\sigma - \ell_{13})(\sigma - \ell_{23})}$\,] with one safeguard: for a nearly degenerate triangle, rounding can make the product slightly negative, and \code{std::max(0.0, ...)} sets it to zero instead of taking the square root of a negative number. In \code{cornerAngle(a, b, c)}, \code{a} and \code{b} are the two sides that meet at the corner and \code{c} is the side opposite to it; line 39 is~(\ref{eqn:law_of_cosines})~[\,$\cos\alpha_1 = \frac{\ell_{12}^2 + \ell_{13}^2 - \ell_{23}^2}{2\ell_{12}\ell_{13}}$\,], with the quotient clamped to $[-1, 1]$ for the same reason, since \code{std::acos} is not defined outside that interval.
+\paragraph{The gradients.} We repeat Steps 1 to 3 of the gradient paragraph, with $M$ in place of $B$. They become shorter, because $M$ is square.
 
-As a check against Part~\ref{part:matrix}: twice the area is base times height, $2A_f = \ell_{12}\, \ell_{13} \sin\alpha_1$, so $\sin\alpha_1 = 2 A_f / (\ell_{12} \ell_{13})$. Dividing~(\ref{eqn:law_of_cosines}) by it,
+\emph{Step 1: the chain rule.} The hat function on the layout and the shape function on the reference triangle are the same function, written in two coordinates:
 \begin{equation*}
-\cot\alpha_1 = \frac{\cos\alpha_1}{\sin\alpha_1} = \frac{\ell_{12}^2 + \ell_{13}^2 - \ell_{23}^2}{2\,\ell_{12}\,\ell_{13}} \cdot \frac{\ell_{12}\,\ell_{13}}{2A_f} = \frac{\ell_{12}^2 + \ell_{13}^2 - \ell_{23}^2}{4 A_f} ,
+\phi_a(M\xi) = \hat\phi_a(\xi) \qquad \text{for every } \xi .
 \end{equation*}
-so the cotangent weights of Proposition~\ref{prop:cotangent} are functions of the lengths, as they must be.
+Let $g$ be the gradient of $\phi_a$ on the layout, a vector of the plane. Move one unit along the $\xi_1$ axis. On the right, $\hat\phi_a$ changes by $\partial\hat\phi_a/\partial\xi_1$. On the left, the point moves by $M(1, 0)^T$, the first column of $M$, and $\phi_a$ changes by $g\cdot M(1,0)^T$. The same along $\xi_2$, with the second column. The two inner products of $g$ with the columns of $M$ are the two entries of $M^Tg$, so
+\begin{equation*}
+M^T g = \hat\nabla\hat\phi_a ,
+\end{equation*}
+with the reference gradients~(\ref{eqn:shape_gradients})~[\,$\hat\nabla\hat\phi_1 = (-1,-1),\ \hat\nabla\hat\phi_2 = (1,0),\ \hat\nabla\hat\phi_3 = (0,1)$\,].
 
-\subsection{Laying the triangle out in the plane}
-
-Inverse matrices are not the most convenient way to work with a face. It is simpler to have actual coordinates: the gradients become vectors of a plane, and directions in the face become angles that we can measure. Any triangle with the same three lengths has the same Gram matrix~(\ref{eqn:gram}), and so, by Proposition~\ref{prop:metric_only}, the same area and the same inner products of gradients. We may therefore replace the face in space by any triangle of the plane $\R^2$ with the same lengths, an isometric copy, and compute there. In the language of Section~\ref{section:r3_displacement}, this is another chart of the face: another Jacobian $h$, with values in a plane instead of space, and the same metric $G_f$. If moreover we use the coordinates of that plane themselves as the coordinates of the chart, the map is the identity, the metric in those coordinates is $G = I$, and by~(\ref{eqn:r3_grad})~[\,$\nabla f\cdot\nabla f' = (\hat\nabla\hat f)^TG^{-1}\hat\nabla\hat f'$\,] with $G^{-1} = I$ gradients become plain vectors of the plane. We choose the simplest copy, its \emph{layout} (Figure~\ref{fig:layout}): the first vertex at the origin, the first edge along the $x$ axis, and the third vertex above it,
-\begin{equation}
-\label{eqn:layout}
-\bar x_1 = (0, 0), \qquad \bar x_2 = (\ell_{12}, 0), \qquad \bar x_3 = \ell_{13}\, (\cos\alpha_1, \sin\alpha_1).
-\end{equation}
-It has the right lengths. By construction $|\bar x_2 - \bar x_1| = |(\ell_{12}, 0)| = \ell_{12}$ and $|\bar x_3 - \bar x_1| = \ell_{13}\sqrt{\cos^2\alpha_1 + \sin^2\alpha_1} = \ell_{13}$. For the third edge,
-\begin{align*}
-|\bar x_3 - \bar x_2|^2 &= (\ell_{13}\cos\alpha_1 - \ell_{12})^2 + (\ell_{13} \sin\alpha_1 - 0)^2 && \text{(components)} \\
-&= \ell_{13}^2\cos^2\alpha_1 - 2 \ell_{12} \ell_{13} \cos\alpha_1 + \ell_{12}^2 \\ &\qquad + \ell_{13}^2 \sin^2\alpha_1 && \text{(expand)} \\
-&= \ell_{13}^2 - 2 \ell_{12} \ell_{13} \cos\alpha_1 + \ell_{12}^2 && \text{($\cos^2 + \sin^2 = 1$)} \\
-&= \ell_{13}^2 - 2 \ell_{12} \ell_{13} \Big(\frac{\ell_{12}^2 + \ell_{13}^2 - \ell_{23}^2}{2\ell_{12}\ell_{13}}\Big) + \ell_{12}^2 && \text{(by (\ref{eqn:law_of_cosines}))} \\
-&= \ell_{13}^2 - (\ell_{12}^2 + \ell_{13}^2 - \ell_{23}^2) + \ell_{12}^2 && \text{(cancel $2\ell_{12}\ell_{13}$)} \\
-&= \ell_{23}^2 && \text{(cancel terms).}
-\end{align*}
-It is counterclockwise, because $\sin\alpha_1 > 0$ puts $\bar x_3$ above the first edge: walking $\bar x_1 \to \bar x_2 \to \bar x_3$, the inside of the triangle is on the left. That will matter for the direction of the gradients. Its Gram matrix is~(\ref{eqn:gram}), and by Proposition~\ref{prop:metric_only} any quantity of the method computed on the layout equals the one computed on the face in space.
-
-\paragraph{The gradients on the layout: the quarter turn.} On the layout the gradients are vectors of the plane, and the quarter turn~(\ref{eqn:s3a_rotation})~[\,$\mathcal J = \left(\begin{smallmatrix} 0 & -1 \\ 1 & 0\end{smallmatrix}\right)$\,], which sends $(x, y)$ to $(-y, x)$, gives them in one line. Let $a, b, c$ be the three vertices in counterclockwise order. We claim
+\emph{Step 2: solve.} With $B$ we had to write $g$ in the basis of the edges and invert $G_f$, because $B^T$ is $2 \times 3$ and has no inverse. Now $M^T$ is $2\times 2$ with $\det M^T = \det M = 2A_f > 0$, so it is invertible, and its inverse is the transpose of the inverse: transposing $M M^{-1} = I$ gives $(M^{-1})^T M^T = I^T = I$. We write $M^{-T} = (M^{-1})^T$. Multiply $M^Tg = \hat\nabla\hat\phi_a$ on the left by $M^{-T}$:
 \begin{equation}
 \label{eqn:intrinsic_gradient}
-\nabla\phi_a = \frac{\mathcal J(\bar x_c - \bar x_b)}{2 A_f} ,
+\nabla\phi_a = M^{-T}\, \hat\nabla\hat\phi_a .
 \end{equation}
-and we check it from the definition of the gradient: the hat $\phi_a$ is linear, equal to $1$ at $\bar x_a$ and $0$ at $\bar x_b$ and $\bar x_c$, so its gradient $g$ is the vector with $g\cdot(\bar x_c - \bar x_b) = \phi_a(\bar x_c) - \phi_a(\bar x_b) = 0 - 0 = 0$ and $g\cdot(\bar x_a - \bar x_b) = \phi_a(\bar x_a) - \phi_a(\bar x_b) = 1 - 0 = 1$. Two conditions on a vector of the plane determine it, so it suffices to check both for the right-hand side of~(\ref{eqn:intrinsic_gradient}). Write $p = \bar x_c - \bar x_b = (p_1, p_2)$ and $q = \bar x_a - \bar x_b = (q_1, q_2)$, so $\mathcal \mathcal Jp = (-p_2, p_1)$.
-\begin{itemize}
-\item \emph{Along the opposite edge.} $\mathcal Jp \cdot p = (-p_2)\,p_1 + p_1\,p_2 = 0$: the quarter turn of a vector is orthogonal to it. So $\frac{\mathcal Jp}{2A_f}\cdot p = 0$, the first condition.
-\item \emph{Towards $a$.} $\mathcal Jp \cdot q = -p_2\, q_1 + p_1\, q_2 = p_1 q_2 - p_2 q_1$, the determinant of the two edges from $b$, $\det[\,p \;\; q\,]$, which is $\pm 2A_f$: plus when turning from $p$ (towards $c$) to $q$ (towards $a$) is counterclockwise. Going around the triangle counterclockwise as $a \to b \to c$, at the corner $b$ the edge to $c$ comes first and the edge to $a$ second, counterclockwise; so the sign is plus, $\mathcal Jp \cdot q = 2A_f$, and $\frac{\mathcal Jp}{2A_f}\cdot q = 1$, the second condition.
-\end{itemize}
-The picture behind the two checks: $\nabla\phi_a$ is orthogonal to the opposite edge, where $\phi_a$ is constant; it points into the triangle, towards $a$, because in a counterclockwise triangle the left of every edge is the inside and $\mathcal J$ turns to the left; and its length is $|p|/(2A_f) = \ell_{bc}/(2A_f)$, one over the height $h_a = 2A_f/\ell_{bc}$ at $a$. It is the gradient of Proposition~\ref{prop:gradient}, computed on the layout instead of in space.
+This is the formula $\nabla\phi_a = B^{-T}\hat\nabla\hat\phi_a$ written in the comments of Part~\ref{part:matrix}'s code (Section~\ref{section:element}), with $M$ in place of $B$; there the ``inverse transpose'' of the $3 \times 2$ matrix $B$ had to be $B\,G_f^{-1}$, here it is a true inverse.
 
-\paragraph{The face frame.} The layout also gives the face its frame: the $x$ axis, which is the direction of the first edge, from $\bar x_1$ to $\bar x_2$. This is the same first frame vector $t_f$ that \code{computeFaceTangentSpace} of \code{FEM.cpp} takes, and that \code{computeGeometry} of \code{ga\_fem.cpp} takes on its line 66, \code{t = (v[1]->p - v[0]->p).normalized()}. The two methods thus measure directions in a face from the same line, which we use to compare them face by face in Section~\ref{section:int_experiments}. A direction in the face is now simply an angle measured from the $x$ axis, counterclockwise; we call $\beta_e$ the angle of the direction of an edge $e$ of the face in this frame (the code's \code{edgeAngle}).
+\emph{Step 3: the inverse of $M$.} For an upper triangular $2 \times 2$ matrix,
+\begin{equation*}
+M^{-1} = \begin{pmatrix} \dfrac{1}{m_{11}} & -\dfrac{m_{12}}{m_{11}\,m_{22}} \\[2mm] 0 & \dfrac{1}{m_{22}} \end{pmatrix} .
+\end{equation*}
+We check it by multiplying, row of $M$ times column of $M^{-1}$:
+\begin{align*}
+(1,1):&\quad m_{11}\cdot\frac{1}{m_{11}} + m_{12}\cdot 0 = 1, \\
+(1,2):&\quad m_{11}\cdot\Big(-\frac{m_{12}}{m_{11}m_{22}}\Big) + m_{12}\cdot\frac{1}{m_{22}} = -\frac{m_{12}}{m_{22}} + \frac{m_{12}}{m_{22}} = 0, \\
+(2,1):&\quad 0\cdot\frac{1}{m_{11}} + m_{22}\cdot 0 = 0, \\
+(2,2):&\quad 0\cdot\Big(-\frac{m_{12}}{m_{11}m_{22}}\Big) + m_{22}\cdot\frac{1}{m_{22}} = 1,
+\end{align*}
+so $M M^{-1} = I$. Its transpose swaps the off-diagonal entries:
+\begin{equation*}
+M^{-T} = \begin{pmatrix} \dfrac{1}{m_{11}} & 0 \\[2mm] -\dfrac{m_{12}}{m_{11}\,m_{22}} & \dfrac{1}{m_{22}} \end{pmatrix} .
+\end{equation*}
 
-\paragraph{The connection form of a face vanishes.} The layout is an isometric chart, $G = I$, and the face frame is a constant direction of it, the $x$ axis. The connection form~(\ref{eqn:r3_Omega})~[\,$\theta_k = b\cdot\partial_kt$\,] measures how fast the frame turns relative to parallel transport. In a flat face, parallel transport keeps the direction of a vector in the plane of the face, and the frame keeps its direction too, so $\theta = 0$. Then the covariant derivative~(\ref{eqn:r3_covariant})~[\,$D_ku = \partial_ku + \theta_k\mathcal Ju$\,] becomes, with $\theta_k = 0$,
+\emph{Step 4: the three gradients.} A matrix times $(1, 0)$ is its first column, and times $(0, 1)$ its second column. So by~(\ref{eqn:intrinsic_gradient}),
+\begin{align*}
+\nabla\phi_2 &= M^{-T}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 1/m_{11} \\ -m_{12}/(m_{11}m_{22}) \end{pmatrix}, \\
+\nabla\phi_3 &= M^{-T}\begin{pmatrix} 0 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \\ 1/m_{22} \end{pmatrix}, \\
+\nabla\phi_1 &= M^{-T}\begin{pmatrix} -1 \\ -1 \end{pmatrix} = -\nabla\phi_2 - \nabla\phi_3 \\
+&= \begin{pmatrix} -1/m_{11} - 0 \\ m_{12}/(m_{11}m_{22}) - 1/m_{22} \end{pmatrix} = \begin{pmatrix} -1/m_{11} \\ (m_{12} - m_{11})/(m_{11}m_{22}) \end{pmatrix} ,
+\end{align*}
+where the last step puts $1/m_{22} = m_{11}/(m_{11}m_{22})$ over the common denominator.
+
+\emph{Step 5: the same inner products as before.} The method uses only the inner products of two gradients. With~(\ref{eqn:intrinsic_gradient}),
+\begin{align*}
+\nabla\phi_a\cdot\nabla\phi_b &= \big(M^{-T}\hat\nabla\hat\phi_a\big)^T\big(M^{-T}\hat\nabla\hat\phi_b\big) && \text{(substitute)} \\
+&= \hat\nabla\hat\phi_a^T\, M^{-1}M^{-T}\, \hat\nabla\hat\phi_b && \text{($(M^{-T})^T = M^{-1}$; associativity)} \\
+&= \hat\nabla\hat\phi_a^T\, (M^TM)^{-1}\, \hat\nabla\hat\phi_b && \text{(see below)} \\
+&= \hat\nabla\hat\phi_a^T\, G_f^{-1}\, \hat\nabla\hat\phi_b && \text{(\ref{eqn:face_map})~[\,$M^TM = G_f$\,],}
+\end{align*}
+which is Proposition~\ref{prop:metric_only}. The line marked ``see below'' uses $M^{-1}M^{-T} = (M^TM)^{-1}$, which we check by multiplying: $(M^TM)(M^{-1}M^{-T}) = M^T(MM^{-1})M^{-T} = M^T I M^{-T} = M^TM^{-T} = I$, the last step being the transpose of $M^{-1}M = I$.
+
+\emph{Step 6: what the gradients look like.} Take any edge of the layout, $M(\hat P_b - \hat P_a)$, and compute the rate of change of $\phi_c$ along it:
+\begin{align*}
+\nabla\phi_c\cdot M(\hat P_b - \hat P_a) &= \big(M^{-T}\hat\nabla\hat\phi_c\big)^T M\, (\hat P_b - \hat P_a) && \text{(substitute)} \\
+&= \hat\nabla\hat\phi_c^T\, (M^{-1}M)\, (\hat P_b - \hat P_a) && \text{(associativity)} \\
+&= \hat\nabla\hat\phi_c\cdot(\hat P_b - \hat P_a) && \text{($M^{-1}M = I$):}
+\end{align*}
+the rate of change along the reference edge, as it must be, since the function is the same. Along the edge opposite to the vertex $c$, the shape function $\hat\phi_c$ is $0$ at both ends, so the rate is $0$: \emph{$\nabla\phi_c$ is orthogonal to the opposite edge}. For example, for $c = 3$ and the opposite edge $\hat P_2 - \hat P_1 = (1, 0)$, $\hat\nabla\hat\phi_3\cdot(1, 0) = (0, 1)\cdot(1, 0) = 0$; and indeed $\nabla\phi_3 = (0, 1/m_{22})$ of Step 4 is vertical, orthogonal to the first edge on the $x$ axis. Its length $1/m_{22}$ is one over the height $m_{22}$ of the triangle over that edge: the hat function rises from $0$ on the edge to $1$ at the opposite vertex over the height.
+
+\paragraph{The face frame and the directions of the edges.} The coordinates $\bar x$ of the layout are orthonormal on the face (after~(\ref{eqn:face_map})), so their two axes are a frame of the face. Its first vector, the $x$ axis, is the direction of $\bar x_2 - \bar x_1 = M(1,0)^T = (m_{11}, 0)$: the first edge of the face. This is the same first frame vector $t_f$ that \code{computeFaceTangentSpace} of \code{FEM.cpp} takes, and that \code{computeGeometry} of \code{ga\_fem.cpp} takes on its line 66, \code{t = (v[1]->p - v[0]->p).normalized()}. The two methods thus measure directions in a face from the same line, which we use to compare them face by face in Section~\ref{section:int_experiments}. A direction in the face is now an angle measured from the $x$ axis, counterclockwise. For an edge $e$ from the vertex $a$ to the vertex $b$, its vector in the layout is $p = M(\hat P_b - \hat P_a)$, and its direction is the angle $\beta_e$ with $p = |p|\,(\cos\beta_e, \sin\beta_e)$,
+\begin{equation}
+\label{eqn:edge_angle}
+\beta_e = \operatorname{atan2}(p_2, p_1), \qquad p = M\,(\hat P_b - \hat P_a) .
+\end{equation}
+The function $\operatorname{atan2}(y, x)$ returns the angle in $(-\pi, \pi]$ of the vector $(x, y)$, in the right quadrant (the plain $\arctan(y/x)$ cannot tell $(x, y)$ from $(-x, -y)$). For the first edge, $p = (m_{11}, 0)$ and $\beta_e = 0$.
+
+\paragraph{The corner angles.} At the vertex $a$ of the face, two edges leave $a$: the edge to the next vertex $b$, counterclockwise, and the edge to the vertex $c$ after it. In the layout they are
+\begin{equation*}
+p = M(\hat P_b - \hat P_a), \qquad q = M(\hat P_c - \hat P_a),
+\end{equation*}
+and the corner angle $\alpha_a$ is the angle from $p$ to $q$, counterclockwise, because the inside of the triangle is on the left of $p$. Write $p = |p|(\cos\beta, \sin\beta)$ and $q = |q|(\cos(\beta + \alpha_a), \sin(\beta + \alpha_a))$. The inner product and the determinant of the two are
+\begin{align*}
+p\cdot q &= p_1q_1 + p_2q_2 \\
+&= |p|\,|q|\,\big(\cos\beta\cos(\beta + \alpha_a) + \sin\beta\sin(\beta + \alpha_a)\big) = |p|\,|q|\cos\alpha_a , \\
+\det[\,p \;\; q\,] &= p_1q_2 - p_2q_1 \\
+&= |p|\,|q|\,\big(\cos\beta\sin(\beta + \alpha_a) - \sin\beta\cos(\beta + \alpha_a)\big) = |p|\,|q|\sin\alpha_a ,
+\end{align*}
+by the subtraction formulas $\cos(x - y) = \cos x\cos y + \sin x\sin y$ and $\sin(x - y) = \sin x\cos y - \cos x\sin y$ with $x = \beta + \alpha_a$, $y = \beta$. So $(p\cdot q, \det[\,p\;\;q\,])$ is $|p||q|$ times $(\cos\alpha_a, \sin\alpha_a)$, and
+\begin{equation}
+\label{eqn:corner_angle}
+\alpha_a = \operatorname{atan2}\big(\det[\,p \;\; q\,],\ p\cdot q\big), \qquad p = M(\hat P_b - \hat P_a),\quad q = M(\hat P_c - \hat P_a) .
+\end{equation}
+No division and no inverse cosine: the formula is accurate even for very thin triangles. The three corners are computed the same way.
+
+At the first corner it gives back the classical formulas. There $p = M(1, 0)^T = (m_{11}, 0)$ and $q = M(0,1)^T = (m_{12}, m_{22})$, so
+\begin{equation*}
+p\cdot q = m_{11}\,m_{12} = G_{12}, \qquad \det[\,p\;\;q\,] = m_{11}\,m_{22} - 0\cdot m_{12} = \det M = 2A_f ,
+\end{equation*}
+by the entry $(1,2)$ of $M^TM = G_f$ and by~(\ref{eqn:face_area}). Divide by $|p|\,|q| = \ell_{12}\,\ell_{13}$: the cosine is the \emph{law of cosines},
+\begin{equation}
+\label{eqn:law_of_cosines}
+\cos\alpha_1 = \frac{G_{12}}{\ell_{12}\,\ell_{13}} = \frac{\ell_{12}^2 + \ell_{13}^2 - \ell_{23}^2}{2\, \ell_{12}\, \ell_{13}} ,
+\end{equation}
+and the sine is $\sin\alpha_1 = 2A_f/(\ell_{12}\,\ell_{13})$, twice the area over the two sides. Their quotient is the cotangent of Part~\ref{part:matrix},
+\begin{equation*}
+\cot\alpha_1 = \frac{\cos\alpha_1}{\sin\alpha_1} = \frac{p\cdot q}{\det[\,p\;\;q\,]} = \frac{G_{12}}{2A_f} = \frac{\ell_{12}^2 + \ell_{13}^2 - \ell_{23}^2}{4 A_f} ,
+\end{equation*}
+so the cotangent weights of Proposition~\ref{prop:cotangent} are functions of the lengths, as they must be. In general $p\cdot q = (\hat P_b - \hat P_a)^T M^TM\, (\hat P_c - \hat P_a) = (\hat P_b - \hat P_a)^T G_f\, (\hat P_c - \hat P_a)$: the angle is that of the metric, as the paragraph \emph{Lengths and angles} said.
+
+\paragraph{The connection form of a face vanishes.} The coordinates $\bar x$ of the layout are orthonormal on the face, $G = I$, and the face frame is a constant direction of them, the $x$ axis. The connection form~(\ref{eqn:r3_Omega})~[\,$\theta_k = b\cdot\partial_kt$\,] measures how fast the frame turns relative to parallel transport. In a flat face, parallel transport keeps the direction of a vector in the plane of the face, and the frame keeps its direction too, so $\theta = 0$. Then the covariant derivative~(\ref{eqn:r3_covariant})~[\,$D_ku = \partial_ku + \theta_k\mathcal Ju$\,] becomes, with $\theta_k = 0$,
 \begin{equation*}
 D_ku = \partial_ku + (0)\,\mathcal Ju = \partial_ku ,
 \end{equation*}
 the plain derivative of the two components. This agrees with Section~\ref{section:r3_curvature}: a face has no curvature inside, so nothing prevents a flat frame there. Each face of the mesh is therefore a chart in which the weak form~(\ref{eqn:r3_weak}) is the weak form of two scalar problems; what couples the faces, and what carries the curvature, must be the rotations at the corners of Section~\ref{section:int_connection}.
-\begin{figure}[t]
-\centering
-\adjustbox{max width=0.42\linewidth}{\input{figures/fig_layout_3d}}\hfill
-\adjustbox{max width=0.52\linewidth}{\input{figures/fig_layout_2d}}
-\caption{Left: the triangle of Example~\ref{ex:triangle} in space; Part~\ref{part:intrinsic} reads only its three edge lengths. Right: its layout~(\ref{eqn:layout}), an isometric copy in the plane, with the face frame $t_f$ along the first edge. Every quantity of the method can be computed on the layout.}
-\label{fig:layout}
-\end{figure}
 
 \paragraph{The code.} \code{IntrinsicConnection.h} keeps what the method needs of a face, of a vertex and of the whole mesh in three small structures. Each field names the symbol it holds; the vertex fields and the cone angles \code{outAngle} belong to Section~\ref{section:int_vertex}, and \code{rho} to Section~\ref{section:int_connection}:
-\lstinputlisting[firstline=42, lastline=64, firstnumber=42]{../src/IntrinsicConnection.h}
-The function \code{layOut} fills the face fields from the three lengths: the layout~(\ref{eqn:layout})~[\,$\bar x_1 = 0,\ \bar x_2 = (\ell_{12}, 0),\ \bar x_3 = \ell_{13}(\cos\alpha_1, \sin\alpha_1)$\,], the angles, the area and the gradients~(\ref{eqn:intrinsic_gradient})~[\,$\nabla\phi_a = \frac{\mathcal J(\bar x_c - \bar x_b)}{2A_f}$\,]:
-\lstinputlisting[firstline=66, lastline=83, firstnumber=66]{../src/IntrinsicConnection.h}
+\lstinputlisting[firstline=39, lastline=62, firstnumber=39]{../src/IntrinsicConnection.h}
+The reference triangle is written down once, as two constant tables: its vertices $\hat P_a$ and the gradients~(\ref{eqn:shape_gradients}) of its shape functions. With them comes the determinant of two columns, which~(\ref{eqn:corner_angle}) needs:
+\lstinputlisting[firstline=31, lastline=37, firstnumber=31]{../src/IntrinsicConnection.h}
+The code counts from zero: \code{refVertex[0]}, \code{refVertex[1]}, \code{refVertex[2]} are $\hat P_1, \hat P_2, \hat P_3$, and \code{refGrad[a]} is $\hat\nabla\hat\phi_{a+1}$. The function \code{cross(p, q)} is $\det[\,p\;\;q\,] = p_1q_2 - p_2q_1$. The function \code{layOut} computes everything about a face from its three lengths: the metric, then $M$, then everything else from $M$:
+\lstinputlisting[firstline=64, lastline=91, firstnumber=64]{../src/IntrinsicConnection.h}
 Line by line:
 \begin{itemize}
-\item Line 68 names the lengths by their end points, counting from zero: \code{l01} $= \ell_{12}$, \code{l12} $= \ell_{23}$, \code{l20} $= \ell_{13}$.
-\item Line 69 is $\alpha_1$ by~(\ref{eqn:law_of_cosines}): the sides meeting at \code{v[0]} are \code{l01} and \code{l20}, and the opposite side is \code{l12}. Line 70 is $\alpha_2$ in the same way: the sides meeting at \code{v[1]} are \code{l01} and \code{l12}, and the opposite side is \code{l20}. Line 71 takes a shortcut for $\alpha_3$: the angles of a triangle add up to $\pi$, so $\alpha_3 = \pi - \alpha_1 - \alpha_2$.
-\item Line 72 is Heron's formula~(\ref{eqn:heron}).
-\item Lines 73 to 75 are the layout~(\ref{eqn:layout}): \code{x[2]} $= \ell_{13}(\cos\alpha_1, \sin\alpha_1)$.
-\item In the loop, the corner \code{a} is the vertex $a$ of~(\ref{eqn:intrinsic_gradient}), and $b = a + 1$, $c = a + 2$ (modulo three) follow it counterclockwise. Line 77 is the edge \code{h[a]} on the layout, from \code{x[a]} to \code{x[a+1]}, and line 78 its angle $\beta_e$ from the $x$ axis; for \code{a = 0} it is $0$, since the first edge is the $x$ axis.
-\item Line 80 is the opposite edge $p = \bar x_c - \bar x_b$, and line 81 applies $\mathcal J(x, y) = (-y, x)$ and divides by $2A_f$: this is~(\ref{eqn:intrinsic_gradient}).
+\item Line 66 names the lengths by their end points, counting from zero: \code{l01} $= \ell_{12}$, \code{l12} $= \ell_{23}$, \code{l20} $= \ell_{13}$.
+\item Lines 68 to 70 are the metric~(\ref{eqn:gram}) in these names: $G_{11} = $ \code{l01*l01} $= \ell_{12}^2$, $G_{12} = G_{21} = \frac12$(\code{l01*l01 + l20*l20 - l12*l12}) $= \frac12(\ell_{12}^2 + \ell_{13}^2 - \ell_{23}^2)$ and $G_{22} = $ \code{l20*l20} $= \ell_{13}^2$. Eigen's comma initializer \code{<<} fills the matrix row by row. The code counts rows and columns from zero, so \code{G(0, 1)} is $G_{12}$.
+\item Lines 72 to 74 are~(\ref{eqn:face_map_entries}), the three bullets in their order: $m_{11} = \sqrt{G_{11}}$, $m_{12} = G_{12}/m_{11}$, $m_{22} = \sqrt{G_{22} - m_{12}^2}$. The \code{std::max(0.0, ...)} is a safeguard: for a nearly degenerate triangle, rounding can make the number under the root slightly negative, and it is set to zero instead.
+\item Lines 75 and 76 store $M$, row by row: $(m_{11}, m_{12})$ and $(0, m_{22})$.
+\item Line 78 is the area~(\ref{eqn:face_area})~[\,$A_f = \frac12\det M$\,]; Eigen's \code{determinant()} computes $m_{11}m_{22} - m_{12}\cdot 0$.
+\item Line 79 is $M^{-T}$, the transpose of the inverse, of Step 2.
+\item Lines 80 to 83 are, for each vertex \code{a}, the layout~(\ref{eqn:layout})~[\,$\bar x_a = M\hat P_a$\,] and the gradient~(\ref{eqn:intrinsic_gradient})~[\,$\nabla\phi_a = M^{-T}\hat\nabla\hat\phi_a$\,]: one matrix times one column each.
+\item In the last loop, the corner \code{a} is the vertex $a$ of~(\ref{eqn:corner_angle}), and $b = a + 1$, $c = a + 2$ (modulo three) follow it counterclockwise. Line 86 is $p = M(\hat P_b - \hat P_a)$, which is the half edge \code{h[a]} from \code{v[a]} to \code{v[a+1]}, and line 87 is $q = M(\hat P_c - \hat P_a)$, the other edge at \code{v[a]}. Line 88 is the direction~(\ref{eqn:edge_angle}) of \code{h[a]}; for \code{a = 0} it is $0$, since the first edge is the $x$ axis. Line 89 is the corner angle~(\ref{eqn:corner_angle}).
 \end{itemize}
+Nothing else about a face is computed anywhere else: the assembly of Stage 8 (Section~\ref{section:r3_stage7}) reads $M$, and the other programs read the area, the gradients and the angles stored here.
 
 \begin{example}
 \label{ex:int_triangle}
@@ -258,22 +424,41 @@ The triangle of Example~\ref{ex:triangle}, $x_1 = 0$, $x_2 = (2, 0, 0)$, $x_3 = 
 \end{equation*}
 \emph{The metric.} By~(\ref{eqn:gram}), $G_{11} = \ell_{12}^2 = 4$, $G_{22} = \ell_{13}^2 = 2$, and $G_{12} = \frac12(4 + 2 - 6) = 0$, so $G_f = \left(\begin{smallmatrix} 4 & 0 \\ 0 & 2 \end{smallmatrix}\right)$, exactly the $B^T B$ of Example~\ref{ex:triangle}, now obtained without the positions (the program prints $5.3 \cdot 10^{-16}$ for the zero, a rounding error).
 
-\emph{The area.} $\sigma = (2 + \sqrt 2 + \sqrt 6)/2 = 2.931852$, and Heron's formula gives $A_f = 1.414214 = \sqrt 2$; also $\frac12\sqrt{\det G_f} = \frac12\sqrt 8 = \sqrt 2$.
+\emph{The matrix $M$.} By~(\ref{eqn:face_map_entries}), one bullet at a time: $m_{11} = \sqrt{4} = 2$; $m_{12} = G_{12}/m_{11} = 0/2 = 0$; $m_{22} = \sqrt{G_{22} - m_{12}^2} = \sqrt{2 - 0} = \sqrt 2$. So
+\begin{equation*}
+M = \begin{pmatrix} 2 & 0 \\ 0 & \sqrt 2 \end{pmatrix}, \qquad M^TM = \begin{pmatrix} 2\cdot 2 + 0 & 0 \\ 0 & \sqrt2\cdot\sqrt2 \end{pmatrix} = \begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix} = G_f .
+\end{equation*}
+The first angle is a right angle ($G_{12} = 0$), so $M$ is diagonal: it only stretches the two axes of the reference triangle.
 
-\emph{The angles.} By~(\ref{eqn:law_of_cosines}), $\cos\alpha_1 = \frac{4 + 2 - 6}{2\cdot 2\cdot\sqrt2} = 0$, so $\alpha_1 = 90^\circ$; at $x_2$, $\cos\alpha_2 = \frac{\ell_{12}^2 + \ell_{23}^2 - \ell_{13}^2}{2\ell_{12}\ell_{23}} = \frac{4 + 6 - 2}{4\sqrt6} = \frac{2}{\sqrt 6}$, so $\alpha_2 = 35.26^\circ$; and $\alpha_3 = 180^\circ - 90^\circ - 35.26^\circ = 54.74^\circ$.
+\emph{The layout.} By~(\ref{eqn:layout}), $\bar x_1 = (0, 0)$, $\bar x_2 = M(1, 0)^T = (2, 0)$, $\bar x_3 = M(0, 1)^T = (0, \sqrt 2)$.
 
-\emph{The layout.} $\bar x_1 = (0, 0)$, $\bar x_2 = (2, 0)$, $\bar x_3 = \sqrt 2\,(\cos 90^\circ, \sin 90^\circ) = (0, \sqrt 2)$.
+\emph{The area.} By~(\ref{eqn:face_area}), $A_f = \frac12\det M = \frac12\cdot 2\cdot\sqrt 2 = \sqrt 2 = 1.414214$. As checks, $\frac12\sqrt{\det G_f} = \frac12\sqrt 8 = \sqrt 2$, and Heron's formula with $\sigma = (2 + \sqrt 2 + \sqrt 6)/2 = 2.931852$ gives $1.414214$ too.
 
-\emph{The gradients}, by~(\ref{eqn:intrinsic_gradient}) with $2A_f = 2\sqrt 2$:
+\emph{The gradients.} By Step 3, with $m_{11} = 2$, $m_{12} = 0$, $m_{22} = \sqrt 2$, $M^{-T} = \left(\begin{smallmatrix} 1/2 & 0 \\ 0 & 1/\sqrt 2 \end{smallmatrix}\right)$, and by~(\ref{eqn:intrinsic_gradient}),
 \begin{align*}
-\nabla\phi_1 &= \frac{\mathcal J(\bar x_3 - \bar x_2)}{2\sqrt2} = \frac{\mathcal J(-2, \sqrt 2)}{2\sqrt2} = \frac{(-\sqrt 2, -2)}{2\sqrt 2} = \Big(-\frac12, -\frac{1}{\sqrt2}\Big), \\
-\nabla\phi_2 &= \frac{\mathcal J(\bar x_1 - \bar x_3)}{2\sqrt2} = \frac{\mathcal J(0, -\sqrt 2)}{2\sqrt2} = \frac{(\sqrt 2, 0)}{2\sqrt 2} = \Big(\frac12, 0\Big), \\
-\nabla\phi_3 &= \frac{\mathcal J(\bar x_2 - \bar x_1)}{2\sqrt2} = \frac{\mathcal J(2, 0)}{2\sqrt2} = \frac{(0, 2)}{2\sqrt 2} = \Big(0, \frac{1}{\sqrt2}\Big),
+\nabla\phi_1 &= M^{-T}\begin{pmatrix} -1 \\ -1 \end{pmatrix} = \begin{pmatrix} \frac12\cdot(-1) + 0\cdot(-1) \\ 0\cdot(-1) + \frac{1}{\sqrt2}\cdot(-1) \end{pmatrix} = \Big(-\frac12, -\frac{1}{\sqrt2}\Big), \\
+\nabla\phi_2 &= M^{-T}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \Big(\frac12, 0\Big), \qquad
+\nabla\phi_3 = M^{-T}\begin{pmatrix} 0 \\ 1 \end{pmatrix} = \Big(0, \frac{1}{\sqrt2}\Big).
 \end{align*}
-using $\mathcal J(x, y) = (-y, x)$ on each line. Their squared lengths are $\frac14 + \frac12 = \frac34$, $\frac14$ and $\frac12$, those of the gradients $(-\frac12, -\frac12, -\frac12)$, $(\frac12, 0, 0)$, $(0, \frac12, \frac12)$ of Example~\ref{ex:triangle}, which are the same vectors seen in a different plane; and they agree with Step 5 above. The stiffness $A_f\, \nabla\phi_a \cdot \nabla\phi_b$ is the matrix of Example~\ref{ex:triangle}, entry for entry (the program prints both).
+Their squared lengths are $\frac14 + \frac12 = \frac34$, $\frac14$ and $\frac12$, those of the gradients $(-\frac12, -\frac12, -\frac12)$, $(\frac12, 0, 0)$, $(0, \frac12, \frac12)$ of Example~\ref{ex:triangle}, which are the same vectors seen in a different plane; and they agree with Step 5 of the gradient paragraph. The stiffness $A_f\, \nabla\phi_a \cdot \nabla\phi_b$ is the matrix of Example~\ref{ex:triangle}, entry for entry (the program prints both).
+
+\emph{The directions of the edges.} By~(\ref{eqn:edge_angle}), with the reference edges $(1, 0)$, $(-1, 1)$, $(0, -1)$:
+\begin{align*}
+M\begin{pmatrix} 1 \\ 0 \end{pmatrix} &= (2, 0), & \beta &= \operatorname{atan2}(0, 2) = 0^\circ, \\
+M\begin{pmatrix} -1 \\ 1 \end{pmatrix} &= (-2, \sqrt 2), & \beta &= \operatorname{atan2}(\sqrt 2, -2) = 180^\circ - 35.26^\circ = 144.74^\circ, \\
+M\begin{pmatrix} 0 \\ -1 \end{pmatrix} &= (0, -\sqrt 2), & \beta &= \operatorname{atan2}(-\sqrt 2, 0) = -90^\circ .
+\end{align*}
+
+\emph{The angles.} By~(\ref{eqn:corner_angle}), corner by corner:
+\begin{itemize}
+\item at $x_1$: $p = M(\hat P_2 - \hat P_1) = M(1, 0)^T = (2, 0)$ and $q = M(\hat P_3 - \hat P_1) = M(0, 1)^T = (0, \sqrt 2)$; $p\cdot q = 2\cdot 0 + 0\cdot\sqrt 2 = 0$ and $\det[\,p\;\;q\,] = 2\cdot\sqrt 2 - 0\cdot 0 = 2\sqrt 2$, so $\alpha_1 = \operatorname{atan2}(2\sqrt2, 0) = 90^\circ$;
+\item at $x_2$: $p = M(\hat P_3 - \hat P_2) = M(-1, 1)^T = (-2, \sqrt 2)$ and $q = M(\hat P_1 - \hat P_2) = M(-1, 0)^T = (-2, 0)$; $p\cdot q = (-2)(-2) + \sqrt 2\cdot 0 = 4$ and $\det[\,p\;\;q\,] = (-2)\cdot 0 - \sqrt 2\cdot(-2) = 2\sqrt 2$, so $\alpha_2 = \operatorname{atan2}(2\sqrt 2, 4) = \arctan\frac{\sqrt 2}{2} = 35.26^\circ$;
+\item at $x_3$: $p = M(\hat P_1 - \hat P_3) = M(0, -1)^T = (0, -\sqrt 2)$ and $q = M(\hat P_2 - \hat P_3) = M(1, -1)^T = (2, -\sqrt 2)$; $p\cdot q = 0\cdot 2 + (-\sqrt 2)(-\sqrt 2) = 2$ and $\det[\,p\;\;q\,] = 0\cdot(-\sqrt 2) - (-\sqrt 2)\cdot 2 = 2\sqrt 2$, so $\alpha_3 = \operatorname{atan2}(2\sqrt 2, 2) = \arctan\sqrt 2 = 54.74^\circ$.
+\end{itemize}
+They add up to $90^\circ + 35.26^\circ + 54.74^\circ = 180^\circ$, as the angles of a triangle must. In every corner $\det[\,p\;\;q\,] = 2\sqrt 2 = 2A_f$: the two edges at any corner span the same triangle.
 \end{example}
 
-\paragraph{What we got.} Each face is a flat chart with a constant metric $G_f$, determined by its three lengths, and a flat frame, $\theta = 0$. From the metric we have the area $A_f$ by Heron's formula and the gradients $\nabla\phi_a$ on the layout, which is all that the element integrals of Stage 7 will need from the face. What is still missing is where the unknowns live: at the vertices.
+\paragraph{What we got.} Each face is a flat chart with a constant metric $G_f$, determined by its three lengths, and a flat frame, $\theta = 0$. The metric gives the matrix $M$ that carries the reference triangle into the plane of the face, and $M$ gives everything else: the area $A_f = \frac12\det M$, the gradients $\nabla\phi_a = M^{-T}\hat\nabla\hat\phi_a$, the directions $\beta_e$ of the edges and the corner angles $\alpha_a$. That is all that the element integrals of Stage 7 and the corner rotations of Section~\ref{section:int_connection} will need from the face. What is still missing is where the unknowns live: at the vertices.
 
 %%% ----------------------------------------------------------------------
 \section{Stage 5, the Vertices: the Stretched Cone as a Flat Chart}
@@ -283,7 +468,7 @@ using $\mathcal J(x, y) = (-y, x)$ on each line. Their squared lengths are $\fra
 
 \subsection{The cone around a vertex}
 
-Inside a face, the tangent plane is the plane of the face, and the layout describes it intrinsically. Across an edge, from one face to its neighbor, parallel transport is the unfolding of one face onto the plane of the other (Section~\ref{section:r1_discrete_connection}): lay the two triangles out in the plane on the two sides of their common edge, and a vector keeps its direction in that common plane. The unfolding depends only on the two triangles, that is, on five edge lengths. So faces and edges pose no problem. The problem is the vertex.
+Inside a face, the tangent plane is the plane of the face, and the matrix $M$ of~(\ref{eqn:face_map_entries}) describes it intrinsically. Across an edge, from one face to its neighbor, parallel transport is the unfolding of one face onto the plane of the other (Section~\ref{section:r1_discrete_connection}): lay the two triangles out in the plane on the two sides of their common edge, and a vector keeps its direction in that common plane. The unfolding depends only on the two triangles, that is, on five edge lengths. So faces and edges pose no problem. The problem is the vertex.
 
 Do the same unfolding with all the faces around a vertex $i$. Cut the faces along one edge leaving $i$, the reference edge, and flatten them one after another into the plane: the first face with the reference edge along the positive $x$ axis, the next face on the other side of the next edge, and so on around the vertex, as in Figure~\ref{fig:cone_rescale}. The faces form a fan around $i$, and their angles at $i$ add up to the \emph{total angle}
 \begin{equation}
@@ -400,7 +585,7 @@ To compute~(\ref{eqn:cone_angle}) the program must walk around each vertex in th
 \end{figure}
 
 \paragraph{Which corner lies between two steps.} When the walk goes from \code{e} to \code{next = e->pair->next}, it crosses one corner at $v$: that of the face to the right of \code{e}, which is the face to the left of \code{next}. Counterclockwise, that corner starts at \code{next} and ends at \code{e}. Its angle is the angle of the face of \code{next} at the origin of \code{next}. The small helper \code{angleAtOrigin} returns exactly this: it finds the position \code{a} of the half edge among the three half edges of its face, so that the half edge goes from \code{v[a]} to \code{v[a+1]}, and returns \code{angle[a]}, the corner angle at \code{v[a]}, its origin:
-\lstinputlisting[firstline=96, lastline=103, firstnumber=96]{../src/IntrinsicConnection.h}
+\lstinputlisting[firstline=104, lastline=111, firstnumber=104]{../src/IntrinsicConnection.h}
 
 \paragraph{Clockwise walk, negative angles.} Because the walk is clockwise, the program builds~(\ref{eqn:cone_angle}) backwards: it starts at $e_0$ with $\theta = 0$ and \emph{subtracts} the angle of each corner it crosses. In the counterclockwise numbering $e_0, e_1, \ldots, e_{n-1}$, the first step goes from $e_0$ to $e_{n-1}$ across the corner $\alpha_{n-1}$, and the program gives $e_{n-1}$ the angle $-\alpha_{n-1}$. By~(\ref{eqn:cone_angle}) the counterclockwise angle of $e_{n-1}$ is $\alpha_0 + \cdots + \alpha_{n-2} = \Theta_i - \alpha_{n-1}$. The next step gives $e_{n-2}$ the angle $-\alpha_{n-1} - \alpha_{n-2}$, while~(\ref{eqn:cone_angle}) gives $\Theta_i - \alpha_{n-1} - \alpha_{n-2}$, and so on. Every edge other than $e_0$ gets
 \begin{equation*}
@@ -448,18 +633,18 @@ exactly one full turn less: the same direction, and the same rotation, since $R(
 
 \paragraph{Boundary vertices.} At a boundary vertex the directions do not form a circle but an arc, from the boundary edge on one side to the boundary edge on the other: there is no loop to close, and we do not rescale, $s_i = 1$. This keeps a flat sheet exactly flat: the corner of a rectangle keeps its angle $\pi/2$.
 
-\paragraph{The code.} Here is the walk around every vertex, the total angle and the scale~(\ref{eqn:scale})~[\,$s_i = 2\pi/\Theta_i,\ \varphi = s_i\theta$\,], followed, on lines 125 to 138, by the connection of every corner, which we explain in Section~\ref{section:int_connection}:
-\lstinputlisting[firstline=104, lastline=138, firstnumber=104]{../src/IntrinsicConnection.h}
-Line by line, for lines 104 to 124:
+\paragraph{The code.} Here is the walk around every vertex, the total angle and the scale~(\ref{eqn:scale})~[\,$s_i = 2\pi/\Theta_i,\ \varphi = s_i\theta$\,], followed, on lines 133 to 146, by the connection of every corner, which we explain in Section~\ref{section:int_connection}:
+\lstinputlisting[firstline=112, lastline=146, firstnumber=112]{../src/IntrinsicConnection.h}
+Line by line, for lines 112 to 132:
 \begin{itemize}
-\item Line 107 starts at the reference half edge, $e = e_0$ = \code{vi.edge}, and lines 108 and 109 store $\theta(e_0) = 0$ in the map \code{outAngle}, which keeps the cone angle of every outgoing half edge.
-\item Line 112 takes the pair of the current half edge. If it has no face (line 113), the walk has passed the last face of a boundary vertex: there is nothing clockwise beyond, and the loop ends with \code{boundary} set.
-\item Line 114 is the clockwise step of Figure~\ref{fig:t3_halfedge}, \code{next = e->pair->next}.
-\item Line 115 subtracts the angle of the corner just crossed, the corner of the face of \code{next} at its origin: this is~(\ref{eqn:cone_angle}) walked backwards.
-\item Line 116 ends the loop when the walk is back at $e_0$, after crossing the last corner. At that point $\theta = -\Theta_i$. Otherwise line 117 stores the cone angle of \code{next}, and line 118 moves on.
-\item Line 121 is the total angle~(\ref{eqn:total_angle})~[\,$\Theta_i = \sum_{f\ni i}\alpha_{i,f}$\,], $\Theta_i = -\theta$, the sum of all the corners crossed.
-\item Line 122 records whether the vertex is on the boundary; the second test, \code{!vi.edge->face}, says the same as the first for the meshes built by \code{linkBoundary}, and is only a safeguard.
-\item Line 123 is the scale~(\ref{eqn:scale}), $s_i = 2\pi/\Theta_i$ for an interior vertex and $1$ at the boundary.
+\item Line 115 starts at the reference half edge, $e = e_0$ = \code{vi.edge}, and lines 116 and 117 store $\theta(e_0) = 0$ in the map \code{outAngle}, which keeps the cone angle of every outgoing half edge.
+\item Line 120 takes the pair of the current half edge. If it has no face (line 121), the walk has passed the last face of a boundary vertex: there is nothing clockwise beyond, and the loop ends with \code{boundary} set.
+\item Line 122 is the clockwise step of Figure~\ref{fig:t3_halfedge}, \code{next = e->pair->next}.
+\item Line 123 subtracts the angle of the corner just crossed, the corner of the face of \code{next} at its origin: this is~(\ref{eqn:cone_angle}) walked backwards.
+\item Line 124 ends the loop when the walk is back at $e_0$, after crossing the last corner. At that point $\theta = -\Theta_i$. Otherwise line 125 stores the cone angle of \code{next}, and line 126 moves on.
+\item Line 129 is the total angle~(\ref{eqn:total_angle})~[\,$\Theta_i = \sum_{f\ni i}\alpha_{i,f}$\,], $\Theta_i = -\theta$, the sum of all the corners crossed.
+\item Line 130 records whether the vertex is on the boundary; the second test, \code{!vi.edge->face}, says the same as the first for the meshes built by \code{linkBoundary}, and is only a safeguard.
+\item Line 131 is the scale~(\ref{eqn:scale}), $s_i = 2\pi/\Theta_i$ for an interior vertex and $1$ at the boundary.
 \end{itemize}
 
 \subsection{What the vertex normal does instead}
@@ -530,7 +715,7 @@ Both spread the defect of $69.47^\circ$ over the five corners, but differently. 
 \section{Stage 5, the Corner Rotations: from a Vertex Chart into a Face Chart}
 \label{section:int_connection}
 
-We now have a flat chart at every vertex, made from the angles, and a flat chart in every face, the layout with the frame along its $x$ axis. The finite element method needs one more thing, the third ingredient of Stage 4: for each corner, the change of frame~(\ref{eqn:r3_transition})~[\,$u_B = R(-\gamma_{AB})u_A$\,] that converts the coordinates of a vector in the chart of the vertex into its coordinates in the chart of the face. In the smooth theory it would be the parallel transport~(\ref{eqn:r3_transport})~[\,$u(s) = R(-\int_0^s\theta)\,u(0)$\,] along the short way from the vertex into the face, combined with the change of frame; on the mesh it must be chosen, and the choice carries the curvature. With it, Stage 5 ends with the finite element space (Section~\ref{section:r3_space}).
+We now have a flat chart at every vertex, made from the angles, and a flat chart in every face, the image of the reference triangle under $M$, with the frame along its $x$ axis. The finite element method needs one more thing, the third ingredient of Stage 4: for each corner, the change of frame~(\ref{eqn:r3_transition})~[\,$u_B = R(-\gamma_{AB})u_A$\,] that converts the coordinates of a vector in the chart of the vertex into its coordinates in the chart of the face. In the smooth theory it would be the parallel transport~(\ref{eqn:r3_transport})~[\,$u(s) = R(-\int_0^s\theta)\,u(0)$\,] along the short way from the vertex into the face, combined with the change of frame; on the mesh it must be chosen, and the choice carries the curvature. With it, Stage 5 ends with the finite element space (Section~\ref{section:r3_space}).
 
 \subsection{What the finite element method needs}
 
@@ -637,9 +822,9 @@ with no mismatch at all: $k = 1 - 1 = 0$, the exact rotation $m(u) = c$ is the s
 \label{fig:corner_map}
 \end{figure}
 
-\paragraph{The code.} Lines 125 to 138 of the listing of Section~\ref{section:int_vertex} evaluate~(\ref{eqn:intrinsic_rho}) for every corner of every face. The loop over the corners is:
-\lstinputlisting[firstline=131, lastline=137, firstnumber=131]{../src/IntrinsicConnection.h}
-Line 132 is the scale $s_i$ of the vertex \code{v[a]}. Line 133 reads the cone angle of \code{h[a]}, the half edge from \code{v[a]} to \code{v[a+1]}. It is the first edge $e$ of the corner in the counterclockwise order: the face lies to the left of \code{h[a]}, so turning counterclockwise from \code{h[a]} sweeps through the face to the edge towards \code{v[a+2]}. So this is $\theta_e$, in the code's convention, and the corner spans $[\theta_e, \theta_e + \alpha]$ in the cone, as the comment says. Line 134 is the first bracket of~(\ref{eqn:intrinsic_rho}), the bisector in the face, $\beta_e + \alpha/2$, with $\beta_e$ = \code{edgeAngle[a]} from \code{layOut}. Line 135 is the second bracket, the bisector in the plane of the vertex, $s_i(\theta_e + \alpha/2)$. Line 136 stores the rotation $R(\rho_i^f)$ by its first column $(\cos\rho_i^f, \sin\rho_i^f)$, which determines the whole matrix~(\ref{eqn:s3a_rotation}); \code{std::polar(1.0, x)} returns the pair $(\cos x, \sin x)$ as a \code{std::complex}, and Section~\ref{section:int_matrix} explains why a rotation of the plane can be stored as one complex number. \code{AssembleStiffnessElementIntrinsic} of \code{FEM.cpp} rebuilds the $2 \times 2$ matrix from the pair (Section~\ref{section:r3_stage8}). The code's negative $\theta_e$ is $\Theta_i$ smaller than that of~(\ref{eqn:cone_angle}), so line 135 is $s_i\Theta_i = 2\pi$ smaller, and the stored rotation is the same, by $R(\alpha + 2\pi) = R(\alpha)$.
+\paragraph{The code.} Lines 133 to 146 of the listing of Section~\ref{section:int_vertex} evaluate~(\ref{eqn:intrinsic_rho}) for every corner of every face. The loop over the corners is:
+\lstinputlisting[firstline=139, lastline=145, firstnumber=139]{../src/IntrinsicConnection.h}
+Line 140 is the scale $s_i$ of the vertex \code{v[a]}. Line 141 reads the cone angle of \code{h[a]}, the half edge from \code{v[a]} to \code{v[a+1]}. It is the first edge $e$ of the corner in the counterclockwise order: the face lies to the left of \code{h[a]}, so turning counterclockwise from \code{h[a]} sweeps through the face to the edge towards \code{v[a+2]}. So this is $\theta_e$, in the code's convention, and the corner spans $[\theta_e, \theta_e + \alpha]$ in the cone, as the comment says. Line 142 is the first bracket of~(\ref{eqn:intrinsic_rho}), the bisector in the face, $\beta_e + \alpha/2$, with $\beta_e$ = \code{edgeAngle[a]}, the direction~(\ref{eqn:edge_angle}) of the edge $M(\hat P_{a+1} - \hat P_a)$ computed in \code{layOut}. Line 143 is the second bracket, the bisector in the plane of the vertex, $s_i(\theta_e + \alpha/2)$. Line 144 stores the rotation $R(\rho_i^f)$ by its first column $(\cos\rho_i^f, \sin\rho_i^f)$, which determines the whole matrix~(\ref{eqn:s3a_rotation}); \code{std::polar(1.0, x)} returns the pair $(\cos x, \sin x)$ as a \code{std::complex}, and Section~\ref{section:int_matrix} explains why a rotation of the plane can be stored as one complex number. \code{AssembleStiffnessElementIntrinsic} of \code{FEM.cpp} rebuilds the $2 \times 2$ matrix from the pair (Section~\ref{section:r3_stage8}). The code's negative $\theta_e$ is $\Theta_i$ smaller than that of~(\ref{eqn:cone_angle}), so line 143 is $s_i\Theta_i = 2\pi$ smaller, and the stored rotation is the same, by $R(\alpha + 2\pi) = R(\alpha)$.
 
 \begin{example}
 \label{ex:int_rho}
@@ -721,7 +906,7 @@ The unfolding, on the other hand, comes back rotated by the holonomy of the vert
 \end{equation*}
 by property (c), because every $\rho_i^{f_m}$ appears in the angle once with the sign $+$ and once with the sign $-$. In the cone of five equilateral triangles, each step from one face to the next adds $(1 - 1.2) \times \frac12(60^\circ + 60^\circ) = -0.2 \times 60^\circ = -12^\circ$ to the unfolding, five steps add $-60^\circ$, and the unfolding contributes $+60^\circ$. The vertex plane does not ignore the curvature; it accounts for it by correcting the transport between consecutive faces, each by a share of the defect proportional to the angle crossed.
 
-\paragraph{Where the curvature sits.} In the language of Section~\ref{section:r3_curvature}: the frame is constant on each face, the $x$ axis of its layout, and there is one frame at each vertex, the reference edge of its stretched cone. The connection form vanishes inside every face, and so does its curl. The corner angles $\rho_i^f$ are the changes of frame between the chart of a vertex and the charts of its faces: the discrete counterpart of~(\ref{eqn:r3_transition})~[\,$u_B = R(-\gamma_{AB})u_A$\,]. A curl cannot be removed by turning frames, so the curvature has been moved into the corner rotations. Glued to each other across the edges by the unfoldings, the face charts around a vertex multiply to $R(\kappa_i)$, the holonomy~(\ref{eqn:r3_holonomy}) with all of $\int K\,dA$ concentrated at one point. Glued to the single chart of the vertex, as the finite element method glues them, the composite rotations $R(\rho_i^g - \rho_i^f)$ multiply to $I$. The two gluings differ by $\delta_{fg} = (1 - s_i)\,\frac12(\alpha_f + \alpha_g)$ per step, and these differences add up to $-\kappa_i$: the bisector rule spreads the curvature of the vertex over its corners, in proportion to their angles.
+\paragraph{Where the curvature sits.} In the language of Section~\ref{section:r3_curvature}: the frame is constant on each face, the $x$ axis of the plane of its matrix $M$, and there is one frame at each vertex, the reference edge of its stretched cone. The connection form vanishes inside every face, and so does its curl. The corner angles $\rho_i^f$ are the changes of frame between the chart of a vertex and the charts of its faces: the discrete counterpart of~(\ref{eqn:r3_transition})~[\,$u_B = R(-\gamma_{AB})u_A$\,]. A curl cannot be removed by turning frames, so the curvature has been moved into the corner rotations. Glued to each other across the edges by the unfoldings, the face charts around a vertex multiply to $R(\kappa_i)$, the holonomy~(\ref{eqn:r3_holonomy}) with all of $\int K\,dA$ concentrated at one point. Glued to the single chart of the vertex, as the finite element method glues them, the composite rotations $R(\rho_i^g - \rho_i^f)$ multiply to $I$. The two gluings differ by $\delta_{fg} = (1 - s_i)\,\frac12(\alpha_f + \alpha_g)$ per step, and these differences add up to $-\kappa_i$: the bisector rule spreads the curvature of the vertex over its corners, in proportion to their angles.
 
 \paragraph{Changes of frame on the mesh.} Two arbitrary choices remain in the discrete geometry, and neither may change the result.
 \begin{itemize}
@@ -891,7 +1076,7 @@ by the coercivity of Stage 2: the system is positive definite, and by Stage 3 it
 &= \big(\hat\nabla\hat\phi_i^T\, G_f^{-1}\, \hat\nabla\hat\phi_j\big)\, R_i^TR_j\cdot (2A_f)\cdot\tfrac12 && \text{see below} \\
 &= A_f\,(\nabla\phi_i\cdot\nabla\phi_j)\; R(\rho_i^f)^TR(\rho_j^f) && \text{Prop.~\ref{prop:metric_only}.}
 \end{align*}
-The line marked ``numbers out'' uses $(cR)^T = c\,R^T$ for a number $c$. The line marked ``see below'' does three things: the double sum is the matrix product $\hat\nabla\hat\phi_i^T G_f^{-1}\hat\nabla\hat\phi_j$; $\sqrt{\det G_f} = 2A_f$; and $\int_{\hat K}d\xi = \frac12$. The derivatives of the reference hats are constants, the reference gradients~(\ref{eqn:shape_gradients}), so the integrand is constant and the integral is the integrand times the flat area of $\hat K$. By properties (b) and (c) the rotation part is $R(\rho_i^f)^TR(\rho_j^f) = R(-\rho_i^f)R(\rho_j^f) = R(\rho_j^f - \rho_i^f)$, the rotation by the difference of the two corner angles. Every factor of the result comes from the metric and the corner rotations: $A_f$ from Heron's formula~(\ref{eqn:heron})~[\,$A_f = \sqrt{\sigma(\sigma - \ell_{12})(\sigma - \ell_{13})(\sigma - \ell_{23})}$\,]; the inner products of the gradients either from $G_f^{-1}$ or, as the code does, as plain inner products of the gradients~(\ref{eqn:intrinsic_gradient})~[\,$\nabla\phi_a = \frac{\mathcal J(\bar x_c - \bar x_b)}{2A_f}$\,] on the layout~(\ref{eqn:layout}), the chart in which $G = I$; and the rotations from~(\ref{eqn:intrinsic_rho})~[\,$\rho_i^f = (\beta_e + \tfrac\alpha2) - s_i(\theta_e + \tfrac\alpha2)$\,].
+The line marked ``numbers out'' uses $(cR)^T = c\,R^T$ for a number $c$. The line marked ``see below'' does three things: the double sum is the matrix product $\hat\nabla\hat\phi_i^T G_f^{-1}\hat\nabla\hat\phi_j$; $\sqrt{\det G_f} = 2A_f$; and $\int_{\hat K}d\xi = \frac12$. The derivatives of the reference hats are constants, the reference gradients~(\ref{eqn:shape_gradients}), so the integrand is constant and the integral is the integrand times the flat area of $\hat K$. By properties (b) and (c) the rotation part is $R(\rho_i^f)^TR(\rho_j^f) = R(-\rho_i^f)R(\rho_j^f) = R(\rho_j^f - \rho_i^f)$, the rotation by the difference of the two corner angles. Every factor of the result comes from the metric and the corner rotations: $A_f$ from the matrix of the face,~(\ref{eqn:face_area})~[\,$A_f = \frac12\det M$\,]; the inner products of the gradients either from $G_f^{-1}$ or, as the code does, as plain inner products of the gradients~(\ref{eqn:intrinsic_gradient})~[\,$\nabla\phi_a = M^{-T}\hat\nabla\hat\phi_a$\,] on the layout~(\ref{eqn:layout})~[\,$\bar x_a = M\hat P_a$\,], the chart in which $G = I$; and the rotations from~(\ref{eqn:intrinsic_rho})~[\,$\rho_i^f = (\beta_e + \tfrac\alpha2) - s_i(\theta_e + \tfrac\alpha2)$\,].
 
 \paragraph{The mass.} The same substitution in the mass integral of~(\ref{eqn:r3_ML}):
 \begin{align*}
@@ -910,15 +1095,15 @@ the consistent mass~(\ref{eqn:consistent_mass})~[\,$\mathrm M^f_{ab} = \frac{A_f
 \mathrm M^f_{ii} &= \frac{A_f}{3}\,I ,
 \end{aligned}
 \end{equation}
-with $A_f$ from Heron's formula, the gradients from the layout, and the rotations from the bisectors. It is the element matrix~(\ref{eqn:element_matrix})~[\,$\mathrm L^f_{ab} = A_f(g_a^f\cdot g_b^f)(R_a^f)^TR_b^f$\,] of Part~\ref{part:matrix}, block for block; only the way its three ingredients are computed has changed:
+with $A_f = \frac12\det M$, the gradients $\nabla\phi_a = M^{-T}\hat\nabla\hat\phi_a$, and the rotations from the bisectors. It is the element matrix~(\ref{eqn:element_matrix})~[\,$\mathrm L^f_{ab} = A_f(g_a^f\cdot g_b^f)(R_a^f)^TR_b^f$\,] of Part~\ref{part:matrix}, block for block; only the way its three ingredients are computed has changed:
 \begin{center}
 \footnotesize
 \begin{tabular}{p{0.15\linewidth} p{0.37\linewidth} p{0.37\linewidth}}
 \toprule
 ingredient & Part~\ref{part:matrix} (extrinsic) & Part~\ref{part:intrinsic} (intrinsic) \\
 \midrule
-area $A_f$ & $\frac12|e_1\times e_2|$, from the positions & Heron's formula, from the lengths \\
-gradient & $g_a^f = T_f^T\nabla\phi_a$, (\ref{eqn:grad_face}), from $B$ in $\R^3$ & $\nabla\phi_a = \mathcal J(\bar x_c - \bar x_b)/(2A_f)$ on the layout, (\ref{eqn:intrinsic_gradient}) \\
+area $A_f$ & $\frac12|e_1\times e_2|$, from the positions & $\frac12\det M$, (\ref{eqn:face_area}), from the lengths \\
+gradient & $g_a^f = T_f^T\nabla\phi_a$, (\ref{eqn:grad_face}), from $B$ in $\R^3$ & $\nabla\phi_a = M^{-T}\hat\nabla\hat\phi_a$, (\ref{eqn:intrinsic_gradient}), from $M$ in $\R^2$ \\
 rotation $R_a^f$ & $T_f^TQ_{a\to f}T_a$, (\ref{eqn:connection}): frames and normals & $R(\rho_a^f)$, (\ref{eqn:intrinsic_rho}): matched bisectors \\
 \bottomrule
 \end{tabular}
@@ -944,13 +1129,15 @@ R\big((\rho_j^f - \gamma) - (\rho_i^f - \gamma)\big) = R(\rho_j^f - \gamma - \rh
 \end{equation*}
 the element matrix does not depend on the frame we chose in the face, the invariance of Section~\ref{section:r3_covariance} on one face.
 
-\paragraph{The code.} The intrinsic element is the function \code{AssembleStiffness\-Element\-Embedded2} of Section~\ref{section:element}, with its three ingredients fetched from \code{IntrinsicConnection.h}:
-\lstinputlisting[firstline=931, lastline=956, firstnumber=931]{../src/FEM.cpp}
+\paragraph{The code.} The intrinsic element is the function \code{AssembleStiffness\-Element\-Embedded2} of Section~\ref{section:element}, line for line, with the $3\times 2$ matrix $B$ of the face in space replaced by the $2\times 2$ matrix $M$ of the face in its plane:
+\lstinputlisting[firstline=931, lastline=963, firstnumber=931]{../src/FEM.cpp}
 \begin{itemize}
-\item Line 939 fetches the geometry of the face computed from the edge lengths: \code{g.area} is $A_f$ (Heron), \code{g.grad[a]} is $\nabla\phi_a$ on the layout, and \code{g.rho[a]} holds the pair $(\cos\rho_a^f, \sin\rho_a^f)$.
-\item Lines 941 to 945 build $R(\rho_a^f)$ from that pair, by~(\ref{eqn:s3a_rotation})~[\,$R(\alpha) = \left(\begin{smallmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha\end{smallmatrix}\right)$\,]: \code{c} is $\cos\rho_a^f$, \code{s} is $\sin\rho_a^f$, and Eigen's comma initializer fills the matrix row by row, $(c, -s)$ and $(s, c)$.
-\item Line 950 is $w_{ij} = A_f\,\nabla\phi_i\cdot\nabla\phi_j$, a dot product of two plane vectors; Part~\ref{part:matrix} needed the projection $T_f^T$ first to get to the plane (lines 377--378), and here the gradients are already in it.
-\item Lines 951 and 952 are~(\ref{eqn:intrinsic_element}): $w_{ii}I$ on the diagonal, $w_{ij}R_i^TR_j$ off it. Unlike Part~\ref{part:matrix}, the loop does not skip $i < j$: it computes every block, which costs a few more products and keeps the code a literal transcription of the matrix written out above.
+\item Line 940 fetches the geometry of the face computed from the edge lengths in \code{layOut} (Section~\ref{section:int_triangle}), and line 941 takes its matrix $M$ of~(\ref{eqn:face_map_entries}). Where Part~\ref{part:matrix} filled $B$ from the positions, nothing here reads a position.
+\item Line 942 is $M^{-T}$, and line 943 the area~(\ref{eqn:face_area})~[\,$A_f = \frac12\det M$\,]; Part~\ref{part:matrix} computed the area from a cross product in space instead.
+\item Lines 944 to 946 are the gradients~(\ref{eqn:intrinsic_gradient})~[\,$\nabla\phi_a = M^{-T}\hat\nabla\hat\phi_a$\,], with the reference gradients \code{intrinsic::refGrad} of~(\ref{eqn:shape_gradients}). The comment on line 944 is the comment of Part~\ref{part:matrix}'s code with $M$ in place of $B$. The vectors \code{gradN[a]} are already vectors of the plane of the face, in the face frame.
+\item Line 949 fetches \code{g.rho[a]}, the pair $(\cos\rho_a^f, \sin\rho_a^f)$, and lines 948 to 952 build $R(\rho_a^f)$ from that pair, by~(\ref{eqn:s3a_rotation})~[\,$R(\alpha) = \left(\begin{smallmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha\end{smallmatrix}\right)$\,]: \code{c} is $\cos\rho_a^f$, \code{s} is $\sin\rho_a^f$, and Eigen's comma initializer fills the matrix row by row, $(c, -s)$ and $(s, c)$.
+\item Line 957 is $w_{ij} = A_f\,\nabla\phi_i\cdot\nabla\phi_j$, a dot product of two plane vectors; Part~\ref{part:matrix} needed the projection $T_f^T$ first to get to the plane (lines 377--378), and here the gradients are already in it.
+\item Lines 958 and 959 are~(\ref{eqn:intrinsic_element}): $w_{ii}I$ on the diagonal, $w_{ij}R_i^TR_j$ off it. Unlike Part~\ref{part:matrix}, the loop does not skip $i < j$: it computes every block, which costs a few more products and keeps the code a literal transcription of the matrix written out above.
 \end{itemize}
 
 \subsection{Stage 8: assembly and the linear system}
@@ -965,14 +1152,14 @@ the element matrix does not depend on the frame we chose in the face, the invari
 The result is a $2n \times 2n$ symmetric matrix with one $2\times 2$ block per pair of neighboring vertices. Then, as in Part~\ref{part:matrix}: the scaling by the lumped mass,~(\ref{eqn:scaled_system})~[\,$(I + \Delta t\,\mathrm M^{-1}\mathrm L)\,\mathrm u = \mathrm u^0$\,]; the Dirichlet rows of the source, which replace the two untested equations of $s$ by the prescribed value of $u_s$; the sparse LU factorization and the solution.
 
 \paragraph{The code.} The assembly is \code{AssembleMatrix2} of Section~\ref{section:assembly} with the intrinsic element:
-\lstinputlisting[firstline=958, lastline=982, firstnumber=958]{../src/FEM.cpp}
-Line 960 computes the intrinsic geometry of the whole mesh once (Sections~\ref{section:int_triangle}--\ref{section:int_connection}) and stores it, because the drawing needs it too; line 969 is the only other difference from \code{AssembleMatrix2}, the call of the intrinsic element. Lines 970 to 979 add $\Delta t$ times each $2\times 2$ block into the global matrix at rows $2i, 2i+1$ and columns $2j, 2j+1$, the index map~(\ref{eqn:index_map}) of Part~\ref{part:matrix}. The rest of the program is Part~\ref{part:matrix}'s: \code{main} assembles the lumped mass, scales the system, replaces the rows of the source and factors (Section~\ref{section:solve}). Three lines choose between the two methods without changing the line numbers of the rest of the file: line 554 reads the option \code{--intrinsic} into \code{g\_intrinsic} (declared, together with the stored geometry, on lines 143--144); line 638 calls \code{AssembleMatrixIntrinsic} instead of \code{AssembleMatrix2} when it is set; and line 775 draws each vector with \code{intrinsic::lift} instead of the rotation about the vertex normal.
+\lstinputlisting[firstline=965, lastline=989, firstnumber=965]{../src/FEM.cpp}
+Line 967 computes the intrinsic geometry of the whole mesh once (Sections~\ref{section:int_triangle}--\ref{section:int_connection}) and stores it, because the drawing needs it too; line 976 is the only other difference from \code{AssembleMatrix2}, the call of the intrinsic element. Lines 977 to 986 add $\Delta t$ times each $2\times 2$ block into the global matrix at rows $2i, 2i+1$ and columns $2j, 2j+1$, the index map~(\ref{eqn:index_map}) of Part~\ref{part:matrix}. The rest of the program is Part~\ref{part:matrix}'s: \code{main} assembles the lumped mass, scales the system, replaces the rows of the source and factors (Section~\ref{section:solve}). Three lines choose between the two methods without changing the line numbers of the rest of the file: line 554 reads the option \code{--intrinsic} into \code{g\_intrinsic} (declared, together with the stored geometry, on lines 143--144); line 638 calls \code{AssembleMatrixIntrinsic} instead of \code{AssembleMatrix2} when it is set; and line 775 draws each vector with \code{intrinsic::lift} instead of the rotation about the vertex normal.
 
 \paragraph{The same reference direction as Part~\ref{part:matrix}.} The reference direction $\varphi = 0$ of a vertex is its reference edge, the same edge whose projection is the frame vector $t_i$ of Part~\ref{part:matrix}. So both methods read the coordinates of a vertex vector as an angle from the same edge, and the value prescribed at the source, $u_s = (\cos 120^\circ, \sin 120^\circ)$, means in both ``$120^\circ$ from the reference edge'' in each method's own vertex plane. The two solutions can be compared number by number, as Section~\ref{section:int_experiments} does.
 
 \paragraph{Drawing the result.} The positions of the vertices return only at the very end, to draw. To draw the coordinates $u_i$, take their angle $\varphi = \operatorname{atan2}(u_{i,2}, u_{i,1})$ in the plane of the vertex, and the cone angle $\theta = \varphi / s_i$, which undoes the stretching~(\ref{eqn:scale})~[\,$\varphi = s_i\theta$\,]; find the corner that contains it; and draw the direction in the plane of that face, turned from the first edge of the corner by $u = \theta - \theta_e$, the angle of the direction inside the corner. This is the function \code{lift}, which receives the two coordinates packed as \code{z} $= u_{i,1} + \mathrm i\,u_{i,2}$, only so that \code{std::arg(z)} computes $\operatorname{atan2}(u_{i,2}, u_{i,1})$:
-\lstinputlisting[firstline=145, lastline=169, firstnumber=145]{../src/IntrinsicConnection.h}
-Line 148 is $\theta = \varphi/s_i$. Since \code{std::arg} returns an angle in $(-\pi, \pi]$, $\theta$ lies in $(-\Theta_i/2, \Theta_i/2]$, and line 149 subtracts $\Theta_i$ from the positive values to bring $\theta$ into $[-\Theta_i, 0]$, where the code's corners are; it is the shift of Section~\ref{section:int_vertex} once more, the same direction. Lines 152 to 163 go around the vertex with the clockwise iterator and, for each corner, compute the distance from $\theta$ to the interval $[\theta_e, \theta_e + \alpha]$ of the corner, zero if $\theta$ is inside; the corner with the smallest distance is kept. At an interior vertex one corner contains $\theta$; at a boundary vertex the direction may point out of the mesh, and the nearest corner is used. Lines 164 to 166 take the face of that corner in space: its normal $n$ and the unit vector along its first edge. Line 167 is the angle $u = \theta - \theta_e$, and line 168 turns the edge by $u$ counterclockwise about $n$ in the plane of the face, $\cos u$ times the edge plus $\sin u$ times its quarter turn $n \times$ edge.
+\lstinputlisting[firstline=153, lastline=177, firstnumber=153]{../src/IntrinsicConnection.h}
+Line 156 is $\theta = \varphi/s_i$. Since \code{std::arg} returns an angle in $(-\pi, \pi]$, $\theta$ lies in $(-\Theta_i/2, \Theta_i/2]$, and line 157 subtracts $\Theta_i$ from the positive values to bring $\theta$ into $[-\Theta_i, 0]$, where the code's corners are; it is the shift of Section~\ref{section:int_vertex} once more, the same direction. Lines 160 to 171 go around the vertex with the clockwise iterator and, for each corner, compute the distance from $\theta$ to the interval $[\theta_e, \theta_e + \alpha]$ of the corner, zero if $\theta$ is inside; the corner with the smallest distance is kept. At an interior vertex one corner contains $\theta$; at a boundary vertex the direction may point out of the mesh, and the nearest corner is used. Lines 172 to 174 take the face of that corner in space: its normal $n$ and the unit vector along its first edge. Line 175 is the angle $u = \theta - \theta_e$, and line 176 turns the edge by $u$ counterclockwise about $n$ in the plane of the face, $\cos u$ times the edge plus $\sin u$ times its quarter turn $n \times$ edge.
 
 %%% ----------------------------------------------------------------------
 \section{Experiments}
@@ -1026,8 +1213,8 @@ Line 613 finds the first face \code{f0} of the source and its corner \code{a0}; 
 \toprule
 & extrinsic, mean & extrinsic, max & intrinsic, max \\
 \midrule
-flat sheet & $7 \cdot 10^{-15}$ & $5 \cdot 10^{-14}$ & $7 \cdot 10^{-13}$ \\
-parallel folds & $1 \cdot 10^{-14}$ & $4 \cdot 10^{-14}$ & $3 \cdot 10^{-13}$ \\
+flat sheet & $7 \cdot 10^{-15}$ & $5 \cdot 10^{-14}$ & $6 \cdot 10^{-14}$ \\
+parallel folds & $1 \cdot 10^{-14}$ & $4 \cdot 10^{-14}$ & $2 \cdot 10^{-13}$ \\
 Miura-ori & $7.42^\circ$ & $21.9^\circ$ & $2 \cdot 10^{-13}$ \\
 \bottomrule
 \end{tabular}
@@ -1127,12 +1314,12 @@ The global $2\times 2$ blocks are sums of such blocks, hence of the form $p\,I +
 \end{equation*}
 one complex equation, that is, two real equations, per vertex, in $n$ complex unknowns. The symmetry of the real system, $\mathrm L_{ji} = \mathrm L_{ij}^T$, becomes $\mathrm L_{ji} = \overline{\mathrm L_{ij}}$: the complex matrix is \emph{Hermitian}. (The extrinsic system of Part~\ref{part:matrix} has the same property: its blocks $(R_a^f)^TR_b^f$ are rotations too. This is how Part~\ref{part:ga} writes it.)
 
-\paragraph{The code.} \code{IntrinsicConnection.h} computes each corner rotation as \code{std::polar(1.0, rho)}, the unit complex number $e^{\mathrm i\rho_i^f}$ (line 136); \code{FEM.cpp} turns it back into $R(\rho_i^f)$ (Section~\ref{section:r3_stage7}). The comparison program \code{ga\_fem.cpp} instead assembles and solves the complex system directly, in \code{intrinsicform::solve}:
+\paragraph{The code.} \code{IntrinsicConnection.h} computes each corner rotation as \code{std::polar(1.0, rho)}, the unit complex number $e^{\mathrm i\rho_i^f}$ (line 144); \code{FEM.cpp} turns it back into $R(\rho_i^f)$ (Section~\ref{section:r3_stage7}). The comparison program \code{ga\_fem.cpp} instead assembles and solves the complex system directly, in \code{intrinsicform::solve}:
 \lstinputlisting[firstline=198, lastline=228, firstnumber=198]{../src/ga_fem.cpp}
 \begin{itemize}
-\item Lines 205 to 207 fetch the precomputed \code{FaceGeometry} of the face, with \code{g.area} $= A_f$, \code{g.grad[a]} $= \nabla\phi_a$ on the layout, and \code{g.rho[a]} $= e^{\mathrm i\rho_a^f}$.
+\item Lines 204 to 206 fetch the corners of the face and its \code{FaceGeometry}, which holds the matrix \code{g.M} $= M$ of~(\ref{eqn:face_map_entries}) and the corner rotations \code{g.rho[a]} $= e^{\mathrm i\rho_a^f}$. Line 207 computes from $M$ the area~(\ref{eqn:face_area})~[\,$A_f = \frac12\det M$\,] and the matrix $M^{-T}$ of the gradients~(\ref{eqn:intrinsic_gradient}).
 \item Line 209 is the lumped mass $\mathrm M^f_{ii} = A_f/3$, added to the vertex \code{v[a]}: assembled, the mass of a vertex is one third of the area of its faces.
-\item Lines 210 to 213 are the element~(\ref{eqn:int_matrix_element}) and its assembly. The corner \code{a} is $i$ and the corner \code{b} is $j$, so the entry of the map \code{A} at the key (\code{v[a]->ID}, \code{v[b]->ID}) is $\mathrm L_{ij}$; the \code{+=} is the sum over faces of the assembly. Line 211 is the rotation $e^{\mathrm i(\rho_j^f - \rho_i^f)}$, computed as $e^{\mathrm i\rho_j^f}\,\overline{e^{\mathrm i\rho_i^f}}$; on the diagonal it is $1$. Line 212 multiplies by $A_f\, \nabla\phi_i\cdot\nabla\phi_j$, and also by the time step $\Delta t$, so that \code{A} holds $\Delta t\, \mathrm L$.
+\item Lines 210 to 213 are the element~(\ref{eqn:int_matrix_element}) and its assembly. The corner \code{a} is $i$ and the corner \code{b} is $j$, so the entry of the map \code{A} at the key (\code{v[a]->ID}, \code{v[b]->ID}) is $\mathrm L_{ij}$; the \code{+=} is the sum over faces of the assembly. Line 211 is the rotation $e^{\mathrm i(\rho_j^f - \rho_i^f)}$, computed as $e^{\mathrm i\rho_j^f}\,\overline{e^{\mathrm i\rho_i^f}}$; on the diagonal it is $1$. Line 212 multiplies by $A_f\,(M^{-T}\hat\nabla\hat\phi_i)\cdot(M^{-T}\hat\nabla\hat\phi_j) = A_f\, \nabla\phi_i\cdot\nabla\phi_j$, the gradients~(\ref{eqn:intrinsic_gradient}) formed on the spot from the reference gradients \code{intrinsic::refGrad}, and also by the time step $\Delta t$, so that \code{A} holds $\Delta t\, \mathrm L$.
 \item Lines 216 to 221 build the scaled system~(\ref{eqn:scaled_system}): each row of $\Delta t\, \mathrm L$ is divided by the mass of its vertex and $1$ is added on the diagonal, except for the row of the source, which line 218 skips and line 221 replaces by a row of the identity: the Dirichlet condition.
 \item Lines 222 to 227 build the sparse matrix, put the prescribed value in the right-hand side at the source and zero elsewhere, and solve with the sparse LU factorization.
 \end{itemize}
@@ -1158,10 +1345,10 @@ Ingredient & Extrinsic (Parts~\ref{part:matrix}, \ref{part:ga}) & Intrinsic (Par
 input & positions $x_i$, normals & edge lengths $\ell_{ij}$ \\
 how it measures & vectors of $\R^3$ & metric $G_f$ in a flat chart \\
 where curvature shows & turning of the normals & rotations between the charts at the vertices \\
-face geometry & $B$, $3 \times 2$ & metric $G_f = B^T B$ from lengths, (\ref{eqn:gram}) \\
-area & $\frac12 |e_1 \times e_2|$ & Heron, (\ref{eqn:heron}) \\
-gradients & $B\,G_f^{-1}\hat\nabla\hat\phi_a$ in space & quarter turn in the layout, (\ref{eqn:intrinsic_gradient}) \\
-face frame & first edge, in space & first edge, the $x$ axis of the layout \\
+face geometry & $B$, $3 \times 2$, from the positions & $M$, $2 \times 2$, with $M^TM = G_f$ from lengths, (\ref{eqn:face_map_entries}) \\
+area & $\frac12 |e_1 \times e_2|$ & $\frac12\det M$, (\ref{eqn:face_area}) \\
+gradients & $B\,G_f^{-1}\hat\nabla\hat\phi_a$ in space & $M^{-T}\hat\nabla\hat\phi_a$ in the plane, (\ref{eqn:intrinsic_gradient}) \\
+face frame & first edge, in space & first edge, $M(1, 0)^T$, the $x$ axis \\
 vertex plane & orthogonal to the vertex normal $n_i$ & angles rescaled by $s_i = 2\pi/\Theta_i$, (\ref{eqn:scale}) \\
 where the defect goes & gaps between rolled corners, by the tilt of the faces & into every corner, in proportion to its angle \\
 corner rotation $R_i^f$ & $T_f^TQ_{i\to f}T_i$, (\ref{eqn:connection}) & $R(\rho_i^f)$, bisector to bisector, (\ref{eqn:intrinsic_rho}) \\

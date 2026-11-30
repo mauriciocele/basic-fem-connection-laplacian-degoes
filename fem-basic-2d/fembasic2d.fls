@@ -676,9 +676,6 @@ INPUT ./parts_part3b.tex
 INPUT ./parts_part3b.tex
 INPUT ./parts_part3b.tex
 INPUT parts_part3b.tex
-INPUT ../src/IntrinsicConnection.h
-INPUT ../src/IntrinsicConnection.h
-INPUT ../src/IntrinsicConnection.h
 INPUT ./figures/fig_layout_3d.tex
 INPUT ./figures/fig_layout_3d.tex
 INPUT ./figures/fig_layout_3d.tex
@@ -689,6 +686,9 @@ INPUT ./figures/fig_layout_2d.tex
 INPUT ./figures/fig_layout_2d.tex
 INPUT ./figures/fig_layout_2d.tex
 INPUT figures/fig_layout_2d.tex
+INPUT ../src/IntrinsicConnection.h
+INPUT ../src/IntrinsicConnection.h
+INPUT ../src/IntrinsicConnection.h
 INPUT ../src/IntrinsicConnection.h
 INPUT ../src/IntrinsicConnection.h
 INPUT ../src/IntrinsicConnection.h

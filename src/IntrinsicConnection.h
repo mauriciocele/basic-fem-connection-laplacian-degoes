@@ -28,25 +28,23 @@ inline void faceCorners(const Face& f, Vertex* v[3], Edge* h[3]) {
 	for (int a = 0; a < 3; ++a) v[a] = h[a]->vertex;
 }
 
-/// Heron's formula (eq. heron): the area of a triangle from its three edge lengths.
-inline double heronArea(double l0, double l1, double l2) {
-	const double s = 0.5 * (l0 + l1 + l2);
-	return std::sqrt(std::max(0.0, s * (s - l0) * (s - l1) * (s - l2)));
-}
+/// The reference triangle of Part I (Section 12.1): its vertices and the gradients
+/// of its shape functions (eq. shape_gradients). Each face is its image under M.
+inline const Vec2 refVertex[3] = { Vec2(0, 0), Vec2(1, 0), Vec2(0, 1) };
+inline const Vec2 refGrad[3] = { Vec2(-1, -1), Vec2(1, 0), Vec2(0, 1) };
 
-/// The law of cosines (eq. law_of_cosines): the angle opposite to the edge of length c in a triangle with sides a, b, c.
-inline double cornerAngle(double a, double b, double c) {
-	return std::acos(std::max(-1.0, std::min(1.0, (a * a + b * b - c * c) / (2.0 * a * b))));
-}
+/// The determinant of the columns p, q: twice the signed area they span.
+inline double cross(const Vec2& p, const Vec2& q) { return p.x()*q.y() - p.y()*q.x(); }
 
 /// What the method needs of one face, from its lengths (Section 20).
 struct FaceGeometry {
 	double length[3];   // length[a] = |h[a]|, the edge from v[a] to v[a+1]
 	double angle[3];    // the corner angle at v[a]
-	double area;
-	Vec2 x[3];          // the layout: an isometric copy of the triangle in the plane, v[0] at 0, v[1] on the x axis
-	Vec2 grad[3];       // gradients of the hat functions in the layout (eq. intrinsic_gradient)
-	double edgeAngle[3];// direction of h[a] in the layout, measured from the x axis (the face frame t_f)
+	double area;        // A_f = det(M) / 2 (eq. face_area)
+	Eigen::Matrix2d M;  // reference triangle -> plane of the face (eq. face_map)
+	Vec2 x[3];          // x[a] = M refVertex[a], the layout (eq. layout)
+	Vec2 grad[3];       // grad[a] = M^-T refGrad[a] (eq. intrinsic_gradient)
+	double edgeAngle[3];// direction of h[a] from the x axis (eq. edge_angle)
 	Complex rho[3];     // the connection from the plane of v[a] into the face, e^{T rho_a^f} (eq. intrinsic_rho)
 };
 
@@ -63,22 +61,32 @@ struct Geometry {
 	std::map<const Edge*, double> outAngle;   // the cone angle theta of every outgoing half edge (eq. cone_angle)
 };
 
-/// Section 20: lay a face out in the plane from its lengths alone and compute its area, angles and gradients.
+/// Section 29: a face from its three lengths, through the matrix M.
 inline void layOut(FaceGeometry& g) {
 	const double l01 = g.length[0], l12 = g.length[1], l20 = g.length[2];
-	g.angle[0] = cornerAngle(l01, l20, l12);
-	g.angle[1] = cornerAngle(l01, l12, l20);
-	g.angle[2] = M_PI - g.angle[0] - g.angle[1];
-	g.area = heronArea(l01, l12, l20);
-	g.x[0] = Vec2(0, 0);
-	g.x[1] = Vec2(l01, 0);
-	g.x[2] = l20 * Vec2(std::cos(g.angle[0]), std::sin(g.angle[0]));
+	// the metric of the face, its Gram matrix (eq. gram)
+	Eigen::Matrix2d G;
+	G << l01 * l01, 0.5 * (l01 * l01 + l20 * l20 - l12 * l12),
+	     0.5 * (l01 * l01 + l20 * l20 - l12 * l12), l20 * l20;
+	// M upper triangular with M^T M = G (eq. face_map_entries)
+	const double m11 = std::sqrt(G(0, 0));
+	const double m12 = G(0, 1) / m11;
+	const double m22 = std::sqrt(std::max(0.0, G(1, 1) - m12 * m12));
+	g.M << m11, m12,
+	       0.0, m22;
+	// the rest from M (eqs. face_area, layout, intrinsic_gradient)
+	g.area = 0.5 * g.M.determinant();
+	const Eigen::Matrix2d MinvT = g.M.inverse().transpose();
 	for (int a = 0; a < 3; ++a) {
-		const Vec2 e = g.x[(a + 1) % 3] - g.x[a];
-		g.edgeAngle[a] = std::atan2(e.y(), e.x());
-		// the opposite edge, from v[a+1] to v[a+2], turned a quarter turn counterclockwise, over twice the area
-		const Vec2 opposite = g.x[(a + 2) % 3] - g.x[(a + 1) % 3];
-		g.grad[a] = Vec2(-opposite.y(), opposite.x()) / (2.0 * g.area);
+		g.x[a] = g.M * refVertex[a];
+		g.grad[a] = MinvT * refGrad[a];
+	}
+	// edge directions and corner angles (eqs. edge_angle, corner_angle)
+	for (int a = 0; a < 3; ++a) {
+		const Vec2 out = g.M * (refVertex[(a + 1) % 3] - refVertex[a]);
+		const Vec2 back = g.M * (refVertex[(a + 2) % 3] - refVertex[a]);
+		g.edgeAngle[a] = std::atan2(out.y(), out.x());
+		g.angle[a] = std::atan2(cross(out, back), out.dot(back));
 	}
 }
 
