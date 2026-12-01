@@ -1,0 +1,28 @@
+% the directions beta_e of the three edges of the layout of Worked example 1, measured from the x axis (the face frame t_f)
+\begin{tikzpicture}[scale=2.0]
+  \filldraw[draw=none, fill=blue!8] (0,0) -- (2,0) -- (0,1.4142) -- cycle;
+  % the face frame
+  \draw[gray!60, -{Stealth[length=2mm]}] (-0.3,0) -- (2.9,0) node[right] {$t_f$};
+  % the three edges, as vectors of the layout
+  \draw[blue!60!black, line width=0.9pt, -{Stealth[length=2.6mm]}] (0,0) -- (2,0);
+  \draw[blue!60!black, line width=0.9pt, -{Stealth[length=2.6mm]}] (2,0) -- (0,1.4142);
+  \draw[blue!60!black, line width=0.9pt, -{Stealth[length=2.6mm]}] (0,1.4142) -- (0,0);
+  \node[blue!60!black, font=\scriptsize, below] at (1.05,0) {$M\begin{pmatrix} 1 \\ 0 \end{pmatrix} = (2, 0)$};
+  \node[blue!60!black, font=\scriptsize, above right] at (1.0,0.72) {$M\begin{pmatrix} -1 \\ 1 \end{pmatrix} = (-2, \sqrt 2)$};
+  \node[blue!60!black, font=\scriptsize, left] at (0,0.62) {$M\begin{pmatrix} 0 \\ -1 \end{pmatrix} = (0, -\sqrt 2)$};
+  % beta of the first edge: zero
+  \node[red!70!black, font=\scriptsize, above right] at (0.05,0.02) {$\beta_{12} = 0^\circ$};
+  % beta of the second edge, at x2: from the x direction counterclockwise to the edge
+  \draw[gray!60, dashed] (2,0) -- (2.75,0);
+  \draw[red!70!black, -{Stealth[length=1.6mm]}] (2.4,0) arc (0:144.74:0.4);
+  \node[red!70!black, font=\scriptsize] at (2.38,0.5) {$\beta_{23} = 144.74^\circ$};
+  % beta of the third edge, at x3: from the x direction clockwise to the edge
+  \draw[gray!60, dashed] (0,1.4142) -- (0.75,1.4142);
+  \draw[red!70!black, -{Stealth[length=1.6mm]}] (0.35,1.4142) arc (0:-90:0.35);
+  \draw[red!70!black, thin] (0.3,1.24) -- (0.85,1.62);
+  \node[red!70!black, font=\scriptsize, right] at (0.85,1.62) {$\beta_{31} = -90^\circ$};
+  % vertices
+  \fill (0,0) circle (1.1pt) node[below left] {$\bar x_1$};
+  \fill (2,0) circle (1.1pt) node[below=9pt] {$\bar x_2$};
+  \fill (0,1.4142) circle (1.1pt) node[above left] {$\bar x_3$};
+\end{tikzpicture}

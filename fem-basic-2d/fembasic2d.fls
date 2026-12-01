@@ -686,6 +686,11 @@ INPUT ./figures/fig_layout_2d.tex
 INPUT ./figures/fig_layout_2d.tex
 INPUT ./figures/fig_layout_2d.tex
 INPUT figures/fig_layout_2d.tex
+INPUT ./figures/fig_edge_angles.tex
+INPUT ./figures/fig_edge_angles.tex
+INPUT ./figures/fig_edge_angles.tex
+INPUT ./figures/fig_edge_angles.tex
+INPUT figures/fig_edge_angles.tex
 INPUT ../src/IntrinsicConnection.h
 INPUT ../src/IntrinsicConnection.h
 INPUT ../src/IntrinsicConnection.h

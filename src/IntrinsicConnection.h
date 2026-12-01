@@ -68,12 +68,8 @@ inline void layOut(FaceGeometry& g) {
 	Eigen::Matrix2d G;
 	G << l01 * l01, 0.5 * (l01 * l01 + l20 * l20 - l12 * l12),
 	     0.5 * (l01 * l01 + l20 * l20 - l12 * l12), l20 * l20;
-	// M upper triangular with M^T M = G (eq. face_map_entries)
-	const double m11 = std::sqrt(G(0, 0));
-	const double m12 = G(0, 1) / m11;
-	const double m22 = std::sqrt(std::max(0.0, G(1, 1) - m12 * m12));
-	g.M << m11, m12,
-	       0.0, m22;
+	// M upper triangular with M^T M = G: the Cholesky factor of G (eq. face_map_entries)
+	g.M = G.llt().matrixU();
 	// the rest from M (eqs. face_area, layout, intrinsic_gradient)
 	g.area = 0.5 * g.M.determinant();
 	const Eigen::Matrix2d MinvT = g.M.inverse().transpose();

@@ -111,8 +111,8 @@ Item 1 only looks extrinsic: the area and the gradients depend on the three edge
 \paragraph{In the code.} The program keeps the mesh in the half-edge structure of \code{src/HalfEdge}, which we describe in Section~\ref{section:int_vertex}. For now we need only this: each face has a first half edge \code{f.edge}, and \code{next} goes to the following half edge of the same face, counterclockwise. The helper \code{faceCorners} collects the three vertices and the three half edges of a face, with \code{h[a]} going from \code{v[a]} to \code{v[a+1]}:
 \lstinputlisting[firstline=24, lastline=29, firstnumber=24]{../src/IntrinsicConnection.h}
 In the notation of Part~\ref{part:matrix}, \code{v[0]}, \code{v[1]}, \code{v[2]} are $x_1, x_2, x_3$: the code counts from zero, the text from one. The first loop of \code{intrinsic::compute} is the only place where the positions \code{p} of the vertices are read. It stores the three lengths of each face and then calls \code{layOut}, which computes the matrix $M$ of the face from those three numbers, and everything else from $M$:
-\lstinputlisting[firstline=94, lastline=103, firstnumber=94]{../src/IntrinsicConnection.h}
-Line 101 writes \code{length[a]} $= |x_{a+1} - x_a|$, the length of \code{h[a]}, with the index taken modulo three. So \code{length[0]} $= \ell_{12}$, \code{length[1]} $= \ell_{23}$ and \code{length[2]} $= \ell_{13}$, in the notation of Section~\ref{section:int_triangle}. After line 103, the positions are not used again until the result is drawn.
+\lstinputlisting[firstline=90, lastline=99, firstnumber=90]{../src/IntrinsicConnection.h}
+Line 97 writes \code{length[a]} $= |x_{a+1} - x_a|$, the length of \code{h[a]}, with the index taken modulo three. So \code{length[0]} $= \ell_{12}$, \code{length[1]} $= \ell_{23}$ and \code{length[2]} $= \ell_{13}$, in the notation of Section~\ref{section:int_triangle}. After line 99, the positions are not used again until the result is drawn.
 
 %%% ----------------------------------------------------------------------
 \section{Stages 1 to 4 in Flat Charts}
