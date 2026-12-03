@@ -1,0 +1,59 @@
+% one corner of the face f at the vertex i: its first edge e, the cone angle theta_e, the direction beta_e of e in the
+% face frame, the corner angle alpha, and a direction at the angle u from e, seen in the cone, in the face and in the
+% stretched plane of the vertex. Cone of five equilateral triangles: theta_e = 60, alpha = 60, s_i = 1.2; beta_e = 35.
+\begin{tikzpicture}[>=Stealth, font=\scriptsize]
+  \def\R{1.5}
+  % ---------------- (a) the cone at the vertex, cut along e_0 and flattened
+  \begin{scope}
+    \def\R{2.0}
+    \fill[blue!10] (0,0) -- (60:\R) -- (120:\R) -- cycle;
+    \foreach \a in {0,60,120,180,240} \draw[gray] (0,0) -- (\a:\R);
+    \draw[gray, dashed] (0,0) -- (300:\R);
+    \draw[gray!60] (0:\R) -- (60:\R) -- (120:\R) -- (180:\R) -- (240:\R) -- (300:\R);
+    \draw[blue!60!black, thick] (0,0) -- (0:\R) node[right] {$e_0$};
+    \draw[blue!60!black, thick] (0,0) -- (60:\R) node[above right] {$e$};
+    \draw[orange!80!black, thick, ->] (0,0) -- (85:1.6);
+    \draw[red!70!black, ->] (0.5,0) arc (0:60:0.5);
+    \node[red!70!black] at (30:0.78) {$\theta_e$};
+    \draw[orange!80!black, ->] (60:0.9) arc (60:85:0.9);
+    \node[orange!80!black] at (73:1.08) {$u$};
+    \draw[green!50!black] (60:1.3) arc (60:120:1.3);
+    \node[green!50!black] at (108:1.12) {$\alpha$};
+    \node[blue!60!black] at (100:1.7) {$f$};
+    \fill (0,0) circle (1pt);
+    \node at (0.08,-0.22) {$i$};
+    \node[align=center] at (0,-2.1) {(a) the cone at $i$, cut along $e_0$:\\ the direction has $\theta = \theta_e + u$\\ in the code $\theta_e$ = \texttt{outAngle[h[a]]}};
+  \end{scope}
+  % ---------------- (b) the face f in its layout, with its frame t_f
+  \begin{scope}[shift={(4.6,-0.4)}]
+    \fill[blue!10] (0,0) -- (35:1.7) -- (95:1.7) -- cycle;
+    \draw[blue!60!black] (35:1.7) -- (95:1.7);
+    \draw[gray, ->] (-0.3,0) -- (2.0,0) node[right] {$t_f$};
+    \draw[blue!60!black, thick] (0,0) -- (35:1.7) node[right] {$e$};
+    \draw[blue!60!black] (0,0) -- (95:1.7);
+    \draw[orange!80!black, thick, ->] (0,0) -- (60:1.35);
+    \draw[red!70!black, ->] (0.5,0) arc (0:35:0.5);
+    \node[red!70!black] at (17:0.72) {$\beta_e$};
+    \draw[green!50!black] (35:1.05) arc (35:95:1.05);
+    \node[green!50!black] at (88:1.22) {$\alpha$};
+    \draw[orange!80!black, ->] (35:0.78) arc (35:60:0.78);
+    \node[orange!80!black] at (48:0.6) {$u$};
+    \fill (0,0) circle (1pt) node[below left] {$i$};
+    \node[blue!60!black] at (70:1.45) {$f$};
+    \node[align=center] at (0.8,-1.6) {(b) the face $f$, flat:\\ the direction has $\beta = \beta_e + u$\\ in the code $\beta_e$ = \texttt{edgeAngle[a]}};
+  \end{scope}
+  % ---------------- (c) the stretched plane of the vertex
+  \begin{scope}[shift={(9.6,0)}]
+    \fill[blue!10] (0,0) -- (72:\R) arc (72:144:\R) -- cycle;
+    \foreach \a in {0,72,144,216,288} \draw[gray] (0,0) -- (\a:\R);
+    \draw[blue!60!black, thick] (0,0) -- (0:\R) node[right] {$\varphi = 0$};
+    \draw[blue!60!black, thick] (0,0) -- (72:\R);
+    \draw[orange!80!black, thick, ->] (0,0) -- (102:1.25);
+    \draw[red!70!black, ->] (0.4,0) arc (0:102:0.4);
+    \node[red!70!black] at (40:0.62) {$\varphi$};
+    \draw[green!50!black] (72:1.05) arc (72:144:1.05);
+    \node[green!50!black] at (150:1.25) {$s_i\alpha$};
+    \fill (0,0) circle (1pt) node[below left] {$i$};
+    \node[align=center] at (0,-1.9) {(c) the stretched plane of $i$:\\ $\varphi = s_i(\theta_e + u)$};
+  \end{scope}
+\end{tikzpicture}

@@ -125,6 +125,37 @@ public:
       bool end(void) { return endI == run;}
    };
 
+   /** The fan of the vertex: its outgoing half edges in counterclockwise order. The face of a half edge
+       lies to its left, so the step e -> e->next->next->pair crosses one corner, the corner of e->face at
+       the vertex. An interior vertex: from its reference edge once around. A boundary vertex: from the
+       first outgoing half edge with a face, at one end of the fan, to the boundary edge at the other end
+       (Mesh::linkBoundary makes the boundary edge the vertex's edge, so the constructor first steps to the
+       other end, clockwise). The first edge of the fan is the reference edge of the vertex. */
+   class Fan {
+      Edge* first;
+   public:
+      explicit Fan(Edge* e) : first(e) {
+         if (first && !first->face) while (first->pair->face) first = first->pair->next;
+      }
+      Edge* reference() const { return first; }
+      class iterator {
+         Edge* e;
+         Edge* first;
+      public:
+         iterator(Edge* e_, Edge* first_) : e(e_), first(first_) {}
+         Edge* operator*() const { return e; }
+         iterator& operator++() {
+            e = e->face ? e->next->next->pair : nullptr;   // past the boundary edge there is no face
+            if (e == first) e = nullptr;                    // back at the start after a full turn
+            return *this;
+         }
+         bool operator!=(const iterator& other) const { return e != other.e; }
+      };
+      iterator begin() const { return iterator(first, first); }
+      iterator end() const { return iterator(nullptr, first); }
+   };
+   Fan fan() { return Fan(edge); }
+
    EdgeAroundIteratorCCW iteratorCCW() {return EdgeAroundIteratorCCW(edge);}
    EdgeAroundIteratorCCW iteratorCCW(Edge * eFrom) {return EdgeAroundIteratorCCW(eFrom);}
 };

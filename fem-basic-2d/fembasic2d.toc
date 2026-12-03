@@ -12,7 +12,7 @@
 \contentsline {paragraph}{\tocparagraph {}{}{Vertices.}}{13}{section*.9}%
 \contentsline {paragraph}{\tocparagraph {}{}{Frames.}}{14}{section*.10}%
 \contentsline {paragraph}{\tocparagraph {}{}{Unknowns.}}{15}{section*.12}%
-\contentsline {paragraph}{\tocparagraph {}{}{The complex reading.}}{16}{section*.13}%
+\contentsline {paragraph}{\tocparagraph {}{}{The complex reading.}}{15}{section*.13}%
 \contentsline {section}{\tocsection {}{4}{Geometric Toolkit II: Parallel Transport and the Levi-Civita Connection}}{16}{section.4}%
 \contentsline {subsection}{\tocsubsection {}{4.1}{Derivatives of functions on a surface}}{16}{subsection.4.1}%
 \contentsline {paragraph}{\tocparagraph {}{}{The directional derivative in the plane.}}{16}{section*.14}%
@@ -433,113 +433,119 @@
 \contentsline {paragraph}{\tocparagraph {}{}{Half edges.}}{231}{section*.399}%
 \contentsline {paragraph}{\tocparagraph {}{}{Turning around a vertex.}}{231}{section*.400}%
 \contentsline {paragraph}{\tocparagraph {}{}{Which corner lies between two steps.}}{231}{section*.402}%
-\contentsline {paragraph}{\tocparagraph {}{}{Clockwise walk, negative angles.}}{232}{section*.403}%
-\contentsline {paragraph}{\tocparagraph {}{}{Boundary vertices.}}{232}{section*.404}%
+\contentsline {paragraph}{\tocparagraph {}{}{Boundary vertices.}}{232}{section*.403}%
+\contentsline {paragraph}{\tocparagraph {}{}{The fan of a vertex in the code.}}{232}{section*.404}%
 \contentsline {subsection}{\tocsubsection {}{30.4}{The stretched cone}}{232}{subsection.30.4}%
 \contentsline {paragraph}{\tocparagraph {}{}{The vertex chart.}}{233}{section*.405}%
 \contentsline {paragraph}{\tocparagraph {}{}{Where the defect went.}}{233}{section*.406}%
-\contentsline {paragraph}{\tocparagraph {}{}{The negative angles of the code.}}{234}{section*.407}%
-\contentsline {paragraph}{\tocparagraph {}{}{Boundary vertices.}}{234}{section*.408}%
-\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{234}{section*.409}%
-\contentsline {subsection}{\tocsubsection {}{30.5}{What the vertex normal does instead}}{235}{subsection.30.5}%
-\contentsline {paragraph}{\tocparagraph {}{}{How to read the tables of the two examples.}}{235}{section*.410}%
-\contentsline {section}{\tocsection {}{31}{Stage 5, the Corner Rotations: from a Vertex Chart into a Face Chart}}{238}{section.31}%
-\contentsline {subsection}{\tocsubsection {}{31.1}{What the finite element method needs}}{238}{subsection.31.1}%
-\contentsline {subsection}{\tocsubsection {}{31.2}{The exact correspondence is not a rotation}}{239}{subsection.31.2}%
-\contentsline {subsection}{\tocsubsection {}{31.3}{The best rotation: match the bisectors}}{239}{subsection.31.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{242}{section*.413}%
-\contentsline {subsection}{\tocsubsection {}{31.4}{Going around the vertex}}{243}{subsection.31.4}%
-\contentsline {paragraph}{\tocparagraph {}{}{The data.}}{243}{section*.414}%
-\contentsline {paragraph}{\tocparagraph {}{}{The two routes.}}{243}{section*.415}%
-\contentsline {paragraph}{\tocparagraph {}{}{The extra rotation.}}{244}{section*.416}%
-\contentsline {paragraph}{\tocparagraph {}{}{Once around.}}{245}{section*.417}%
-\contentsline {paragraph}{\tocparagraph {}{}{Where the curvature sits.}}{245}{section*.418}%
-\contentsline {paragraph}{\tocparagraph {}{}{Changes of frame on the mesh.}}{246}{section*.419}%
-\contentsline {subsection}{\tocsubsection {}{31.5}{Stage 5 completed: the finite element space}}{246}{subsection.31.5}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{246}{section*.420}%
-\contentsline {paragraph}{\tocparagraph {}{}{The basis functions.}}{246}{section*.421}%
-\contentsline {paragraph}{\tocparagraph {}{}{Their derivatives.}}{247}{section*.423}%
-\contentsline {paragraph}{\tocparagraph {}{}{Conformity.}}{247}{section*.424}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we got.}}{248}{section*.425}%
-\contentsline {section}{\tocsection {}{32}{Stages 6 to 8: the Discrete Solution, the Element Integrals and the Assembly}}{248}{section.32}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why nothing else changes.}}{248}{section*.426}%
-\contentsline {subsection}{\tocsubsection {}{32.1}{Stage 6: the discrete solution and the test functions}}{249}{subsection.32.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{249}{section*.427}%
-\contentsline {paragraph}{\tocparagraph {}{}{The discrete solution.}}{249}{section*.428}%
-\contentsline {paragraph}{\tocparagraph {}{}{The test functions.}}{249}{section*.429}%
-\contentsline {paragraph}{\tocparagraph {}{}{Substitution.}}{249}{section*.430}%
-\contentsline {paragraph}{\tocparagraph {}{}{Symmetric and positive definite.}}{250}{section*.431}%
-\contentsline {paragraph}{\tocparagraph {}{}{The choice of frames does not matter.}}{250}{section*.432}%
-\contentsline {subsection}{\tocsubsection {}{32.2}{Stage 7: the element integrals}}{251}{subsection.32.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{251}{section*.433}%
-\contentsline {paragraph}{\tocparagraph {}{}{The stiffness.}}{251}{section*.434}%
-\contentsline {paragraph}{\tocparagraph {}{}{The mass.}}{252}{section*.435}%
-\contentsline {paragraph}{\tocparagraph {}{}{The element matrices.}}{252}{section*.436}%
-\contentsline {paragraph}{\tocparagraph {}{}{The element written out.}}{252}{section*.437}%
-\contentsline {paragraph}{\tocparagraph {}{}{The frame of the face cancels.}}{253}{section*.438}%
-\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{253}{section*.439}%
-\contentsline {subsection}{\tocsubsection {}{32.3}{Stage 8: assembly and the linear system}}{254}{subsection.32.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{254}{section*.440}%
-\contentsline {paragraph}{\tocparagraph {}{}{The assembly.}}{254}{section*.441}%
-\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{254}{section*.442}%
-\contentsline {paragraph}{\tocparagraph {}{}{The same reference direction as Part\nonbreakingspace \ref {part:matrix}.}}{255}{section*.443}%
-\contentsline {paragraph}{\tocparagraph {}{}{Drawing the result.}}{255}{section*.444}%
-\contentsline {section}{\tocsection {}{33}{Experiments}}{256}{section.33}%
-\contentsline {subsection}{\tocsubsection {}{33.1}{Where the experiments compare: inside the faces}}{256}{subsection.33.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{The exact vectors.}}{257}{section*.445}%
-\contentsline {paragraph}{\tocparagraph {}{}{The source vector.}}{258}{section*.446}%
-\contentsline {subsection}{\tocsubsection {}{33.2}{Folded sheets: exact bendings}}{258}{subsection.33.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why the Miura-ori is intrinsically flat.}}{258}{section*.447}%
-\contentsline {paragraph}{\tocparagraph {}{}{How to read the table.}}{259}{section*.448}%
-\contentsline {subsection}{\tocsubsection {}{33.3}{The sphere: convergence}}{260}{subsection.33.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{How to read the table.}}{260}{section*.449}%
-\contentsline {subsection}{\tocsubsection {}{33.4}{The cactus: how large is the choice?}}{261}{subsection.33.4}%
-\contentsline {paragraph}{\tocparagraph {}{}{The numbers.}}{261}{section*.450}%
-\contentsline {section}{\tocsection {}{34}{Part III with Complex Numbers}}{262}{section.34}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{262}{section*.452}%
-\contentsline {subsection}{\tocsubsection {}{34.1}{The dictionary}}{263}{subsection.34.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{A column is a complex number.}}{263}{section*.453}%
-\contentsline {paragraph}{\tocparagraph {}{}{The quarter turn is the multiplication by $\mathrm i$.}}{263}{section*.454}%
-\contentsline {paragraph}{\tocparagraph {}{}{A rotation is the multiplication by a unit complex number.}}{263}{section*.455}%
-\contentsline {paragraph}{\tocparagraph {}{}{The transpose is the conjugate.}}{263}{section*.456}%
-\contentsline {paragraph}{\tocparagraph {}{}{The inner product is a real part.}}{263}{section*.457}%
-\contentsline {paragraph}{\tocparagraph {}{}{The continuous problem.}}{263}{section*.458}%
-\contentsline {subsection}{\tocsubsection {}{34.2}{The discrete system}}{264}{subsection.34.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{The element.}}{264}{section*.459}%
-\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{264}{section*.460}%
-\contentsline {paragraph}{\tocparagraph {}{}{A check.}}{265}{section*.461}%
-\contentsline {section}{\tocsection {}{35}{Summary: Two Ways to Give a Vertex a Plane}}{265}{section.35}%
-\contentsline {paragraph}{\tocparagraph {}{}{The recipe, in the intrinsic way.}}{266}{section*.463}%
+\contentsline {paragraph}{\tocparagraph {}{}{Boundary vertices.}}{233}{section*.407}%
+\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{233}{section*.408}%
+\contentsline {subsection}{\tocsubsection {}{30.5}{What the vertex normal does instead}}{234}{subsection.30.5}%
+\contentsline {paragraph}{\tocparagraph {}{}{How to read the tables of the two examples.}}{234}{section*.409}%
+\contentsline {section}{\tocsection {}{31}{Stage 5, the Corner Rotations: from a Vertex Chart into a Face Chart}}{237}{section.31}%
+\contentsline {subsection}{\tocsubsection {}{31.1}{What the finite element method needs}}{237}{subsection.31.1}%
+\contentsline {subsection}{\tocsubsection {}{31.2}{The exact correspondence is not a rotation}}{238}{subsection.31.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{Two pictures of one corner.}}{238}{section*.412}%
+\contentsline {paragraph}{\tocparagraph {}{}{The exact answer, direction by direction.}}{239}{section*.413}%
+\contentsline {paragraph}{\tocparagraph {}{}{The picture: the stretching opens the corner like a fan.}}{239}{section*.414}%
+\contentsline {paragraph}{\tocparagraph {}{}{The same in a formula.}}{239}{section*.416}%
+\contentsline {subsection}{\tocsubsection {}{31.3}{The best rotation: match the bisectors}}{240}{subsection.31.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{We must choose one rotation.}}{240}{section*.417}%
+\contentsline {paragraph}{\tocparagraph {}{}{Three natural candidates.}}{240}{section*.418}%
+\contentsline {paragraph}{\tocparagraph {}{}{Best on average: adding up the errors.}}{240}{section*.420}%
+\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{243}{section*.422}%
+\contentsline {subsection}{\tocsubsection {}{31.4}{Going around the vertex}}{245}{subsection.31.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{The data.}}{245}{section*.423}%
+\contentsline {paragraph}{\tocparagraph {}{}{The two routes.}}{245}{section*.424}%
+\contentsline {paragraph}{\tocparagraph {}{}{The extra rotation.}}{246}{section*.425}%
+\contentsline {paragraph}{\tocparagraph {}{}{Once around.}}{247}{section*.426}%
+\contentsline {paragraph}{\tocparagraph {}{}{Where the curvature sits.}}{247}{section*.427}%
+\contentsline {paragraph}{\tocparagraph {}{}{Changes of frame on the mesh.}}{247}{section*.428}%
+\contentsline {subsection}{\tocsubsection {}{31.5}{Stage 5 completed: the finite element space}}{248}{subsection.31.5}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{248}{section*.429}%
+\contentsline {paragraph}{\tocparagraph {}{}{The basis functions.}}{248}{section*.430}%
+\contentsline {paragraph}{\tocparagraph {}{}{Their derivatives.}}{249}{section*.432}%
+\contentsline {paragraph}{\tocparagraph {}{}{Conformity.}}{249}{section*.433}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we got.}}{250}{section*.434}%
+\contentsline {section}{\tocsection {}{32}{Stages 6 to 8: the Discrete Solution, the Element Integrals and the Assembly}}{250}{section.32}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why nothing else changes.}}{250}{section*.435}%
+\contentsline {subsection}{\tocsubsection {}{32.1}{Stage 6: the discrete solution and the test functions}}{251}{subsection.32.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{251}{section*.436}%
+\contentsline {paragraph}{\tocparagraph {}{}{The discrete solution.}}{251}{section*.437}%
+\contentsline {paragraph}{\tocparagraph {}{}{The test functions.}}{251}{section*.438}%
+\contentsline {paragraph}{\tocparagraph {}{}{Substitution.}}{251}{section*.439}%
+\contentsline {paragraph}{\tocparagraph {}{}{Symmetric and positive definite.}}{252}{section*.440}%
+\contentsline {paragraph}{\tocparagraph {}{}{The choice of frames does not matter.}}{252}{section*.441}%
+\contentsline {subsection}{\tocsubsection {}{32.2}{Stage 7: the element integrals}}{253}{subsection.32.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{253}{section*.442}%
+\contentsline {paragraph}{\tocparagraph {}{}{The stiffness.}}{253}{section*.443}%
+\contentsline {paragraph}{\tocparagraph {}{}{The mass.}}{254}{section*.444}%
+\contentsline {paragraph}{\tocparagraph {}{}{The element matrices.}}{254}{section*.445}%
+\contentsline {paragraph}{\tocparagraph {}{}{The element written out.}}{254}{section*.446}%
+\contentsline {paragraph}{\tocparagraph {}{}{The frame of the face cancels.}}{255}{section*.447}%
+\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{255}{section*.448}%
+\contentsline {subsection}{\tocsubsection {}{32.3}{Stage 8: assembly and the linear system}}{256}{subsection.32.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{256}{section*.449}%
+\contentsline {paragraph}{\tocparagraph {}{}{The assembly.}}{256}{section*.450}%
+\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{256}{section*.451}%
+\contentsline {paragraph}{\tocparagraph {}{}{The same reference direction as Part\nonbreakingspace \ref {part:matrix}.}}{257}{section*.452}%
+\contentsline {paragraph}{\tocparagraph {}{}{Drawing the result.}}{257}{section*.453}%
+\contentsline {section}{\tocsection {}{33}{Experiments}}{258}{section.33}%
+\contentsline {subsection}{\tocsubsection {}{33.1}{Where the experiments compare: inside the faces}}{258}{subsection.33.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{The exact vectors.}}{259}{section*.454}%
+\contentsline {paragraph}{\tocparagraph {}{}{The source vector.}}{260}{section*.455}%
+\contentsline {subsection}{\tocsubsection {}{33.2}{Folded sheets: exact bendings}}{260}{subsection.33.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why the Miura-ori is intrinsically flat.}}{260}{section*.456}%
+\contentsline {paragraph}{\tocparagraph {}{}{How to read the table.}}{261}{section*.457}%
+\contentsline {subsection}{\tocsubsection {}{33.3}{The sphere: convergence}}{262}{subsection.33.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{How to read the table.}}{262}{section*.458}%
+\contentsline {subsection}{\tocsubsection {}{33.4}{The cactus: how large is the choice?}}{263}{subsection.33.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{The numbers.}}{263}{section*.459}%
+\contentsline {section}{\tocsection {}{34}{Part III with Complex Numbers}}{264}{section.34}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{264}{section*.461}%
+\contentsline {subsection}{\tocsubsection {}{34.1}{The dictionary}}{265}{subsection.34.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{A column is a complex number.}}{265}{section*.462}%
+\contentsline {paragraph}{\tocparagraph {}{}{The quarter turn is the multiplication by $\mathrm i$.}}{265}{section*.463}%
+\contentsline {paragraph}{\tocparagraph {}{}{A rotation is the multiplication by a unit complex number.}}{265}{section*.464}%
+\contentsline {paragraph}{\tocparagraph {}{}{The transpose is the conjugate.}}{265}{section*.465}%
+\contentsline {paragraph}{\tocparagraph {}{}{The inner product is a real part.}}{265}{section*.466}%
+\contentsline {paragraph}{\tocparagraph {}{}{The continuous problem.}}{265}{section*.467}%
+\contentsline {subsection}{\tocsubsection {}{34.2}{The discrete system}}{266}{subsection.34.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{The element.}}{266}{section*.468}%
+\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{266}{section*.469}%
+\contentsline {paragraph}{\tocparagraph {}{}{A check.}}{267}{section*.470}%
+\contentsline {section}{\tocsection {}{35}{Summary: Two Ways to Give a Vertex a Plane}}{267}{section.35}%
+\contentsline {paragraph}{\tocparagraph {}{}{The recipe, in the intrinsic way.}}{268}{section*.472}%
 \setcounter {tocdepth}{2}
-\contentsline {part}{\tocpart {}{}{Applications}}{267}{part.4}%
-\contentsline {section}{\tocsection {}{36}{The Logarithmic Map: a Decal, a Folded Sheet and an Atlas}}{268}{section.36}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{268}{section*.464}%
-\contentsline {subsection}{\tocsubsection {}{36.1}{The logarithmic map}}{268}{subsection.36.1}%
-\contentsline {subsection}{\tocsubsection {}{36.2}{The key fact: the angle can be read at the far end}}{269}{subsection.36.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 1: parallel transport along a geodesic keeps the angle to the geodesic.}}{269}{section*.465}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 2: the direction of the geodesic at $x$ is the gradient of the distance.}}{269}{section*.466}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 3: the angle as a complex number.}}{269}{section*.467}%
-\contentsline {subsection}{\tocsubsection {}{36.3}{The distance by the heat method: the recipe once more, for scalars}}{270}{subsection.36.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{The idea.}}{270}{section*.468}%
-\contentsline {paragraph}{\tocparagraph {}{}{(a) The heat step, Stages 1 to 4.}}{270}{section*.469}%
-\contentsline {paragraph}{\tocparagraph {}{}{(a) The heat step, Stages 5 to 8.}}{270}{section*.470}%
-\contentsline {paragraph}{\tocparagraph {}{}{(b) The direction.}}{271}{section*.471}%
-\contentsline {paragraph}{\tocparagraph {}{}{(c) The distance, Stages 1 to 4.}}{271}{section*.472}%
-\contentsline {paragraph}{\tocparagraph {}{}{(c) The distance, Stages 5 to 8.}}{271}{section*.473}%
-\contentsline {paragraph}{\tocparagraph {}{}{In the code.}}{272}{section*.474}%
-\contentsline {subsection}{\tocsubsection {}{36.4}{The direction: the vector heat step}}{273}{subsection.36.4}%
-\contentsline {subsection}{\tocsubsection {}{36.5}{The angle at the vertices}}{274}{subsection.36.5}%
-\contentsline {subsection}{\tocsubsection {}{36.6}{A decal on the cactus}}{275}{subsection.36.6}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why a smooth mesh.}}{275}{section*.476}%
-\contentsline {paragraph}{\tocparagraph {}{}{The whole cactus.}}{276}{section*.477}%
-\contentsline {paragraph}{\tocparagraph {}{}{An atlas of charts.}}{277}{section*.479}%
-\contentsline {subsection}{\tocsubsection {}{36.7}{Graph paper on the folded sheet: extrinsic against intrinsic}}{278}{subsection.36.7}%
-\contentsline {subsection}{\tocsubsection {}{36.8}{A picture over a whole surface}}{280}{subsection.36.8}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{280}{section*.482}%
-\contentsline {paragraph}{\tocparagraph {}{}{One factorization for every source.}}{280}{section*.483}%
-\contentsline {paragraph}{\tocparagraph {}{}{Where to put the sources.}}{281}{section*.484}%
-\contentsline {paragraph}{\tocparagraph {}{}{Pictures that are not cut.}}{281}{section*.485}%
-\contentsline {paragraph}{\tocparagraph {}{}{What remains.}}{282}{section*.488}%
-\contentsline {paragraph}{\tocparagraph {}{}{The folded sheet.}}{282}{section*.489}%
-\contentsline {paragraph}{\tocparagraph {}{}{What the application shows.}}{282}{section*.491}%
-\contentsline {section}{\tocsection {}{}{References}}{284}{section*.492}%
+\contentsline {part}{\tocpart {}{}{Applications}}{269}{part.4}%
+\contentsline {section}{\tocsection {}{36}{The Logarithmic Map: a Decal, a Folded Sheet and an Atlas}}{270}{section.36}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{270}{section*.473}%
+\contentsline {subsection}{\tocsubsection {}{36.1}{The logarithmic map}}{270}{subsection.36.1}%
+\contentsline {subsection}{\tocsubsection {}{36.2}{The key fact: the angle can be read at the far end}}{271}{subsection.36.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 1: parallel transport along a geodesic keeps the angle to the geodesic.}}{271}{section*.474}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 2: the direction of the geodesic at $x$ is the gradient of the distance.}}{271}{section*.475}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 3: the angle as a complex number.}}{271}{section*.476}%
+\contentsline {subsection}{\tocsubsection {}{36.3}{The distance by the heat method: the recipe once more, for scalars}}{272}{subsection.36.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{The idea.}}{272}{section*.477}%
+\contentsline {paragraph}{\tocparagraph {}{}{(a) The heat step, Stages 1 to 4.}}{272}{section*.478}%
+\contentsline {paragraph}{\tocparagraph {}{}{(a) The heat step, Stages 5 to 8.}}{272}{section*.479}%
+\contentsline {paragraph}{\tocparagraph {}{}{(b) The direction.}}{273}{section*.480}%
+\contentsline {paragraph}{\tocparagraph {}{}{(c) The distance, Stages 1 to 4.}}{273}{section*.481}%
+\contentsline {paragraph}{\tocparagraph {}{}{(c) The distance, Stages 5 to 8.}}{273}{section*.482}%
+\contentsline {paragraph}{\tocparagraph {}{}{In the code.}}{274}{section*.483}%
+\contentsline {subsection}{\tocsubsection {}{36.4}{The direction: the vector heat step}}{275}{subsection.36.4}%
+\contentsline {subsection}{\tocsubsection {}{36.5}{The angle at the vertices}}{276}{subsection.36.5}%
+\contentsline {subsection}{\tocsubsection {}{36.6}{A decal on the cactus}}{277}{subsection.36.6}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why a smooth mesh.}}{277}{section*.485}%
+\contentsline {paragraph}{\tocparagraph {}{}{The whole cactus.}}{278}{section*.486}%
+\contentsline {paragraph}{\tocparagraph {}{}{An atlas of charts.}}{279}{section*.488}%
+\contentsline {subsection}{\tocsubsection {}{36.7}{Graph paper on the folded sheet: extrinsic against intrinsic}}{280}{subsection.36.7}%
+\contentsline {subsection}{\tocsubsection {}{36.8}{A picture over a whole surface}}{282}{subsection.36.8}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{282}{section*.491}%
+\contentsline {paragraph}{\tocparagraph {}{}{One factorization for every source.}}{282}{section*.492}%
+\contentsline {paragraph}{\tocparagraph {}{}{Where to put the sources.}}{283}{section*.493}%
+\contentsline {paragraph}{\tocparagraph {}{}{Pictures that are not cut.}}{283}{section*.494}%
+\contentsline {paragraph}{\tocparagraph {}{}{What remains.}}{284}{section*.497}%
+\contentsline {paragraph}{\tocparagraph {}{}{The folded sheet.}}{284}{section*.498}%
+\contentsline {paragraph}{\tocparagraph {}{}{What the application shows.}}{284}{section*.500}%
+\contentsline {section}{\tocsection {}{}{References}}{286}{section*.501}%

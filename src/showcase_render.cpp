@@ -604,7 +604,7 @@ struct Atlas {
 			std::vector<Vector2d> t = logMap(mesh, S.G, S.rho, Y, rk, radial);
 			// upright: the red arrow of the chart along e_z projected into the first face of the source (along e_x
 			// where the surface is nearly horizontal)
-			const Edge* e = mesh.vertexAt(s).edge;
+			const Edge* e = mesh.vertexAt(s).fan().reference();
 			const Face& f = *e->face;
 			Vertex* v[3];
 			Edge* hh[3];

@@ -181,7 +181,7 @@ void computeVertexTangentSpace(Mesh *mesh, vector<Matrix32d>& vertex_tangent_spa
 	for(Vertex &vi : mesh->getVertices()) {
 		Eigen::Vector3d& ni = vi.n;
 		Eigen::Vector3d& pi = vi.p;
-		Eigen::Vector3d& pj = vi.edge->pair->vertex->p;
+		Eigen::Vector3d& pj = vi.fan().reference()->pair->vertex->p;
 		Eigen::Vector3d tangent = project(pj - pi, ni).normalized();
 		Eigen::Vector3d bitangent = ni.cross(tangent);
 		tangentSpace.col(0) = tangent;
@@ -770,7 +770,7 @@ void display()
 		Vertex& vi = mesh.vertexAt(i);
 		std::complex<double> R_i = std::complex<double>(solutionU[vi.ID * 2], solutionU[vi.ID * 2 + 1]);
 		R_i = R_i / abs(R_i);
-		Eigen::Vector3d X_i = project(vi.edge->pair->vertex->p - vi.p, vi.n).normalized();
+		Eigen::Vector3d X_i = project(vi.fan().reference()->pair->vertex->p - vi.p, vi.n).normalized();
 		Eigen::Quaterniond Q(Eigen::AngleAxisd(log(R_i).imag(), vi.n));
 		Eigen::Vector3d U_i = 0.06 * (g_intrinsic ? intrinsic::lift(mesh, g_intrinsicGeometry, i, R_i) : Q._transformVector(X_i));
 		DrawArrow(c3gaPoint(vi.p.x(), vi.p.y(), vi.p.z()), _vectorE3GA(U_i.x(), U_i.y(), U_i.z()));

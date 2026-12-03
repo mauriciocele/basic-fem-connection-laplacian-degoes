@@ -5,7 +5,7 @@
 	positions are read once, to measure the lengths (Section 20), and once more at the end, to draw the result.
 
 	Conventions are those of HalfEdge/: a half edge points away from its vertex (e->vertex is its origin), the face
-	of a half edge lies to its left, and e->pair->next is the next outgoing half edge clockwise around the origin.
+	of a half edge lies to its left, and e->next->next->pair is the next outgoing half edge counterclockwise around the origin.
 
 	Every function names the section and equation of the text it implements.
 */
@@ -105,25 +105,17 @@ inline Geometry compute(Mesh& mesh) {
 		for (int a = 0; a < 3; ++a) if (h[a] == e) return G.faces[e->face->ID].angle[a];
 		return 0.0;
 	};
-	// Section 21: walk clockwise around each vertex from its reference edge, accumulating the cone angle
+	// Section 30: walk counterclockwise around each vertex, over its fan, accumulating the cone angle
 	G.vertices.resize(mesh.numVertices());
 	for (Vertex& vi : mesh.getVertices()) {
-		const Edge* e = vi.edge;
-		double theta = 0.0;
-		G.outAngle[e] = theta;
-		bool boundary = false;
-		while (true) {
-			const Edge* pair = e->pair;
-			if (!pair->face) { boundary = true; break; }   // past the last face of a boundary vertex
-			const Edge* next = pair->next;                  // the next outgoing half edge, clockwise
-			theta -= angleAtOrigin(next);                    // the face between e and next lies to the left of next
-			if (next == vi.edge) break;
-			G.outAngle[next] = theta;
-			e = next;
-		}
 		VertexGeometry& g = G.vertices[vi.ID];
-		g.totalAngle = -theta;
-		g.boundary = boundary || !vi.edge->face;
+		double theta = 0.0;
+		for (const Edge* e : vi.fan()) {
+			G.outAngle[e] = theta;                    // the cone angle of e (eq. cone_angle)
+			if (e->face) theta += angleAtOrigin(e);   // the corner of the face of e, up to the next edge
+		}
+		g.totalAngle = theta;
+		g.boundary = vi.isBoundary();
 		g.scale = g.boundary ? 1.0 : 2.0 * M_PI / g.totalAngle;
 	}
 	// eq. intrinsic_rho: compare the bisector of each corner in the face and in the plane of the vertex
@@ -149,12 +141,12 @@ inline Geometry compute(Mesh& mesh) {
 inline Eigen::Vector3d lift(Mesh& mesh, const Geometry& G, int i, Complex z) {
 	Vertex& vi = mesh.vertexAt(i);
 	const VertexGeometry& gv = G.vertices[i];
-	double c = std::arg(z) / gv.scale;   // the cone angle, in (-Theta, Theta) for an interior vertex
-	if (!gv.boundary && c > 0) c -= gv.totalAngle;   // the corners cover [-Theta, 0]
+	double c = std::arg(z) / gv.scale;   // the cone angle, in (-Theta/2, Theta/2] for an interior vertex
+	if (!gv.boundary && c < 0) c += gv.totalAngle;   // the corners cover [0, Theta)
 	const Edge* best = nullptr;
 	double bestDistance = 1e300;
-	for (Vertex::EdgeAroundIterator it = vi.iterator(); !it.end(); it++) {
-		const Edge* e = it.edge_out();
+	for (const Edge* e : vi.fan()) {
+		// the corner of the face of e, from e to the next edge of the fan
 		if (!e->face) continue;
 		Vertex* v[3];
 		Edge* h[3];

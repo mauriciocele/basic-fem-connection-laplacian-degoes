@@ -1,0 +1,32 @@
+% choosing one rotation rho for the whole corner: three candidates against the exact rotations m(u), and the total
+% squared error E(rho) as a parabola. alpha = 60, s = 1.2, m(u) = -72 - 0.2 u, E = 60 (rho + 78)^2 + 720
+\begin{tikzpicture}[font=\scriptsize]
+  \begin{axis}[width=6.4cm, height=5.2cm, xmin=0, xmax=60, ymin=-88, ymax=-68,
+      xlabel={$u$ (degrees)}, ylabel={rotation (degrees)},
+      xtick={0,15,30,45,60}, ytick={-84,-78,-72}, axis lines=left, clip=false]
+    \addplot[blue!60!black, very thick, domain=0:60] {-72 - 0.2*x};
+    \addplot[red!70!black, dashed, domain=0:60] {-72};
+    \addplot[red!70!black, dotted, thick, domain=0:60] {-84};
+    \addplot[green!45!black, thick, domain=0:60] {-78};
+    \foreach \u in {0,10,20,40,50,60} {
+      \edef\temp{\noexpand\draw[green!45!black, <->, >=Stealth] (axis cs:\u,-78) -- (axis cs:\u,{-72-0.2*\u});}
+      \temp
+    }
+    \node[red!70!black, anchor=south west] at (axis cs:30,-72) {first edges matched};
+    \node[red!70!black, anchor=north east] at (axis cs:30,-84) {second edges matched};
+    \node[green!45!black, anchor=south west, fill=white, inner sep=1pt] at (axis cs:2,-79.6) {bisectors matched, $\rho = m(\alpha/2)$};
+    \node[blue!60!black, anchor=west] at (axis cs:60,-84) {$m(u)$};
+  \end{axis}
+\end{tikzpicture}\hspace{0.4cm}
+\begin{tikzpicture}[font=\scriptsize]
+  \begin{axis}[width=6.0cm, height=5.2cm, xmin=-90, xmax=-66, ymin=0, ymax=9500,
+      xlabel={$\rho$ (degrees)}, ylabel={$E(\rho)$}, xtick={-84,-78,-72}, ytick=\empty, axis lines=left, clip=false]
+    \addplot[blue!60!black, very thick, domain=-90:-66, samples=60] {60*(x+78)^2 + 720};
+    \fill[red!70!black] (axis cs:-72,2880) circle (1.6pt);
+    \fill[red!70!black] (axis cs:-84,2880) circle (1.6pt);
+    \fill[green!45!black] (axis cs:-78,720) circle (1.8pt);
+    \node[red!70!black, anchor=west] at (axis cs:-71.5,2880) {first edges};
+    \node[red!70!black, anchor=east] at (axis cs:-84.5,2880) {second edges};
+    \node[green!45!black, anchor=north] at (axis cs:-78,650) {bisectors: the lowest point};
+  \end{axis}
+\end{tikzpicture}

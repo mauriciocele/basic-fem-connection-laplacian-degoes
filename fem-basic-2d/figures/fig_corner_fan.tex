@@ -1,0 +1,37 @@
+% the exact correspondence of one corner opens it like a folding fan: face directions at u from e, vertex directions
+% at s_i u from e (first edges laid together); and the exact rotation m(u) needed by each direction. alpha = 60, s = 1.2
+\begin{tikzpicture}[>=Stealth, font=\footnotesize, scale=1.25]
+  \def\R{2.6}
+  \fill[gray!12] (0,0) -- (0:\R) arc (0:60:\R) -- cycle;
+  \fill[orange!12] (0,0) -- (60:\R) arc (60:72:\R) -- cycle;
+  \foreach \u in {0,15,30,45,60} {
+    \draw[gray!70!black, thick] (0,0) -- (\u:\R);
+    \pgfmathsetmacro{\v}{1.2*\u}
+    \draw[orange!80!black, thick, dashed] (0,0) -- (\v:\R);
+  }
+  \foreach \u/\d in {15/3,30/6,45/9,60/12} {
+    \pgfmathsetmacro{\v}{1.2*\u}
+    \draw[red!70!black, ->] (\u:2.15) arc (\u:\v:2.15);
+    \pgfmathsetmacro{\m}{0.5*(\u+\v)}
+    \node[red!70!black, fill=white, inner sep=0.5pt] at (\m:2.4) {$\d^\circ$};
+  }
+  \node[gray!70!black, right] at (0:\R) {$e$, $u = 0$};
+  \node[gray!70!black] at (60:2.95) {$u = \alpha$};
+  \node[orange!80!black] at (76:2.95) {$s_i\alpha$};
+  \fill (0,0) circle (1.2pt) node[below left] {$i$};
+  \node[gray!70!black] at (25:1.2) {face};
+  \node[orange!80!black, fill=white, inner sep=0.5pt] at (66:1.55) {vertex};
+\end{tikzpicture}\hspace{0.6cm}
+\begin{tikzpicture}[font=\scriptsize]
+  \begin{axis}[width=6.2cm, height=5.0cm, xmin=0, xmax=60, ymin=-88, ymax=-68,
+      xlabel={$u$, the direction in the corner (degrees)}, ylabel={exact rotation $m(u)$ (degrees)},
+      xtick={0,15,30,45,60}, xticklabels={$0$ ($e$),15,$30$,45,$60$ ($\alpha$)}, ytick={-84,-78,-72},
+      axis lines=left, clip=false]
+    \addplot[blue!60!black, very thick, domain=0:60] {-72 - 0.2*x};
+    \addplot[gray, dashed, domain=0:60] {-72};
+    \node[blue!60!black, anchor=south west] at (axis cs:22,-76) {$m(u) = c + (1 - s_i)\,u$};
+    \node[gray, anchor=south] at (axis cs:45,-72) {a rotation: one level for all $u$};
+    \fill[blue!60!black] (axis cs:0,-72) circle (1.5pt);
+    \fill[blue!60!black] (axis cs:60,-84) circle (1.5pt);
+  \end{axis}
+\end{tikzpicture}

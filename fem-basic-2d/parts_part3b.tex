@@ -532,7 +532,7 @@ not $2\pi r$. So when $\Theta_i \neq 2\pi$ the directions at $i$ form a circle o
 
 \subsection{Directions at a vertex as angles}
 
-The ant can describe a direction at the vertex by a single number: the angle it measures from a fixed edge. Choose a reference edge $e_0$ leaving the vertex: we take the same edge \code{vi.edge} whose projection is the vertex frame vector $t_i$ of Part~\ref{part:matrix} (in \code{computeGeometry} of \code{ga\_fem.cpp}, line 52 takes the direction of that edge, \code{vi.edge->pair->vertex->p - vi.p}, and line 53 projects it). Walk counterclockwise around the vertex, from one outgoing edge to the next, $e_0, e_1, e_2, \ldots$, and assign to each outgoing edge its \emph{cone angle}, the angle the ant measures from $e_0$:
+The ant can describe a direction at the vertex by a single number: the angle it measures from a fixed edge. Choose a reference edge $e_0$ leaving the vertex: we take the first edge of the \emph{fan} of the vertex, \code{vi.fan().reference()}, described below, the same edge whose projection is the vertex frame vector $t_i$ of Part~\ref{part:matrix} (in \code{computeGeometry} of \code{ga\_fem.cpp}, line 52 takes the direction of that edge, \code{vi.fan().reference()->pair->vertex->p - vi.p}, and line 53 projects it). Walk counterclockwise around the vertex, from one outgoing edge to the next, $e_0, e_1, e_2, \ldots$, and assign to each outgoing edge its \emph{cone angle}, the angle the ant measures from $e_0$:
 \begin{equation}
 \label{eqn:cone_angle}
 \theta(e_0) = 0, \qquad \theta(e_{m+1}) = \theta(e_m) + \alpha_m ,
@@ -543,54 +543,43 @@ where $\alpha_m$ is the angle at $i$ of the face between $e_m$ and $e_{m+1}$. Un
 \end{equation*}
 Every direction at the vertex points into some corner and has a cone angle $\theta$ in $[0, \Theta_i)$: if it points into the corner between $e_m$ and $e_{m+1}$, at the angle $u$ from $e_m$ inside that face, its cone angle is $\theta(e_m) + u$. After a full turn, $\theta = \alpha_0 + \cdots + \alpha_{n-1} = \Theta_i$, which is again the direction of $e_0$. For the five equilateral triangles of Figure~\ref{fig:cone_rescale} the outgoing edges have the cone angles $0^\circ, 60^\circ, 120^\circ, 180^\circ, 240^\circ$, and $300^\circ$ is $e_0$ again.
 
-To compute~(\ref{eqn:cone_angle}) the program must walk around each vertex in the half-edge structure. Its conventions decide the direction of the walk and the signs of the angles, so we describe them carefully.
+To compute~(\ref{eqn:cone_angle}) the program must walk around each vertex in the half-edge structure. Its conventions decide how to step from one outgoing edge to the next, so we describe them carefully.
 
 \paragraph{Half edges.} The structure of \code{src/HalfEdge} stores each edge of the mesh as two \emph{half edges} of opposite directions, \code{e} and \code{e->pair}. A half edge has an origin, \code{e->vertex}, the vertex it leaves (\code{Mesh::addEdge} sets \code{e->vertex} to the first vertex $i$ of the edge from $i$ to $j$), and a face, \code{e->face}, the face that lies to its \emph{left}. The faces of the mesh are listed with their vertices in counterclockwise order, seen from the side towards which the face normal points; going from a half edge of a face to \code{e->next} goes around that face counterclockwise, and for a counterclockwise face the inside is always on the left, so all three half edges of a face have it on their left. At the boundary of the mesh, a half edge with nothing on its left has \code{e->face} equal to null.
 
-\paragraph{Turning around a vertex.} Let \code{e} be a half edge leaving the vertex $v$, towards a neighbor $w$ (Figure~\ref{fig:t3_halfedge}). Its pair \code{e->pair} goes back from $w$ to $v$. The face to the left of \code{e->pair} is the face to the \emph{right} of \code{e}. In that face, the half edge after \code{e->pair} starts where \code{e->pair} ends, at $v$: so \code{e->pair->next} is again a half edge leaving $v$, the one on the other side of the face to the right of \code{e}. It is the next outgoing half edge \emph{clockwise}. This is the step of the iterator \code{Vertex::EdgeAroundIterator} of \code{HalfEdge/Vertex.h}, \code{run = run->pair->next}, so the natural walk around a vertex in this structure is clockwise, and the comment of \code{IntrinsicConnection.h} (lines 7 and 8) states the same convention.
+\paragraph{Turning around a vertex.} Let \code{e} be a half edge leaving the vertex $v$, towards a neighbor $w$, and let $f$ = \code{e->face} be its face, on its left (Figure~\ref{fig:t3_halfedge}). Inside $f$ the half edges go around counterclockwise: \code{e} from $v$ to $w$, then \code{e->next} from $w$ to the third vertex $a$ of $f$, then \code{e->next->next} from $a$ back to $v$. The pair of this last one, \code{e->next->next->pair}, goes from $v$ to $a$: it is again a half edge leaving $v$, along the other side of the corner of $f$ at $v$. It is the \emph{next outgoing half edge counterclockwise}, and this is the step of the walk, which follows~(\ref{eqn:cone_angle}) in its own order. The comment at the top of \code{IntrinsicConnection.h} (lines 7 and 8) states the same convention.
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[scale=1.5, >=Stealth]
   \coordinate (v) at (0,0);
   \coordinate (w) at (2.2,0);
   \coordinate (a) at ({2*cos(75)},{2*sin(75)});
-  \coordinate (b) at ({2*cos(-75)},{2*sin(-75)});
   \fill[blue!8] (v) -- (w) -- (a) -- cycle;
-  \fill[red!8] (v) -- (b) -- (w) -- cycle;
   \draw[thick,->] (v) -- (w);
-  \node[above] at (1.4,0.02) {\code{e}};
-  \draw[thick,->] ([yshift=-4pt]w) -- ([yshift=-4pt]v);
-  \node[below] at (1.45,-0.1) {\code{e->pair}};
-  \draw[thick,->] (v) -- (b);
-  \node[left] at ($(v)!0.75!(b)$) {\code{e->pair->next}};
-  \draw[->, gray] (v) -- (a);
-  \node[left, gray] at ($(v)!0.75!(a)$) {next counterclockwise};
-  \draw[gray] (w) -- (a) (b) -- (w);
-  \node at (0.95,0.75) {\code{e->face}};
-  \node at (1.0,-0.7) {\code{e->pair->face}};
-  \fill (v) circle (1.5pt) node[left] {$v$};
+  \node[below] at (1.4,-0.02) {\code{e}};
+  \draw[thick,->] (w) -- (a);
+  \node[right] at ($(w)!0.55!(a)$) {\code{e->next}};
+  \draw[thick,->] ([xshift=-4pt]a) -- ([xshift=-4pt]v);
+  \node[left] at ($(v)!0.6!(a)+(-0.08,0)$) {\code{e->next->next}};
+  \draw[thick,->, red!70!black] ([xshift=3pt]v) -- ([xshift=3pt]a);
+  \node[red!70!black, right] at ($(v)!0.85!(a)+(0.05,0)$) {\code{e->next->next->pair}};
+  \node at (0.95,0.62) {$f = $ \code{e->face}};
+  \fill (v) circle (1.5pt) node[below left] {$v$};
   \fill (w) circle (1.5pt) node[right] {$w$};
-  \draw[->, thick, orange] (0.55,0) arc (0:-75:0.55);
-  \node[orange] at (0.62,-0.38) {$\alpha$};
+  \fill (a) circle (1.5pt) node[above] {$a$};
+  \draw[->, thick, orange] (0.5,0) arc (0:75:0.5);
+  \node[orange] at (37:0.66) {$\alpha$};
 \end{tikzpicture}
-\caption{The half edges around a vertex $v$. The face of a half edge lies to its left. \code{e->pair} runs from $w$ back to $v$, with the face to the right of \code{e} on its left; the next half edge of that face, \code{e->pair->next}, leaves $v$ again, clockwise from \code{e}. The corner between them, of angle $\alpha$, belongs to the face to the left of \code{e->pair->next}, and is its corner at its origin.}
+\caption{The step of the walk around a vertex $v$. The face of a half edge lies to its left, and its half edges go around it counterclockwise. The half edge \code{e->next->next} of the face of \code{e} returns to $v$, and its pair (red) leaves $v$ again: the next outgoing half edge counterclockwise from \code{e}. The corner between them, of angle $\alpha$, is the corner of the face of \code{e} at its origin.}
 \label{fig:t3_halfedge}
 \end{figure}
 
-\paragraph{Which corner lies between two steps.} When the walk goes from \code{e} to \code{next = e->pair->next}, it crosses one corner at $v$: that of the face to the right of \code{e}, which is the face to the left of \code{next}. Counterclockwise, that corner starts at \code{next} and ends at \code{e}. Its angle is the angle of the face of \code{next} at the origin of \code{next}. The small helper \code{angleAtOrigin} returns exactly this: it finds the position \code{a} of the half edge among the three half edges of its face, so that the half edge goes from \code{v[a]} to \code{v[a+1]}, and returns \code{angle[a]}, the corner angle at \code{v[a]}, its origin:
+\paragraph{Which corner lies between two steps.} When the walk goes from \code{e} to \code{next = e->next->next->pair}, it crosses one corner at $v$: that of the face of \code{e}, which starts at \code{e} and ends at \code{next}, counterclockwise. Its angle is the angle of the face of \code{e} at the origin of \code{e}. The small helper \code{angleAtOrigin} returns exactly this: it finds the position \code{a} of the half edge among the three half edges of its face, so that the half edge goes from \code{v[a]} to \code{v[a+1]}, and returns \code{angle[a]}, the corner angle at \code{v[a]}, its origin:
 \lstinputlisting[firstline=100, lastline=107, firstnumber=100]{../src/IntrinsicConnection.h}
 
-\paragraph{Clockwise walk, negative angles.} Because the walk is clockwise, the program builds~(\ref{eqn:cone_angle}) backwards: it starts at $e_0$ with $\theta = 0$ and \emph{subtracts} the angle of each corner it crosses. In the counterclockwise numbering $e_0, e_1, \ldots, e_{n-1}$, the first step goes from $e_0$ to $e_{n-1}$ across the corner $\alpha_{n-1}$, and the program gives $e_{n-1}$ the angle $-\alpha_{n-1}$. By~(\ref{eqn:cone_angle}) the counterclockwise angle of $e_{n-1}$ is $\alpha_0 + \cdots + \alpha_{n-2} = \Theta_i - \alpha_{n-1}$. The next step gives $e_{n-2}$ the angle $-\alpha_{n-1} - \alpha_{n-2}$, while~(\ref{eqn:cone_angle}) gives $\Theta_i - \alpha_{n-1} - \alpha_{n-2}$, and so on. Every edge other than $e_0$ gets
-\begin{equation*}
-\begin{aligned}
-\theta_{\text{code}}(e_m) &= -(\alpha_m + \cdots + \alpha_{n-1}) \\
-&= (\alpha_0 + \cdots + \alpha_{m-1}) - (\alpha_0 + \cdots + \alpha_{n-1}) \\
-&= \theta(e_m) - \Theta_i , \qquad m = 1, \ldots, n-1,
-\end{aligned}
-\end{equation*}
-an angle in $(-\Theta_i, 0)$, and $e_0$ keeps $0$. For the five equilateral triangles the program stores $0^\circ, -240^\circ, -180^\circ, -120^\circ, -60^\circ$ for $e_0, \ldots, e_4$, which are $0^\circ, 60^\circ, 120^\circ, 180^\circ, 240^\circ$ minus $300^\circ$. Each corner still spans $[\theta, \theta + \alpha]$ from its counterclockwise first edge; for instance the corner between $e_4$ and $e_0$ spans $[-60^\circ, 0^\circ]$. Both descriptions differ by a shift of $\Theta_i$, the angle of a full turn around the vertex: the same direction, as $u$ and $u - \Theta_i$ were in the holonomy computation above. We shall see after the rescaling that the shift becomes exactly $2\pi$, and disappears from every formula of the method.
+\paragraph{Boundary vertices.} At a boundary vertex the faces do not go all the way around: they form an open fan, from the outgoing half edge on one side of the boundary to the outgoing half edge on the other. We start the walk, and measure the angles, from the end of the fan where the counterclockwise walk can begin: the outgoing half edge with a face on its left and the outside of the mesh on its right. That is $e_0$. The walk crosses every corner and ends at the other end, the outgoing \emph{boundary} half edge, which has the outside on its left and no face. So the cone angles run from $0$ at $e_0$ to $\Theta_i$ at the boundary edge, all in $[0, \Theta_i]$, as at an interior vertex; there is simply no full turn to close.
 
-\paragraph{Boundary vertices.} At a boundary vertex the faces do not go all the way around. \code{Mesh::linkBoundary} sets the reference half edge \code{vi.edge} of such a vertex to the outgoing boundary half edge, the one with no face on its left: the outside of the mesh lies on its left and all the faces lie clockwise from it. The clockwise walk from it therefore visits every corner, and it stops when it reaches the last outgoing half edge, the one whose \code{pair} has no face, because there is nothing clockwise beyond it. The cone angles are then measured clockwise from the boundary edge and are negative, in $[-\Theta_i, 0]$. There is no full turn, so there is nothing to shift.
+\paragraph{The fan of a vertex in the code.} The walk is packaged in a small class of the half-edge structure, \code{Vertex::Fan} (\code{HalfEdge/Vertex.h}): \code{vi.fan()} visits the outgoing half edges of the vertex in counterclockwise order, from $e_0$ to the boundary edge or once around, and \code{vi.fan().reference()} is $e_0$. Parts~\ref{part:matrix} and~\ref{part:ga} take their reference edge from it too, so all three parts use the same $e_0$ at every vertex.
 
 \subsection{The stretched cone}
 
@@ -618,26 +607,16 @@ Picture the stretching as a map of the whole fan onto the plane. A point of the 
 \end{align*}
 On a cone, $s_i > 1$ and the corners are widened to close the gap; at a saddle, $s_i < 1$ and they are narrowed to remove the overlap. On a fine mesh of a smooth surface $\Theta_i \to 2\pi$, $s_i \to 1$, and the stretching vanishes.
 
-\paragraph{The negative angles of the code.} They are $\theta_{\text{code}} = \theta - \Theta_i$, so after the rescaling
-\begin{equation*}
-s_i\theta_{\text{code}} = s_i(\theta - \Theta_i) = s_i\theta - s_i\Theta_i = \varphi - 2\pi ,
-\end{equation*}
-exactly one full turn less: the same direction, and the same rotation, since $R(\varphi - 2\pi) = R(\varphi)$ by property (c). Every formula of the method uses angles only through rotations, so the code can keep its negative angles.
-
 \paragraph{Boundary vertices.} At a boundary vertex the directions do not form a circle but an arc, from the boundary edge on one side to the boundary edge on the other: there is no loop to close, and we do not rescale, $s_i = 1$. This keeps a flat sheet exactly flat: the corner of a rectangle keeps its angle $\pi/2$.
 
-\paragraph{The code.} Here is the walk around every vertex, the total angle and the scale~(\ref{eqn:scale})~[\,$s_i = 2\pi/\Theta_i,\ \varphi = s_i\theta$\,], followed, on lines 129 to 142, by the connection of every corner, which we explain in Section~\ref{section:int_connection}:
-\lstinputlisting[firstline=108, lastline=142, firstnumber=108]{../src/IntrinsicConnection.h}
-Line by line, for lines 108 to 128:
+\paragraph{The code.} Here is the walk around every vertex, the total angle and the scale~(\ref{eqn:scale})~[\,$s_i = 2\pi/\Theta_i,\ \varphi = s_i\theta$\,], followed, on lines 121 to 134, by the connection of every corner, which we explain in Section~\ref{section:int_connection}:
+\lstinputlisting[firstline=108, lastline=134, firstnumber=108]{../src/IntrinsicConnection.h}
+Line by line, for lines 108 to 120:
 \begin{itemize}
-\item Line 111 starts at the reference half edge, $e = e_0$ = \code{vi.edge}, and lines 112 and 113 store $\theta(e_0) = 0$ in the map \code{outAngle}, which keeps the cone angle of every outgoing half edge.
-\item Line 116 takes the pair of the current half edge. If it has no face (line 117), the walk has passed the last face of a boundary vertex: there is nothing clockwise beyond, and the loop ends with \code{boundary} set.
-\item Line 118 is the clockwise step of Figure~\ref{fig:t3_halfedge}, \code{next = e->pair->next}.
-\item Line 119 subtracts the angle of the corner just crossed, the corner of the face of \code{next} at its origin: this is~(\ref{eqn:cone_angle}) walked backwards.
-\item Line 120 ends the loop when the walk is back at $e_0$, after crossing the last corner. At that point $\theta = -\Theta_i$. Otherwise line 121 stores the cone angle of \code{next}, and line 122 moves on.
-\item Line 125 is the total angle~(\ref{eqn:total_angle})~[\,$\Theta_i = \sum_{f\ni i}\alpha_{i,f}$\,], $\Theta_i = -\theta$, the sum of all the corners crossed.
-\item Line 126 records whether the vertex is on the boundary; the second test, \code{!vi.edge->face}, says the same as the first for the meshes built by \code{linkBoundary}, and is only a safeguard.
-\item Line 127 is the scale~(\ref{eqn:scale}), $s_i = 2\pi/\Theta_i$ for an interior vertex and $1$ at the boundary.
+\item Line 113 walks the fan of the vertex counterclockwise, from $e_0$.
+\item Line 114 stores the cone angle of the current half edge in the map \code{outAngle}, which keeps the cone angle of every outgoing half edge; $e_0$ gets $0$.
+\item Line 115 is~(\ref{eqn:cone_angle}): it adds the angle of the corner about to be crossed, the corner of the face of \code{e} at its origin. The last half edge of a boundary fan has no face, and nothing is added.
+\item Line 117 is the total angle~(\ref{eqn:total_angle})~[\,$\Theta_i = \sum_{f\ni i}\alpha_{i,f}$\,], the sum of all the corners crossed; line 118 asks the vertex whether it is on the boundary; and line 119 is the scale~(\ref{eqn:scale}), $s_i = 2\pi/\Theta_i$ for an interior vertex and $1$ at the boundary.
 \end{itemize}
 
 \subsection{What the vertex normal does instead}
@@ -646,7 +625,7 @@ The vertex plane of Parts~\ref{part:matrix} and~\ref{part:ga} solves the same pr
 
 \paragraph{How to read the tables of the two examples.} Each row is one corner at the vertex, in counterclockwise order from the reference edge, and $\alpha$ is its angle. The two groups of columns say where each method puts that corner in its plane of the vertex, as a sector of directions. ``From'' is the angle, in the plane of the vertex, of the first edge of the corner (counterclockwise), measured from the reference direction; ``width'' is the angle of the sector. For the intrinsic plane, from $= s_i\,\theta_e$ and width $= s_i\, \alpha$, by~(\ref{eqn:scale}). For the extrinsic plane, ``from'' is the angle of the rolled first edge measured from $t_i$, and the width is $\alpha$ itself, since rolling keeps angles; ``gap'' is the empty angle between the end of this sector and the start of the next. So in the intrinsic columns each row ends where the next begins, while in the extrinsic columns from $+$ width $+$ gap gives the next ``from''. The program computes the columns with these lines of \code{workedExamplesIntrinsic} in \code{ga\_fem.cpp}:
 \lstinputlisting[firstline=686, lastline=697, firstnumber=686]{../src/ga_fem.cpp}
-The apex is the first vertex of every face of the pyramid, so its corner is \code{a = 0}, and \code{h[0]} is the first edge of the corner. Line 691 turns the code's negative cone angle back into the counterclockwise one of~(\ref{eqn:cone_angle}): adding $\Theta_i$ and reducing modulo $\Theta_i$ maps $(-\Theta_i, 0]$ onto $[0, \Theta_i)$, the shift of the previous subsection undone. The table prints $s_i$ times it as ``from''. Lines 693 to 695 are the extrinsic construction of Parts~\ref{part:matrix} and~\ref{part:ga}: line 693 rolls the first edge of the face into the plane of the vertex normal, with the smallest rotation from $n_f$ to $n_i$; line 694 measures its angle from $t_i$, counterclockwise about $n_i$, with \code{atan2} of the sine $(t_i \times d) \cdot n_i$ and the cosine $t_i \cdot d$; and line 695 brings the angle into $[0, 2\pi)$.
+The apex is the first vertex of every face of the pyramid, so its corner is \code{a = 0}, and \code{h[0]} is the first edge of the corner. Line 691 reads the cone angle $\theta_e$ of \code{h[0]}, in $[0, \Theta_i)$ by~(\ref{eqn:cone_angle}), and the table prints $s_i$ times it as ``from''. Lines 693 to 695 are the extrinsic construction of Parts~\ref{part:matrix} and~\ref{part:ga}: line 693 rolls the first edge of the face into the plane of the vertex normal, with the smallest rotation from $n_f$ to $n_i$; line 694 measures its angle from $t_i$, counterclockwise about $n_i$, with \code{atan2} of the sine $(t_i \times d) \cdot n_i$ and the cosine $t_i \cdot d$; and line 695 brings the angle into $[0, 2\pi)$.
 
 \begin{example}
 \label{ex:int_pyramid}
@@ -722,27 +701,69 @@ It must be a rotation, and not some other map of directions, for this reason. Th
 
 \subsection{The exact correspondence is not a rotation}
 
-What angle? Let us first see what the stretched cone itself says. Look at one corner of the face $f$ at the vertex $i$. Let $e$ be the first edge of the corner in the counterclockwise order, with cone angle $\theta_e$ at the vertex and angle $\beta_e$ in the face frame; let $\alpha$ be the angle of the corner. A direction inside the corner that makes the angle $u \in [0, \alpha]$ with $e$ has
+\begin{figure}[t]
+\centering
+\adjustbox{max width=\linewidth}{\input{figures/fig_corner_angles}}
+\caption{One corner of the face $f$ at the vertex $i$ (blue), seen three ways, for the cone of five equilateral triangles ($\theta_e = 60^\circ$, $\alpha = 60^\circ$, $s_i = 1.2$) and a face frame turned so that $\beta_e = 35^\circ$. The corner starts at its first edge $e$ (thick) and has the angle $\alpha$ (green); a direction inside it (orange) makes the angle $u$ with $e$. (a) In the cone at $i$, cut along the reference edge $e_0$ and flattened, $e$ has the cone angle $\theta_e$, measured from $e_0$, and the direction has $\theta = \theta_e + u$. (b) In the face, flat, $e$ has the direction $\beta_e$ in the face frame $t_f$, and the direction has $\beta = \beta_e + u$. (c) In the stretched plane of the vertex every angle at $i$ is multiplied by $s_i$: the corner becomes the sector of angle $s_i\alpha$, and the direction has $\varphi = s_i(\theta_e + u)$.}
+\label{fig:corner_angles}
+\end{figure}
+
+
+\paragraph{Two pictures of one corner.} A corner of the face $f$ at the vertex $i$ appears twice in the method (Figure~\ref{fig:corner_angles}). In the face it is a wedge of angle $\alpha$, between its first edge $e$ and its second edge. In the plane of the vertex it is a wedge too, but stretched: the rescaling~(\ref{eqn:scale}) multiplies every angle at $i$ by $s_i$, so this wedge has the angle $s_i\alpha$. We need to carry a vector of the vertex plane, pointing somewhere into this corner, to the face. Which direction of the face is the ``same'' direction?
+
+\paragraph{The exact answer, direction by direction.} The ant answers with the one thing it can measure inside the corner: the angle $u$ from the edge $e$, between $u = 0$ along $e$ and $u = \alpha$ along the second edge. A direction at the angle $u$ from $e$ is, in the two pictures (Figure~\ref{fig:corner_angles}),
 \begin{equation*}
-\text{in the face:}\quad \beta = \beta_e + u, \qquad \text{at the vertex:}\quad \varphi = s_i (\theta_e + u),
+\text{in the face:}\quad \beta = \beta_e + u, \qquad \text{in the vertex plane:}\quad \varphi = s_i (\theta_e + u) ,
 \end{equation*}
-the first because the face is flat and angles in it simply add, the second by~(\ref{eqn:scale})~[\,$\varphi = s_i\theta$\,], since the cone angle of the direction is $\theta = \theta_e + u$. The rotation that would carry this vertex direction to this face direction is the difference, which we expand and regroup:
+the first because the face is flat and its angles simply add to the angle $\beta_e$ of $e$, the second by~(\ref{eqn:scale})~[\,$\varphi = s_i\theta$\,], since the cone angle of the direction is $\theta = \theta_e + u$. To carry the vertex direction of each $u$ onto its face direction we must turn it by the difference $\beta - \varphi$.
+
+\paragraph{The picture: the stretching opens the corner like a fan.} Lay the two wedges on top of each other with their first edges together (Figure~\ref{fig:corner_fan}, left). The face directions are at the angles $u$ from $e$; the vertex directions, measured from the same edge, are at $s_iu$. Along $e$ the two agree. Further into the corner they separate: the vertex direction of $u$ is ahead of the face direction by $s_iu - u = (s_i - 1)\,u$, an amount that grows steadily from $0$ at the first edge to $(s_i - 1)\,\alpha$ at the second. The vertex plane has opened the corner like a folding fan, each rib turned a little more than the one before. A rotation turns every direction by the \emph{same} angle, so no rotation can close the fan again: if it brings one rib back onto its place, the others are still off.
+\begin{figure}[t]
+\centering
+\adjustbox{max width=\linewidth}{\input{figures/fig_corner_fan}}
+\caption{The exact correspondence of the corner of Figure~\ref{fig:corner_angles} ($\alpha = 60^\circ$, $s_i = 1.2$). Left: the face directions at $u = 0^\circ, 15^\circ, \ldots, 60^\circ$ from the first edge $e$ (solid), and the same directions in the vertex plane, at $s_iu = 0^\circ, 18^\circ, \ldots, 72^\circ$ (dashed), with the first edges laid together. Each vertex direction must turn back by $(s_i - 1)u$ (red), which grows across the corner: the stretching opens the corner like a fan. Right: the exact rotation $m(u)$ that each direction needs, a sloping line; a single rotation is a horizontal line and cannot follow it.}
+\label{fig:corner_fan}
+\end{figure}
+
+\paragraph{The same in a formula.} Expand the difference and regroup:
 \begin{align*}
 \beta - \varphi &= (\beta_e + u) - \big(s_i (\theta_e + u)\big) && \text{(substitute)} \\
 &= \beta_e + u - s_i\theta_e - s_i u && \text{(distribute $s_i$ and the minus sign)} \\
 &= (\beta_e - s_i \theta_e) + (1 - s_i)\, u && \text{(group the terms with $u$).}
 \end{align*}
-It changes across the corner, by $(1 - s_i)\, \alpha$ from $u = 0$ to $u = \alpha$, unless $s_i = 1$. The exact correspondence stretches the corner, because the vertex plane is stretched and the face is not; it is not a rotation. For the corner of Figure~\ref{fig:corner_map}, with $\theta_e = 60^\circ$, $\alpha = 60^\circ$, $s_i = 1.2$ and $\beta_e = 0$, the constant is $\beta_e - s_i\theta_e = 0 - 1.2\cdot 60^\circ = -72^\circ$ and the slope is $1 - s_i = -0.2$; the difference is $-72^\circ$ along the first edge ($u = 0$), $-72^\circ - 0.2\cdot 30^\circ = -78^\circ$ in the middle and $-72^\circ - 0.2 \cdot 60^\circ = -84^\circ$ along the second edge ($u = 60^\circ$). We need a single number $\rho_i^f$ for the corner, and no single number is right for every direction.
+Call it $m(u)$, the exact rotation for the direction $u$. It has two parts, and each is one feature of the picture. The constant $c = \beta_e - s_i\theta_e$ is the turn that brings the first edge of the vertex wedge, at $s_i\theta_e$, onto the first edge of the face wedge, at $\beta_e$: it is the same for every direction. The second part, $(1 - s_i)\,u$, is the fan closing again: proportional to $u$, zero at $e$. Seen as a function of $u$, $m(u)$ is a sloping straight line (Figure~\ref{fig:corner_fan}, right), while a rotation, one number for the whole corner, is a horizontal line. The line is horizontal only when $s_i = 1$, at a flat vertex, where the vertex plane is not stretched and the fan does not open.
+
+For the corner of the figures, $\theta_e = 60^\circ$, $\alpha = 60^\circ$ and $s_i = 1.2$, and we take the face frame along $e$, $\beta_e = 0$. Then $c = 0 - 1.2\cdot 60^\circ = -72^\circ$ and the slope is $1 - s_i = -0.2$: the direction along $e$ needs the turn $-72^\circ$, the middle direction $u = 30^\circ$ needs $-72^\circ - 0.2\cdot 30^\circ = -78^\circ$, and the second edge, $u = 60^\circ$, needs $-72^\circ - 0.2\cdot 60^\circ = -84^\circ$. The finite element method can use only one of these numbers for the whole corner.
 
 \subsection{The best rotation: match the bisectors}
 
-When no single number fits a whole range of values, we choose the number closest to all of them on average, in the sense of least squares: the one that makes the average of the squared mismatch as small as possible. Here the values are the exact rotations $\beta - \varphi$ of the directions of the corner, one for each $u \in [0, \alpha]$, and ``on average'' means the integral over $u$, in which each direction of the corner counts equally.
+\paragraph{We must choose one rotation.} Section~\ref{section:int_connection} began by showing that the finite element method needs a rotation $R(\rho_i^f)$ for each corner: one angle $\rho$, used for every vertex vector, whatever its direction. On the graph of Figure~\ref{fig:corner_fan} a choice of $\rho$ is a horizontal line, and for each direction $u$ the vertical gap $\rho - m(u)$ between the horizontal line and the sloping line is the error made for that direction: how far from its exact place in the face that direction lands.
 
-\emph{Step 1: name the constants.} Write the exact rotation as a linear function of $u$,
+\paragraph{Three natural candidates.} Figure~\ref{fig:corner_fit}, left, shows them.
+\begin{itemize}
+\item \emph{Match the first edges}, $\rho = m(0) = c$: the direction along $e$ lands exactly, and the error grows across the corner to $(s_i - 1)\alpha$ at the second edge, $12^\circ$ in our corner.
+\item \emph{Match the second edges}, $\rho = m(\alpha)$: the mirror image, exact at the second edge and $12^\circ$ off at $e$.
+\item \emph{Match the bisectors}, $\rho = m(\alpha/2)$: exact for the middle direction, $6^\circ$ off at each edge, in opposite senses.
+\end{itemize}
+The first two favor one edge of the corner over the other, and which edge is ``first'' is decided only by the order of the vertices in the mesh file, not by the geometry. The third treats the two edges alike. It is the natural choice, and we now show that it is also the best one in a precise sense.
+\begin{figure}[t]
+\centering
+\adjustbox{max width=\linewidth}{\input{figures/fig_corner_fit}}
+\caption{Choosing one rotation for the corner of Figure~\ref{fig:corner_fan}. Left: the exact rotations $m(u)$ (blue) and three horizontal lines, three choices of $\rho$: match the first edges ($-72^\circ$), the second edges ($-84^\circ$), or the bisectors ($-78^\circ$, green, with its errors drawn as vertical arrows). Right: the total squared error $E(\rho)$ of every choice is a parabola in $\rho$; its lowest point is the bisector choice.}
+\label{fig:corner_fit}
+\end{figure}
+
+\paragraph{Best on average: adding up the errors.} To compare choices we add up their errors over all the directions of the corner. Adding the signed gaps would not work: the errors on the two sides of the bisector have opposite signs and would cancel, and a bad choice could score zero. So we add their \emph{squares}, which are never negative and count a large error more than a small one. Over finitely many directions $u_1, \ldots, u_N$ spread evenly over the corner the total is $\sum_n (\rho - m(u_n))^2$; with more and more directions, and each counting with the width $du$ of its share of the corner, the sum becomes an integral, in which every direction of the corner counts equally:
+\begin{equation*}
+E(\rho) = \int_0^\alpha \big(\rho - m(u)\big)^2\, du .
+\end{equation*}
+This is the \emph{least-squares} criterion. It has a practical advantage: as we see in Step 2, $E$ is a parabola in $\rho$ (Figure~\ref{fig:corner_fit}, right), and the lowest point of a parabola is found in one step, by setting its derivative to zero; no iteration, such as Newton's method, is needed. The steps below compute that lowest point.
+
+\emph{Step 1: name the constants.} Write the exact rotation as the sloping line of the figure,
 \begin{equation*}
 m(u) = c + k\, u, \qquad c = \beta_e - s_i\theta_e, \qquad k = 1 - s_i ,
 \end{equation*}
-with $c$ its value along the first edge and $k$ its slope. The quantity to minimize over $\rho$ is
+with $c$ its height at the first edge and $k$ its slope. The quantity to minimize over $\rho$ is
 \begin{equation*}
 E(\rho) = \int_0^\alpha \big(\rho - m(u)\big)^2\, du = \int_0^\alpha \big(\rho - (c + k u)\big)^2\, du .
 \end{equation*}
@@ -770,7 +791,7 @@ Setting it to zero and solving for $\rho$, one operation per line:
 2\alpha\,\rho &= 2b && \text{(add $2b$)} \\
 \rho &= \frac{b}{\alpha} = \frac{1}{\alpha} \int_0^\alpha m(u)\, du && \text{(divide by $2\alpha$; substitute $b$).}
 \end{align*}
-The second derivative is $2\alpha > 0$, so this is the minimum. It is the \emph{average} of the exact rotations over the corner: the constant closest, in least squares, to a function is its mean.
+The second derivative is $2\alpha > 0$, so this is the minimum, the lowest point of the parabola. It is the \emph{average} of the exact rotations over the corner: the integral divided by the width $\alpha$ of the corner. The horizontal line closest, in least squares, to a curve is at the height of its average.
 
 \emph{Step 4: the mean of the linear function.} Substitute $m(u) = c + ku$ into $b$:
 \begin{align*}
@@ -782,7 +803,7 @@ and divide by $\alpha$:
 \begin{equation*}
 \rho = \frac{1}{\alpha}\Big(c\,\alpha + k\,\frac{\alpha^2}{2}\Big) = c + k\,\frac{\alpha}{2} = m\Big(\frac\alpha2\Big) ,
 \end{equation*}
-the value of $m$ at the middle of the interval, $u = \alpha/2$. The mean of a linear function is its value at the midpoint.
+the value of $m$ at the middle of the interval, $u = \alpha/2$. The mean of a linear function is its value at the midpoint: on the graph, the sloping line lies above its middle value on one half of the corner and below it on the other, by the same amounts. So the least-squares choice is the third candidate, the one that matches the bisectors. (Asking instead for the smallest \emph{largest} error gives the same answer: any other horizontal line is further from one of the two ends of the sloping line.) In our corner, with all angles in degrees, $E(\rho) = 60\,(\rho + 78)^2 + 720$, smallest at $\rho = -78^\circ$; the two edge choices give $E = 2880$, four times as much (Figure~\ref{fig:corner_fit}, right).
 
 \emph{Step 5: substitute back.} Put $c = \beta_e - s_i\theta_e$ and $k = 1 - s_i$ into $\rho = c + k\frac\alpha2$:
 \begin{align*}
@@ -815,9 +836,14 @@ with no mismatch at all: $k = 1 - 1 = 0$, the exact rotation $m(u) = c$ is the s
 \label{fig:corner_map}
 \end{figure}
 
-\paragraph{The code.} Lines 129 to 142 of the listing of Section~\ref{section:int_vertex} evaluate~(\ref{eqn:intrinsic_rho}) for every corner of every face. The loop over the corners is:
-\lstinputlisting[firstline=135, lastline=141, firstnumber=135]{../src/IntrinsicConnection.h}
-Line 136 is the scale $s_i$ of the vertex \code{v[a]}. Line 137 reads the cone angle of \code{h[a]}, the half edge from \code{v[a]} to \code{v[a+1]}. It is the first edge $e$ of the corner in the counterclockwise order: the face lies to the left of \code{h[a]}, so turning counterclockwise from \code{h[a]} sweeps through the face to the edge towards \code{v[a+2]}. So this is $\theta_e$, in the code's convention, and the corner spans $[\theta_e, \theta_e + \alpha]$ in the cone, as the comment says. Line 138 is the first bracket of~(\ref{eqn:intrinsic_rho}), the bisector in the face, $\beta_e + \alpha/2$, with $\beta_e$ = \code{edgeAngle[a]}, the direction~(\ref{eqn:edge_angle}) of the edge $M(\hat P_{a+1} - \hat P_a)$ computed in \code{layOut}. Line 139 is the second bracket, the bisector in the plane of the vertex, $s_i(\theta_e + \alpha/2)$. Line 140 stores the rotation $R(\rho_i^f)$ by its first column $(\cos\rho_i^f, \sin\rho_i^f)$, which determines the whole matrix~(\ref{eqn:s3a_rotation}); \code{std::polar(1.0, x)} returns the pair $(\cos x, \sin x)$ as a \code{std::complex}, and Section~\ref{section:int_matrix} explains why a rotation of the plane can be stored as one complex number. \code{AssembleStiffnessElementIntrinsic} of \code{FEM.cpp} rebuilds the $2 \times 2$ matrix from the pair (Section~\ref{section:r3_stage8}). The code's negative $\theta_e$ is $\Theta_i$ smaller than that of~(\ref{eqn:cone_angle}), so line 139 is $s_i\Theta_i = 2\pi$ smaller, and the stored rotation is the same, by $R(\alpha + 2\pi) = R(\alpha)$.
+\paragraph{The code.} Lines 121 to 134 of the listing of Section~\ref{section:int_vertex} evaluate~(\ref{eqn:intrinsic_rho}) for every corner of every face. Two stored angles enter, one from each picture of Figure~\ref{fig:corner_angles}:
+\begin{itemize}
+\item \code{G.outAngle.at(h[a])} is $\theta_e$, panel (a): the cone angle of the half edge \code{h[a]}, measured at the vertex from its reference edge $e_0$. It was stored by the walk around the fan (Section~\ref{section:int_vertex}).
+\item \code{g.edgeAngle[a]} is $\beta_e$, panel (b) and Figure~\ref{fig:edge_angles}: the direction of the same half edge \code{h[a]}, measured in the face from the face frame $t_f$. It was stored by \code{layOut} (Section~\ref{section:int_triangle}).
+\end{itemize}
+Both describe the first edge $e$ of the corner at \code{v[a]}: \code{h[a]} goes from \code{v[a]} to \code{v[a+1]}, and the face lies to its left, so turning counterclockwise from \code{h[a]} sweeps through the corner to the edge towards \code{v[a+2]}. The loop over the corners is:
+\lstinputlisting[firstline=127, lastline=133, firstnumber=127]{../src/IntrinsicConnection.h}
+Line 128 is the scale $s_i$ of the vertex \code{v[a]}. Line 129 reads $\theta_e$, and the corner spans $[\theta_e, \theta_e + \alpha]$ in the cone, as the comment says. Line 130 is the first bracket of~(\ref{eqn:intrinsic_rho}), the bisector in the face, $\beta_e + \alpha/2$. Line 131 is the second bracket, the bisector in the plane of the vertex, $s_i(\theta_e + \alpha/2)$. Line 132 stores the rotation $R(\rho_i^f)$ by its first column $(\cos\rho_i^f, \sin\rho_i^f)$, which determines the whole matrix~(\ref{eqn:s3a_rotation}); \code{std::polar(1.0, x)} returns the pair $(\cos x, \sin x)$ as a \code{std::complex}, and Section~\ref{section:int_matrix} explains why a rotation of the plane can be stored as one complex number. \code{AssembleStiffnessElementIntrinsic} of \code{FEM.cpp} rebuilds the $2 \times 2$ matrix from the pair (Section~\ref{section:r3_stage8}).
 
 \begin{example}
 \label{ex:int_rho}
@@ -825,7 +851,7 @@ In the cone of five equilateral triangles, the corner of Figure~\ref{fig:corner_
 \begin{equation*}
 \rho_i^f = \Big(0 + \frac{60^\circ}{2}\Big) - 1.2\,\Big(60^\circ + \frac{60^\circ}{2}\Big) = (30^\circ) - 1.2\,(90^\circ) = 30^\circ - 108^\circ = -78^\circ :
 \end{equation*}
-the reference direction of the vertex lands at $-78^\circ$ in the face, and the bisector of the vertex sector, at $108^\circ$, lands at $108^\circ - 78^\circ = 30^\circ$, the bisector of the face corner. It is the middle value $-78^\circ$ of the exact rotations, which ran from $-72^\circ$ to $-84^\circ$. The program computes the same corner with $\theta_e = 60^\circ - 300^\circ = -240^\circ$: line 139 gives $1.2\,(-240^\circ + 30^\circ) = 1.2\,(-210^\circ) = -252^\circ$ instead of $108^\circ$, a full turn less, and $\rho_i^f = 30^\circ - (-252^\circ) = 282^\circ$, which is $-78^\circ + 360^\circ$.
+the reference direction of the vertex lands at $-78^\circ$ in the face, and the bisector of the vertex sector, at $108^\circ$, lands at $108^\circ - 78^\circ = 30^\circ$, the bisector of the face corner. It is the middle value $-78^\circ$ of the exact rotations, which ran from $-72^\circ$ to $-84^\circ$.
 \end{example}
 
 \subsection{Going around the vertex}
@@ -1151,8 +1177,8 @@ Line 967 computes the intrinsic geometry of the whole mesh once (Sections~\ref{s
 \paragraph{The same reference direction as Part~\ref{part:matrix}.} The reference direction $\varphi = 0$ of a vertex is its reference edge, the same edge whose projection is the frame vector $t_i$ of Part~\ref{part:matrix}. So both methods read the coordinates of a vertex vector as an angle from the same edge, and the value prescribed at the source, $u_s = (\cos 120^\circ, \sin 120^\circ)$, means in both ``$120^\circ$ from the reference edge'' in each method's own vertex plane. The two solutions can be compared number by number, as Section~\ref{section:int_experiments} does.
 
 \paragraph{Drawing the result.} The positions of the vertices return only at the very end, to draw. To draw the coordinates $u_i$, take their angle $\varphi = \operatorname{atan2}(u_{i,2}, u_{i,1})$ in the plane of the vertex, and the cone angle $\theta = \varphi / s_i$, which undoes the stretching~(\ref{eqn:scale})~[\,$\varphi = s_i\theta$\,]; find the corner that contains it; and draw the direction in the plane of that face, turned from the first edge of the corner by $u = \theta - \theta_e$, the angle of the direction inside the corner. This is the function \code{lift}, which receives the two coordinates packed as \code{z} $= u_{i,1} + \mathrm i\,u_{i,2}$, only so that \code{std::arg(z)} computes $\operatorname{atan2}(u_{i,2}, u_{i,1})$:
-\lstinputlisting[firstline=149, lastline=173, firstnumber=149]{../src/IntrinsicConnection.h}
-Line 152 is $\theta = \varphi/s_i$. Since \code{std::arg} returns an angle in $(-\pi, \pi]$, $\theta$ lies in $(-\Theta_i/2, \Theta_i/2]$, and line 153 subtracts $\Theta_i$ from the positive values to bring $\theta$ into $[-\Theta_i, 0]$, where the code's corners are; it is the shift of Section~\ref{section:int_vertex} once more, the same direction. Lines 156 to 167 go around the vertex with the clockwise iterator and, for each corner, compute the distance from $\theta$ to the interval $[\theta_e, \theta_e + \alpha]$ of the corner, zero if $\theta$ is inside; the corner with the smallest distance is kept. At an interior vertex one corner contains $\theta$; at a boundary vertex the direction may point out of the mesh, and the nearest corner is used. Lines 168 to 170 take the face of that corner in space: its normal $n$ and the unit vector along its first edge. Line 171 is the angle $u = \theta - \theta_e$, and line 172 turns the edge by $u$ counterclockwise about $n$ in the plane of the face, $\cos u$ times the edge plus $\sin u$ times its quarter turn $n \times$ edge.
+\lstinputlisting[firstline=141, lastline=165, firstnumber=141]{../src/IntrinsicConnection.h}
+Line 144 is $\theta = \varphi/s_i$. Since \code{std::arg} returns an angle in $(-\pi, \pi]$, $\theta$ lies in $(-\Theta_i/2, \Theta_i/2]$, and line 145 adds $\Theta_i$ to the negative values to bring $\theta$ into $[0, \Theta_i)$, where the corners of an interior vertex are; $\theta$ and $\theta + \Theta_i$ are the same direction, a full turn apart. Lines 148 to 159 walk the fan of the vertex and, for each corner, compute the distance from $\theta$ to the interval $[\theta_e, \theta_e + \alpha]$ of the corner, zero if $\theta$ is inside; the corner with the smallest distance is kept. At an interior vertex one corner contains $\theta$; at a boundary vertex the direction may point out of the mesh, and the nearest corner is used. Lines 160 to 162 take the face of that corner in space: its normal $n$ and the unit vector along its first edge. Line 163 is the angle $u = \theta - \theta_e$, and line 164 turns the edge by $u$ counterclockwise about $n$ in the plane of the face, $\cos u$ times the edge plus $\sin u$ times its quarter turn $n \times$ edge.
 
 %%% ----------------------------------------------------------------------
 \section{Experiments}
@@ -1199,16 +1225,16 @@ The function \code{foldExperiment} runs one sheet. After solving with all the me
 \lstinputlisting[firstline=610, lastline=629, firstnumber=610]{../src/ga_fem.cpp}
 Line 613 finds the first face \code{f0} of the source and its corner \code{a0}; line 615 puts the prescribed value into \code{f0} with each method's connection and unfolds it to every face. Lines 619 to 629 visit every corner \code{(f, a)}: line 626 is the angle between the vector the method puts in the face, from its solution \code{u[k]} at the vertex \code{v[a]}, and the exact vector of the face, and line 627 accumulates its mean and maximum.
 
-\paragraph{How to read the table.} Each row is a sheet; each entry is an angle error in degrees over all the corners. An entry of order $10^{-13}$ or smaller is rounding error: the method is exact.
+\paragraph{How to read the table.} Each row is a sheet; each entry is an angle error in degrees over all the corners. An entry of order $10^{-12}$ or smaller is rounding error: the method is exact.
 \begin{center}
 \footnotesize
 \begin{tabular}{l c c c}
 \toprule
 & extrinsic, mean & extrinsic, max & intrinsic, max \\
 \midrule
-flat sheet & $7 \cdot 10^{-15}$ & $5 \cdot 10^{-14}$ & $6 \cdot 10^{-14}$ \\
-parallel folds & $1 \cdot 10^{-14}$ & $4 \cdot 10^{-14}$ & $2 \cdot 10^{-13}$ \\
-Miura-ori & $7.42^\circ$ & $21.9^\circ$ & $2 \cdot 10^{-13}$ \\
+flat sheet & $7 \cdot 10^{-15}$ & $5 \cdot 10^{-14}$ & $2 \cdot 10^{-12}$ \\
+parallel folds & $1 \cdot 10^{-14}$ & $4 \cdot 10^{-14}$ & $1 \cdot 10^{-12}$ \\
+Miura-ori & $7.42^\circ$ & $21.9^\circ$ & $4 \cdot 10^{-13}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1307,7 +1333,7 @@ The global $2\times 2$ blocks are sums of such blocks, hence of the form $p\,I +
 \end{equation*}
 one complex equation, that is, two real equations, per vertex, in $n$ complex unknowns. The symmetry of the real system, $\mathrm L_{ji} = \mathrm L_{ij}^T$, becomes $\mathrm L_{ji} = \overline{\mathrm L_{ij}}$: the complex matrix is \emph{Hermitian}. (The extrinsic system of Part~\ref{part:matrix} has the same property: its blocks $(R_a^f)^TR_b^f$ are rotations too. This is how Part~\ref{part:ga} writes it.)
 
-\paragraph{The code.} \code{IntrinsicConnection.h} computes each corner rotation as \code{std::polar(1.0, rho)}, the unit complex number $e^{\mathrm i\rho_i^f}$ (line 140); \code{FEM.cpp} turns it back into $R(\rho_i^f)$ (Section~\ref{section:r3_stage7}). The comparison program \code{ga\_fem.cpp} instead assembles and solves the complex system directly, in \code{intrinsicform::solve}:
+\paragraph{The code.} \code{IntrinsicConnection.h} computes each corner rotation as \code{std::polar(1.0, rho)}, the unit complex number $e^{\mathrm i\rho_i^f}$ (line 132); \code{FEM.cpp} turns it back into $R(\rho_i^f)$ (Section~\ref{section:r3_stage7}). The comparison program \code{ga\_fem.cpp} instead assembles and solves the complex system directly, in \code{intrinsicform::solve}:
 \lstinputlisting[firstline=198, lastline=228, firstnumber=198]{../src/ga_fem.cpp}
 \begin{itemize}
 \item Lines 204 to 206 fetch the corners of the face and its \code{FaceGeometry}, which holds the matrix \code{g.M} $= M$ of~(\ref{eqn:face_map_entries}) and the corner rotations \code{g.rho[a]} $= e^{\mathrm i\rho_a^f}$. Line 207 computes from $M$ the area~(\ref{eqn:face_area})~[\,$A_f = \frac12\det M$\,] and the matrix $M^{-T}$ of the gradients~(\ref{eqn:intrinsic_gradient}).

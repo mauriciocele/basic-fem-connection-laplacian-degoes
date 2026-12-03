@@ -43,7 +43,7 @@ static Corners cornerConnections(Mesh& mesh, const intrinsic::Geometry& G, bool 
 	Corners rho(mesh.numFaces());
 	std::vector<Vector3d> t(mesh.numVertices());   // Part II: the reference edge projected into the vertex plane
 	for (Vertex& v : mesh.getVertices()) {
-		const Vector3d e = v.edge->pair->vertex->p - v.p;
+		const Vector3d e = v.fan().reference()->pair->vertex->p - v.p;
 		t[v.ID] = (e - e.dot(v.n) * v.n).normalized();
 	}
 	for (Face& f : mesh.getFaces()) {
@@ -404,7 +404,7 @@ static std::vector<Vector2d> uprightLogMap(Mesh& mesh, const intrinsic::Geometry
 	// the trunk. In the first face of the source, the source direction is the face vector at the angle arg(rho), and
 	// "up" is e_z projected into the face.
 	{
-		const Edge* e = mesh.vertexAt(source).edge;
+		const Edge* e = mesh.vertexAt(source).fan().reference();
 		const Face& f = *e->face;
 		Vertex* v[3];
 		Edge* hh[3];

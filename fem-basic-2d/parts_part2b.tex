@@ -46,7 +46,7 @@ the vertex plane is the normalized sum of the area bivectors of the faces around
 t_i = \frac{(x_j - x_i) - \big((x_j - x_i) \cdot n_i\big)\, n_i}{\big|(x_j - x_i) - \big((x_j - x_i) \cdot n_i\big)\, n_i\big|} .
 \end{equation*}
 \lstinputlisting[firstline=51, lastline=57, firstnumber=51]{../src/ga_fem.cpp}
-Line~52 is the edge $x_j - x_i$ to the first neighbor. Line~53 is the projection $P$, written in its vector form $a - (a\cdot n_i)\, n_i$, followed by normalization: this is $t_i$. Line~56 stores the second frame vector $b_i = n_i\times t_i$, which by~(\ref{eqn:ga_quarter_turn})~[\,$a\,\mathsf T = n\times a$\,] is $t_i\,\mathsf T_i$. The geometric algebra version needs only line~54, the single vector $t_i$; the matrix version needs the whole $3\times 2$ frame of lines~55--56.
+Line~52 is the edge $x_j - x_i$ along the reference half edge of the vertex, the first edge of its fan, as in Part~\ref{part:matrix}. Line~53 is the projection $P$, written in its vector form $a - (a\cdot n_i)\, n_i$, followed by normalization: this is $t_i$. Line~56 stores the second frame vector $b_i = n_i\times t_i$, which by~(\ref{eqn:ga_quarter_turn})~[\,$a\,\mathsf T = n\times a$\,] is $t_i\,\mathsf T_i$. The geometric algebra version needs only line~54, the single vector $t_i$; the matrix version needs the whole $3\times 2$ frame of lines~55--56.
 
 \subsection{The rotor between two planes}
 \label{section:ga_rotor}

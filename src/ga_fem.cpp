@@ -49,7 +49,7 @@ static Geometry computeGeometry(Mesh& mesh) {
 	g.vertexT.resize(mesh.numVertices());
 	g.vertexFrame.resize(mesh.numVertices());
 	for (Vertex& vi : mesh.getVertices()) {   // computeVertexTangentSpace
-		const Vector3d e = vi.edge->pair->vertex->p - vi.p;
+		const Vector3d e = vi.fan().reference()->pair->vertex->p - vi.p;
 		const Vector3d t = (e - e.dot(vi.n) * vi.n).normalized();
 		g.vertexT[vi.ID] = t;
 		g.vertexFrame[vi.ID].col(0) = t;
@@ -462,7 +462,7 @@ static std::vector<Eigen::VectorXcd> solveAll(Mesh& mesh, const Geometry& g, con
 
 /// The face of the reference edge of vertex i, and the corner of i in it.
 static void firstCorner(Mesh& mesh, int i, int& f, int& a) {
-	const Edge* e = mesh.vertexAt(i).edge;
+	const Edge* e = mesh.vertexAt(i).fan().reference();
 	f = e->face->ID;
 	Vertex* v[3];
 	Edge* h[3];
@@ -688,7 +688,7 @@ static void workedExamplesIntrinsic(const std::string& dir) {
 			Edge* h[3];
 			intrinsic::faceCorners(f, v, h);   // the apex is the first vertex of every face
 			const double alpha = G.faces[f.ID].angle[0];
-			const double cone = std::fmod(G.outAngle.at(h[0]) + va.totalAngle, va.totalAngle);
+			const double cone = G.outAngle.at(h[0]);   // in [0, Theta), eq. cone_angle
 			// Part II: roll the face into the plane of the vertex normal and read the direction of its first edge
 			const Vector3d d = ga::rotorBetween(g.faceNormal[f.ID], apex.n).rotate((v[1]->p - v[0]->p).normalized());
 			double rolled = std::atan2(g.vertexT[0].cross(d).dot(apex.n), g.vertexT[0].dot(d));
