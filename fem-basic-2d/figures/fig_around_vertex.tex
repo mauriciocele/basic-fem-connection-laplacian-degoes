@@ -1,0 +1,38 @@
+% going around a vertex of five equilateral triangles (Theta = 300, kappa = 60, s = 1.2), two different operations.
+% Left: parallel transport moves an arrow from face to face by unfolding; in the flattened fan all its copies are
+% parallel, and f0 is reached again at its copy across the cut, so the arrow comes back to f0 turned by kappa.
+% Right: the finite element method keeps one arrow u_i at the vertex and writes it in every face frame; nothing moves,
+% and after the last face it is the same arrow.
+\begin{tikzpicture}[>=Stealth, font=\footnotesize, scale=1.1]
+  \def\R{2.2}
+  \begin{scope}
+    \def\R{2.7}
+    \foreach \a/\n in {0/0,60/1,120/2,180/3,240/4} {
+      \filldraw[fill=blue!8, draw=gray!70] (0,0) -- (\a:\R) -- (\a+60:\R) -- cycle;
+      \node[gray!70!black] at (\a+30:2.35) {$f_{\n}$};
+    }
+    \filldraw[fill=gray!8, draw=gray!70, dashed] (0,0) -- (300:\R) -- (360:\R) -- cycle;
+    \node[gray!60!black] at (330:2.3) {$f_0$ again};
+    % parallel copies of the arrow, one per face, all with the same direction in the flattened fan
+    \foreach \a in {60,120,180,240,300} \draw[orange!80!black, thick, ->] ($(\a+30:1.2)+(0.05,-0.3)$) -- ++(100:0.7);
+    \coordinate (P) at ($(30:1.35)+(0.05,-0.35)$);
+    \draw[orange!80!black, very thick, ->] (P) -- ++(100:0.75) node[above] {start};
+    % the arrival, carried back into the original f0 (turned by +60 degrees with the face)
+    \draw[red!70!black, very thick, ->] (P) -- ++(160:0.75) node[left] {back};
+    \draw[red!70!black, ->] ($(P)+(100:0.42)$) arc (100:160:0.42);
+    \node[red!70!black] at ($(P)+(130:0.6)$) {$\kappa_i$};
+    \fill (0,0) circle (1.1pt);
+    \node[align=center] at (0,-3.1) {(1) parallel transport: the arrow\\is \emph{moved} from face to face;\\back in $f_0$ it is turned by $\kappa_i = 60^\circ$};
+  \end{scope}
+  \begin{scope}[shift={(6.6,0)}]
+    \foreach \a/\n in {0/0,72/1,144/2,216/3,288/4} {
+      \filldraw[fill=blue!8, draw=gray!70] (0,0) -- (\a:\R) arc (\a:\a+72:\R) -- cycle;
+      \node[gray!70!black] at (\a+36:1.85) {$f_{\n}$};
+    }
+    \draw[orange!80!black, very thick, ->] (0,0) -- (50:1.5) node[above right] {$u_i$};
+    \draw[green!45!black, ->] (10:2.45) arc (10:350:2.45);
+    \node[green!45!black, align=left, anchor=west] at (2.5,0.0) {$f_0 \to f_1 \to \cdots \to f_0$};
+    \fill (0,0) circle (1.1pt);
+    \node[align=center] at (0,-3.1) {(2) the finite element method: one arrow $u_i$\\at the vertex, \emph{written} in each face frame\\by $R(\rho_i^{f_m})$; back in $f_0$ it is unchanged};
+  \end{scope}
+\end{tikzpicture}

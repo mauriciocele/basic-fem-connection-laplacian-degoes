@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex fembasic2d"] 1796264205.32638 "fembasic2d.aux" "fembasic2d.bbl" "fembasic2d" 1796264220.75257 0
+["bibtex fembasic2d"] 1796405062.92875 "fembasic2d.aux" "fembasic2d.bbl" "fembasic2d" 1796405169.6563 0
   "./fembasic2d.bib" 1793138712.69453 64030 393e9d1c1ad861d1b0e39bbad78ae7c7 ""
   "/usr/local/texlive/2024/texmf-dist/bibtex/bst/base/abbrv.bst" 1292289607 20329 b5fed53e10044d0f8112183785c759b1 ""
-  "fembasic2d.aux" 1796264220.26389 211623 9fc64d75ca2e4e043704cf670a95cb5c "pdflatex"
+  "fembasic2d.aux" 1796405169.18177 217458 be13d4c77af4b63422e5e489b38c24c6 "pdflatex"
   (generated)
   "fembasic2d.bbl"
   "fembasic2d.blg"
   (rewritten before read)
-["pdflatex"] 1796264205.47802 "fembasic2d.tex" "fembasic2d.pdf" "fembasic2d" 1796264220.7531 0
+["pdflatex"] 1796405153.95256 "fembasic2d.tex" "fembasic2d.pdf" "fembasic2d" 1796405169.65689 0
   "../showcase/showcase_atlas.png" 1793834629.91569 1472556 08113ed806bbc34c8af566f7db3d2901 ""
   "../showcase/showcase_cactus.png" 1793833170.93619 744910 1c4639fe5991e98bf4309b7282d4e4f3 ""
   "../showcase/showcase_cactus_zoom.png" 1793833170.93775 1049942 ee5346997d7659ded563c1cb5c42b0f0 ""
@@ -288,10 +288,11 @@
   "data/cactus_intrinsic.csv" 1796163074.02115 17984 9b5a7f462ca52f8a81f9f645f4ad7cec ""
   "data/sphere_convergence.csv" 1793051754.16468 657 f19a8d23d032e44de572d44c18633d68 ""
   "data/sphere_vectors.csv" 1793051753.35996 292156 a78dddbda430f8afc437abb0fee66ce3 ""
-  "fembasic2d.aux" 1796264220.26389 211623 9fc64d75ca2e4e043704cf670a95cb5c "pdflatex"
-  "fembasic2d.bbl" 1796264205.47251 1892 2d4bd81b325e36f4265aa7d6377152b9 "bibtex fembasic2d"
+  "fembasic2d.aux" 1796405169.18177 217458 be13d4c77af4b63422e5e489b38c24c6 "pdflatex"
+  "fembasic2d.bbl" 1796405063.08562 1892 2d4bd81b325e36f4265aa7d6377152b9 "bibtex fembasic2d"
   "fembasic2d.tex" 1793836160.72784 11087 1adb6311feb93bdebd9e32b64d317c7b ""
-  "fembasic2d.toc" 1796264220.29037 52623 3cf753e5fc54f9816f937ff5c3b0a801 "pdflatex"
+  "fembasic2d.toc" 1796405169.20786 53036 20c4936986fd6f5ef9eb07c2069ae857 "pdflatex"
+  "figures/fig_around_vertex.tex" 1796405153.81726 2547 06a3f1d978832011867c5eb2b27509c0 ""
   "figures/fig_assembly.tex" 1792881721.64375 1208 05a53242ba938334ec4672b9f888ad28 ""
   "figures/fig_cactus_result.tex" 1793138481.96503 102385 34e0739594eafff56896f436d83286a3 ""
   "figures/fig_complex_block.tex" 1792881721.66327 789 38f10324899c24637f7b2eb49b89d652 ""
@@ -304,6 +305,7 @@
   "figures/fig_covariant.tex" 1792881721.66939 1189 d0984dbe16f25b1670a2d3fd6fd2262a ""
   "figures/fig_dirichlet.tex" 1792881721.64956 1007 a5b5fbf75ccf6de195a8d5743cd7c08a ""
   "figures/fig_edge_angles.tex" 1796085048.49079 1985 b1403bceee8266bb5959aa68cc8507cd ""
+  "figures/fig_fan_corners.tex" 1796401849.98185 1786 38bcaf4689e81fbca1e293ce883393d0 ""
   "figures/fig_gauge.tex" 1793138481.935 669 a5889ede56fa6317954286dfe0133543 ""
   "figures/fig_gradient.tex" 1792882147.26036 1626 460c2820c1600b731f5a199f68c2c129 ""
   "figures/fig_hat.tex" 1793138481.93158 3327 7e1aa720d9d6fe3ff7550e3a8c456467 ""
@@ -324,6 +326,7 @@
   "figures/fig_sphere_plots.tex" 1792882147.26001 1384 6bd764e5355ebaa758527e32ce4a0190 ""
   "figures/fig_sphere_result.tex" 1793138481.95012 89575 320bcc8fc48a5e79138301446d7e1fa5 ""
   "figures/fig_tangent_plane.tex" 1793138481.92944 15073 f5fc6a42dea54232581a599d81fccb28 ""
+  "figures/fig_two_frames.tex" 1796344942.95661 1945 3b233bf2153279539581ddac857a0791 ""
   "figures/fig_unfold.tex" 1793138481.93126 1295 39941512331b2f0b3494053af46a9d90 ""
   "figures/fig_worked_triangle.tex" 1793138481.93223 1148 6be7e8aeca1dbac9441d4866442b37a1 ""
   "parts_applications.tex" 1794187989.56275 33869 3499097e5aa1f48ac6b462f109332b99 ""
@@ -332,7 +335,7 @@
   "parts_part2a.tex" 1793748318.32494 93428 a77228837ec2817944a97f072c310e52 ""
   "parts_part2b.tex" 1796164254.42322 106873 ded18a7f080fda735fe9752ed2e72470 ""
   "parts_part3a.tex" 1796080904.01105 100766 f6788364b34ab969eb374b638cc2a915 ""
-  "parts_part3b.tex" 1796264121.71519 171819 99d7b213b8074fbebac260af3ae0e1b7 ""
+  "parts_part3b.tex" 1796405047.63429 180894 ef629d56bf159062e78c3ee13a6f6404 ""
   (generated)
   "fembasic2d.aux"
   "fembasic2d.log"

@@ -722,6 +722,11 @@ INPUT ./figures/fig_projection.tex
 INPUT ./figures/fig_projection.tex
 INPUT ./figures/fig_projection.tex
 INPUT figures/fig_projection.tex
+INPUT ./figures/fig_two_frames.tex
+INPUT ./figures/fig_two_frames.tex
+INPUT ./figures/fig_two_frames.tex
+INPUT ./figures/fig_two_frames.tex
+INPUT figures/fig_two_frames.tex
 INPUT ./figures/fig_corner_angles.tex
 INPUT ./figures/fig_corner_angles.tex
 INPUT ./figures/fig_corner_angles.tex
@@ -737,6 +742,11 @@ INPUT ./figures/fig_corner_fit.tex
 INPUT ./figures/fig_corner_fit.tex
 INPUT ./figures/fig_corner_fit.tex
 INPUT figures/fig_corner_fit.tex
+INPUT ./figures/fig_fan_corners.tex
+INPUT ./figures/fig_fan_corners.tex
+INPUT ./figures/fig_fan_corners.tex
+INPUT ./figures/fig_fan_corners.tex
+INPUT figures/fig_fan_corners.tex
 INPUT ./figures/fig_corner_map.tex
 INPUT ./figures/fig_corner_map.tex
 INPUT ./figures/fig_corner_map.tex
@@ -745,6 +755,11 @@ INPUT figures/fig_corner_map.tex
 INPUT ../src/IntrinsicConnection.h
 INPUT ../src/IntrinsicConnection.h
 INPUT ../src/IntrinsicConnection.h
+INPUT ./figures/fig_around_vertex.tex
+INPUT ./figures/fig_around_vertex.tex
+INPUT ./figures/fig_around_vertex.tex
+INPUT ./figures/fig_around_vertex.tex
+INPUT figures/fig_around_vertex.tex
 INPUT ../src/FEM.cpp
 INPUT ../src/FEM.cpp
 INPUT ../src/FEM.cpp

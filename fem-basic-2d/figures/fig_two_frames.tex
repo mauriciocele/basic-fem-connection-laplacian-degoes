@@ -1,0 +1,27 @@
+% a flat vertex, its six faces unfolded into the plane of the face T: the reference direction t_f of the face frame (the first edge of T, which
+% here is the edge e of the corner, beta_e = 0) and the reference direction e_0 of the vertex frame are two directions of the same plane, rho apart;
+% any arrow, into T or away from it, has the angle phi from e_0 and beta = phi + rho from t_f.
+% Numbers: theta_e = 120, alpha = 60, rho = beta_e - theta_e = -120; d1 at beta 30, d2 at beta 200.
+\begin{tikzpicture}[>=Stealth, font=\footnotesize, scale=1.15]
+  \def\R{2.4}
+  \fill[blue!12] (0,0) -- (0:\R) -- (60:\R) -- cycle;
+  \foreach \a in {-120,-60,0,60,120,180} \draw[gray!60] (0,0) -- (\a:\R);
+  \draw[gray!40] (-120:\R) -- (-60:\R) -- (0:\R) -- (60:\R) -- (120:\R) -- (180:\R) -- (240:\R);
+  \node[blue!60!black] at (48:2.05) {$T$};
+  % the two reference directions
+  \draw[gray!70!black, thick, ->] (0,0) -- (0:2.95) node[right, align=left] {$t_f$ (face),\\the first edge $e$ of $T$};
+  \draw[purple!70!black, thick, ->] (0,0) -- (-120:2.95) node[below] {$e_0$ (vertex)};
+  \draw[purple!70!black, ->] (0:0.55) arc (0:-120:0.55);
+  \node[purple!70!black] at (-60:0.75) {$\rho$};
+  % an arrow into T
+  \draw[orange!80!black, very thick, ->] (0,0) -- (30:1.65) node[right] {$d_1$};
+  \draw[gray!70!black, ->] (0:1.05) arc (0:30:1.05);
+  \node[gray!70!black] at (15:1.25) {$\beta_1$};
+  \draw[purple!70!black, ->] (-120:1.4) arc (-120:30:1.4);
+  \node[purple!70!black] at (-45:1.6) {$\varphi_1$};
+  % an arrow away from T
+  \draw[orange!80!black, very thick, ->] (0,0) -- (200:1.65) node[left] {$d_2$};
+  \fill (0,0) circle (1.2pt);
+  \node at (-0.12,0.22) {$i$};
+  \node[align=left, anchor=north west, orange!60!black] at (0.9,-1.6) {$d_1$ (into $T$): $\varphi_1 = 150^\circ$, $\beta_1 = 30^\circ$\\$d_2$ (away from $T$): $\varphi_2 = 320^\circ$, $\beta_2 = 200^\circ$\\both: $\beta = \varphi + \rho$, with $\rho = -120^\circ$};
+\end{tikzpicture}

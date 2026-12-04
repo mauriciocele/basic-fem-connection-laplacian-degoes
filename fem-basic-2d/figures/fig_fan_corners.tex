@@ -1,0 +1,25 @@
+% one rotation per corner: a curved vertex with five unequal corners, alpha = 40, 80, 50, 60, 40 degrees, Theta = 270,
+% s = 4/3. In the stretched plane of the vertex each corner is the sector s*alpha (between the gray rays); each face
+% corner, carried by its own rotation rho_i^f, lands centered on the bisector of its sector (blue), leaving
+% (s - 1) alpha / 2 = alpha / 6 on each side. Two faces that share an edge see it (s - 1)(alpha_f + alpha_g)/2 apart.
+\begin{tikzpicture}[>=Stealth, font=\footnotesize, scale=1.25]
+  \def\R{2.3}
+  % the five face corners, each centered on the bisector of its sector
+  \foreach \a/\b in {6.667/46.667, 66.667/146.667, 168.333/218.333, 236.667/296.667, 313.333/353.333}
+    \filldraw[fill=blue!14, draw=blue!60!black] (0,0) -- (\a:\R) arc (\a:\b:\R) -- cycle;
+  % the sector boundaries in the vertex plane (the edges at the polar angles s * theta)
+  \foreach \t in {0, 53.333, 160, 226.667, 306.667} \draw[gray!70!black, thick] (0,0) -- (\t:2.75);
+  % the bisectors
+  \foreach \m in {26.667, 106.667, 193.333, 266.667, 333.333} \draw[green!45!black, dashed] (0,0) -- (\m:2.55);
+  % corner angles
+  \foreach \m/\al in {26.667/40, 106.667/80, 193.333/50, 266.667/60, 333.333/40}
+    \node[blue!60!black] at (\m:1.55) {$\alpha = \al^\circ$};
+  % the mismatch at the edge shared by the first two faces
+  \draw[red!70!black, <->] (46.667:2.5) arc (46.667:66.667:2.5);
+  \node[red!70!black, anchor=south west] at (62:2.75) {$20^\circ = (s_i - 1)\,\tfrac{40^\circ + 80^\circ}{2}$};
+  \draw[red!70!black, <->] (0:2.05) arc (0:6.667:2.05);
+  \node[red!70!black, anchor=west] at (3:2.12) {$6.7^\circ$};
+  \fill (0,0) circle (1.2pt);
+  \node at (0.05,-0.25) {$i$};
+  \node[gray!70!black, anchor=west] at (0:2.75) {$e_0$, $\varphi = 0$};
+\end{tikzpicture}
