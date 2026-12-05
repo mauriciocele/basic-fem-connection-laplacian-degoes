@@ -211,13 +211,36 @@ U\big|_f = \sum_{i \in f} \phi_i\; T_f R_i^f u_i . \tag{\ref{eqn:trial}}
 \end{equation*}
 From now on we write $U$ for $U_h$, as the code does.
 
-\paragraph{The test functions.} Asking the equation for every $V_h \in V_h$ is the same as asking it for the $2n$ basis functions. One direction is clear, since the basis functions belong to $V_h$. Conversely, suppose that $a(U, \Psi_{i,k}) = l(\Psi_{i,k})$ for every $(i, k)$, and take any $V_h = \sum_{i,k} v_{i,k}\Psi_{i,k}$. Multiply the equation $(i, k)$ by the number $v_{i,k}$ and add all of them. Both forms are linear in the test field, so the numbers and the sum go inside:
+\paragraph{The test functions.} The weak form must hold for every test field of the discrete space, and a test field is a sum like the solution,
+\begin{equation*}
+V_h = \sum_{i,k} v_{i,k}\, \Psi_{i,k} ,
+\end{equation*}
+with $2n$ arbitrary numbers $v_{i,k}$ as coefficients, which we collect in the column $\mathrm v$ in the same order as $\mathrm u$. Write the weak form as one quantity that must be zero, the \emph{residual}
+\begin{equation*}
+r(V) = a(U, V) - l(V) .
+\end{equation*}
+We substitute both sums, $U = \sum_{j,l} u_{j,l}\Psi_{j,l}$ and $V = V_h$, and use that $a$ is linear in each of its two arguments and $l$ is linear in its argument, one step per line:
 \begin{align*}
-\sum_{i,k} v_{i,k}\, a(U, \Psi_{i,k}) &= \sum_{i,k} v_{i,k}\, l(\Psi_{i,k}) \\
-a\Big(U, \sum_{i,k} v_{i,k}\Psi_{i,k}\Big) &= l\Big(\sum_{i,k} v_{i,k}\Psi_{i,k}\Big) \quad \text{(linearity of $a$ and $l$ in $V$)}\\
-a(U, V_h) &= l(V_h) .
+a(U, V_h) &= \sum_{i,k} v_{i,k}\; a(U, \Psi_{i,k}) && \text{(linear in the second argument)} \\
+&= \sum_{i,k} v_{i,k} \sum_{j,l} a(\Psi_{j,l}, \Psi_{i,k})\; u_{j,l} && \text{(linear in the first argument),} \\
+l(V_h) &= \sum_{i,k} v_{i,k}\; l(\Psi_{i,k}) && \text{(linear).}
 \end{align*}
-So the test fields are $V = \Psi_{i,k}$, one per unknown: the \emph{Galerkin} choice, in which test and trial spaces are the same.
+Name the numbers that do not depend on the coefficients: $\mathrm A_{(i,k),(j,l)} = a(\Psi_{j,l}, \Psi_{i,k})$, a $2n \times 2n$ matrix, and $\mathrm b_{(i,k)} = l(\Psi_{i,k})$, a column of $2n$ numbers. Subtract, and recognize a matrix product and a dot product:
+\begin{align*}
+r(V_h) &= \sum_{i,k} v_{i,k}\Big(\sum_{j,l}\mathrm A_{(i,k),(j,l)}\, u_{j,l} - \mathrm b_{(i,k)}\Big) && \text{(subtract)} \\
+&= \sum_{i,k} v_{i,k}\,\big(\mathrm A\mathrm u - \mathrm b\big)_{(i,k)} && \text{(matrix times vector)} \\
+&= \mathrm v^T\big(\mathrm A\mathrm u - \mathrm b\big) && \text{(dot product).}
+\end{align*}
+The weak form asks for $r(V_h) = 0$, that is $\mathrm v^T(\mathrm A\mathrm u - \mathrm b) = 0$, for every column $\mathrm v$.
+
+\emph{What ``for every $\mathrm v$'' means.} It does not ask for this for one column $\mathrm v$, where positive and negative terms could cancel. With two entries of $\mathrm A\mathrm u - \mathrm b$ equal to $5$ and $-5$, the column $\mathrm v$ with $1$ in both of these places gives $1\cdot 5 + 1\cdot(-5) = 0$, although neither entry is zero. It asks for every choice of $\mathrm v$: all ones, any mixture of positive and negative numbers, and every other choice. Among them are the special columns that we pick on purpose because they isolate one entry: $1$ in the place $(i, k)$ and $0$ everywhere else. For such a column the dot product is the single entry $(\mathrm A\mathrm u - \mathrm b)_{(i,k)}$, with nothing left to cancel against; in the example it is $5 \neq 0$, and the weak form fails although the column of ones gave $0$. So:
+\begin{itemize}
+\item If $\mathrm v^T(\mathrm A\mathrm u - \mathrm b) = 0$ for every $\mathrm v$, the special columns give every entry of $\mathrm A\mathrm u - \mathrm b$ equal to $0$: $\mathrm A\mathrm u = \mathrm b$.
+\item Conversely, if $\mathrm A\mathrm u = \mathrm b$, then $\mathrm v^T(\mathrm A\mathrm u - \mathrm b) = \mathrm v^T 0 = 0$ for every $\mathrm v$.
+\end{itemize}
+The discrete weak form is the linear system $\mathrm A\mathrm u = \mathrm b$, with one row per basis field. Row $(i, k)$ is what the special column with $1$ in the place $(i, k)$ picks out, and that column is the test field $V_h = \Psi_{i,k}$: row $(i, k)$ is the weak form tested with the single basis field $\Psi_{i,k}$, the equation $a(U, \Psi_{i,k}) = l(\Psi_{i,k})$. This is the \emph{Galerkin} method, in which test and trial fields come from the same space. Nothing here uses any property of the basis fields other than that every test field is a combination of them; they need not be orthogonal to each other, and they are not, since the hats of neighboring vertices overlap.
+
+To compute the entries of $\mathrm A$ and $\mathrm b$ we now write out row $(i, k)$, the equation tested with $V = \Psi_{i,k}$; we shall find $\mathrm A = \mathrm M + \Delta t\,\mathrm L$ and $\mathrm b = \mathrm M\mathrm u^0$.
 
 \paragraph{Substituting.} Recall the weak form~(\ref{eqn:weak}):
 \begin{equation*}

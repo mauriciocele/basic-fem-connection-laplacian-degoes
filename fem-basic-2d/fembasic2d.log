@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  5 DEC 2026 02:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  6 DEC 2026 00:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1161,96 +1161,90 @@ Underfull \hbox (badness 1348) in paragraph at lines 181--182
 ]9.3[][]) with the con-tin-u-ous for-
  []
 
-[64]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+[64] [65] [66]
+Underfull \vbox (badness 4505) has occurred while \output is active []
 
- [65]
-[66] [67]
-Underfull \vbox (badness 2573) has occurred while \output is active []
-
- [68]
-[69] [70] [71] [72]
-Underfull \vbox (badness 1163) has occurred while \output is active []
-
- [73]
-(./figures/fig_reference_2d.tex) (./figures/fig_reference_map_3d.tex) [74]
-[75] [76] [77] (../src/FEM.cpp) [78]
-Underfull \hbox (badness 2165) in paragraph at lines 588--590
+ [67]
+[68] [69] [70] [71] [72] [73] [74] (./figures/fig_reference_2d.tex)
+(./figures/fig_reference_map_3d.tex) [75] [76] [77] (../src/FEM.cpp) [78]
+Underfull \hbox (badness 2165) in paragraph at lines 611--613
 \OT1/cmr/m/n/10 then \OT1/cmtt/m/n/10 grad[]i = Tf.transpose() * gradN[i] \OT1/
 cmr/m/n/10 (lines 377--378, shown in
  []
 
 (./figures/fig_gradient.tex) [79] [80] (./figures/fig_worked_triangle.tex)
-Underfull \hbox (badness 1067) in paragraph at lines 654--655
+Underfull \hbox (badness 1067) in paragraph at lines 677--678
 \OT1/cmr/m/n/10 closed form, which con-nects the fi-nite el-e-ment com-pu-ta-ti
 on with the
  []
 
-[81] [82] (./figures/fig_cotangent.tex) [83] (../src/FEM.cpp [84]) [85]
-[86] [87] [88] (../src/FEM.cpp)
-Underfull \hbox (badness 1168) in paragraph at lines 839--840
+[81] [82] (./figures/fig_cotangent.tex) [83] [84] (../src/FEM.cpp) [85]
+[86] [87] [88] (../src/FEM.cpp [89])
+Underfull \hbox (badness 1168) in paragraph at lines 862--863
  []\OT1/cmr/b/n/10 What Stage 7 pro-duced.[] \OT1/cmr/m/n/10 For ev-ery face, t
 he $6 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 6$ el-e-ment stiff-ness
  []
 
-
-Underfull \vbox (badness 1960) has occurred while \output is active []
-
- [89]
-[90] (../src/FEM.cpp [91]) (./figures/fig_assembly.tex) [92] [93] [94] [95]
-(../src/FEM.cpp) [96] (../src/FEM.cpp) (../src/FEM.cpp [97])
-(./figures/fig_dirichlet.tex)
+[90] [91] (../src/FEM.cpp)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [98]
-[99]
+ [92]
+(./figures/fig_assembly.tex) [93]
+Underfull \vbox (badness 2875) has occurred while \output is active []
+
+ [94]
+[95] (../src/FEM.cpp) [96] (../src/FEM.cpp [97]) (../src/FEM.cpp [98])
+(./figures/fig_dirichlet.tex)
+Underfull \vbox (badness 1496) has occurred while \output is active []
+
+ [99]
 
 LaTeX Font Warning: Font shape `OT1/cmtt/b/n' undefined
-(Font)              using `OT1/cmtt/m/n' instead on input line 1035.
+(Font)              using `OT1/cmtt/m/n' instead on input line 1058.
 
-(../src/FEM.cpp) (../src/FEM.cpp [100]) (./figures/fig_cactus_result.tex)
-[101] (./figures/fig_sphere_result.tex) (./figures/fig_sphere_plots.tex
+(../src/FEM.cpp) [100] (../src/FEM.cpp) [101] (./figures/fig_cactus_result.tex)
+(./figures/fig_sphere_result.tex) (./figures/fig_sphere_plots.tex
 PGFPlots: reading {data/sphere_vectors.csv}
 Package pgfplots info on input line 14: Using 'lua backend=false' for axis: ymo
 de=log unsupported (yet).
 PGFPlots: reading {data/sphere_vectors.csv}
 )
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 1081.
-
-[102]
-Underfull \hbox (badness 10000) in paragraph at lines 1115--1115
+put line 1104.
+ [102]
+[103]
+Underfull \hbox (badness 10000) in paragraph at lines 1138--1138
 []|\OT1/cmtt/m/n/8 computeVertex-Tangent-Space\OT1/cmr/m/n/8 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1120--1120
+Underfull \hbox (badness 10000) in paragraph at lines 1143--1143
 []|\OT1/cmr/m/n/8 vertex-to-vertex trans-port
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1121--1121
+Underfull \hbox (badness 10000) in paragraph at lines 1144--1144
 []|\OT1/cmr/m/n/8 ([][]12.3[][]),
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1123--1123
+Underfull \hbox (badness 10000) in paragraph at lines 1146--1146
 []|\OT1/cmtt/m/n/8 AssembleStiffness-Element-
  []
 
-[103] [104]) (./parts_part2a.tex [105] [106
+[104] [105]) (./parts_part2a.tex [106] [107
 
 
-] [107
+] [108
 
-] [108] [109] [110] [111]
-[112] [113] (./figures/fig_quarter_turn.tex) (../src/GAConnection.h [114])
-[115]
+] [109] [110] [111] [112]
+[113] [114] (./figures/fig_quarter_turn.tex) (../src/GAConnection.h [115])
+[116]
 Overfull \hbox (1.62242pt too wide) detected at line 296
 []
  []
 
-[116] [117] [118] [119] [120] [121]
+[117] [118] [119] [120] [121] [122]
 Underfull \hbox (badness 2245) in paragraph at lines 493--495
 \OT1/cmr/m/it/10 The first two de-ter-mine $\OML/cmm/m/it/10 !$ \OT1/cmr/m/it/1
 0 from the coframe, hence from the met-
@@ -1291,52 +1285,52 @@ Underfull \hbox (badness 2529) in paragraph at lines 500--501
  , $\OML/cmm/m/it/10 @[]t \OT1/cmr/m/n/10 =
  []
 
-(./figures/fig_gauge.tex) [122]
+(./figures/fig_gauge.tex) [123]
 Underfull \vbox (badness 3746) has occurred while \output is active []
 
- [123]
-[124]
+ [124]
+[125]
 Overfull \hbox (1.57033pt too wide) detected at line 604
 []
  []
 
-[125] [126] [127] [128] [129]
+[126] [127] [128] [129] [130]
 Underfull \hbox (badness 1360) in paragraph at lines 746--747
  []\OT1/cmr/b/n/10 What we want.[] \OT1/cmr/m/n/10 We want to de-rive the weak 
 form from the strong
  []
 
-[130] [131] [132] [133] [134] [135] [136]) (./parts_part2b.tex [137]
-(../src/ga_fem.cpp) [138] (../src/ga_fem.cpp) [139]
+[131] [132] [133] [134] [135] [136] [137]) (./parts_part2b.tex [138]
+(../src/ga_fem.cpp) [139] (../src/ga_fem.cpp) [140]
 Underfull \vbox (badness 1048) has occurred while \output is active []
 
- [140]
-[141] [142] [143] [144] (./figures/fig_rolling.tex) [145] [146] [147]
-(../src/GAConnection.h) [148] (../src/ga_fem.cpp) [149] (../src/ga_fem.cpp)
-[150] [151]
+ [141]
+[142] [143] [144] [145] (./figures/fig_rolling.tex) [146] [147] [148]
+(../src/GAConnection.h) [149] (../src/ga_fem.cpp) [150] (../src/ga_fem.cpp)
+[151] [152]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [152]
-[153] [154] [155]
+ [153]
+[154] [155] [156]
 Underfull \vbox (badness 6978) has occurred while \output is active []
 
- [156]
-[157] [158] [159] [160]
+ [157]
+[158] [159] [160] [161]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [161]
-[162] [163] (../src/GAConnection.h) (../src/ga_fem.cpp) [164]
+ [162]
+[163] [164] (../src/GAConnection.h) (../src/ga_fem.cpp) [165]
 Overfull \hbox (4.42847pt too wide) detected at line 750
 [][]
  []
 
-(../src/ga_fem.cpp) [165] [166]
+(../src/ga_fem.cpp) [166] [167]
 Underfull \hbox (badness 2452) in paragraph at lines 797--799
 \OT1/cmr/m/n/10 With the trans-ports of ([][]23.1[][]) this is the con-sis-tent
  mass $[](1 +
  []
 
-[167] [168]
+[168] [169]
 Underfull \hbox (badness 1675) in paragraph at lines 853--854
  []\OT1/cmr/b/n/10 The sys-tem.[] \OT1/cmr/m/n/10 The Galerkin equa-tions ([][]
 23.3[][]) [$[][](M[] + ^^A\OML/cmm/m/it/10 t \OT1/cmr/m/n/10 L[]) \OML/cmm/m/it
@@ -1349,7 +1343,7 @@ File: lstlang1.sty 2024/02/21 1.10 listings language file
 (/usr/local/texlive/2024/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/02/21 1.10 listings language file
 )
-(../src/ga_fem.cpp [169]) [170] (../src/ga_fem.cpp)
+(../src/ga_fem.cpp [170]) [171] (../src/ga_fem.cpp)
 LaTeX Font Info:    Trying to load font information for OMS+cmtt on input line 
 898.
 LaTeX Font Info:    No file OMScmtt.fd. on input line 898.
@@ -1359,7 +1353,7 @@ LaTeX Font Warning: Font shape `OMS/cmtt/m/n' undefined
 (Font)              using `OMS/cmsy/m/n' instead
 (Font)              for symbol `textbraceleft' on input line 898.
 
-[171] [172] (./figures/fig_complex_block.tex) (../src/ga_fem.cpp [173])
+[172] [173] (./figures/fig_complex_block.tex) (../src/ga_fem.cpp [174])
 (../src/ga_fem.cpp)
 Underfull \hbox (badness 10000) in paragraph at lines 989--990
 []|\OT1/cmr/m/n/8 a gauge
@@ -1396,22 +1390,22 @@ Underfull \hbox (badness 2762) in paragraph at lines 998--999
 []|\OT1/cmr/m/n/8 intrinsic up
  []
 
-) (./parts_part3a.tex [174] [175] [176
+) (./parts_part3a.tex [175] [176] [177
 
 
-] [177
+] [178
 
-] [178]
+] [179]
 Underfull \hbox (badness 6944) in paragraph at lines 69--70
 \OT1/cmr/m/n/10 e-try, with the func-tions \OT1/cmtt/m/n/10 AssembleStiffnessEl
 ementIntrinsic \OT1/cmr/m/n/10 and
  []
 
-[179] (./figures/fig_miura.tex) [180] (../src/IntrinsicConnection.h) [181]
-(../src/IntrinsicConnection.h) [182] [183] [184]
+[180] (./figures/fig_miura.tex) [181] (../src/IntrinsicConnection.h) [182]
+(../src/IntrinsicConnection.h) [183] [184] [185]
 Underfull \vbox (badness 1931) has occurred while \output is active []
 
- [185]
+ [186]
 Underfull \hbox (badness 4505) in paragraph at lines 239--240
  []\OT1/cmr/b/n/10 The con-nec-tion form.[] \OT1/cmr/m/n/10 Part [][]I[][] mea-
 sured the turn-ing of the frame
@@ -1426,7 +1420,7 @@ L/cmm/m/it/10 u \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 !\OT1/cmr/m/n/10 (\OML/cmm/m
 10 X\OT1/cmr/m/n/10 ) = \OML/cmm/m/it/10 T[]D[]T$\OT1/cmr/m/n/10 ], and
  []
 
-[186] [187] [188] [189] [190]
+[187] [188] [189] [190] [191]
 Underfull \hbox (badness 2970) in paragraph at lines 381--382
 []\OT1/cmr/m/it/10 Step 4: the guess solves the equa-tion. \OT1/cmr/m/n/10 At t
 he start, $\OML/cmm/m/it/10 u\OT1/cmr/m/n/10 (0) =
@@ -1438,7 +1432,7 @@ Underfull \hbox (badness 3439) in paragraph at lines 391--393
 ML/cmm/m/it/10 u[] \OT1/cmr/m/n/10 =
  []
 
-[191] [192] [193] [194]
+[192] [193] [194] [195]
 Underfull \hbox (badness 2653) in paragraph at lines 512--514
 \OT1/cmr/m/n/10 The third line is the area el-e-ment ([][]28.3[][]) of the new 
 chart, and
@@ -1457,24 +1451,24 @@ Underfull \hbox (badness 1194) in paragraph at lines 512--514
 For the deriva-tives, the chain rule gives
  []
 
-[195] [196] [197] [198]
+[196] [197] [198] [199]
 Underfull \hbox (badness 1112) in paragraph at lines 652--653
 []\OT1/cmr/m/it/10 Invariance of the strong form. \OT1/cmr/m/n/10 Un-der a chan
 ge of frame, $\OML/cmm/m/it/10 u[] \OT1/cmr/m/n/10 =
  []
 
-[199] [200]
+[200] [201]
 Underfull \hbox (badness 3168) in paragraph at lines 703--705
 \OT1/cmr/m/n/10 by (1) the tri-an-gle in-equal-ity, (2) Cauchy--Schwarz for eac
 h form,
  []
 
-[201] [202] [203] [204] [205] [206] [207]) (./parts_part3b.tex [208] [209]
+[202] [203] [204] [205] [206] [207] [208]) (./parts_part3b.tex [209] [210]
 Overfull \hbox (8.69954pt too wide) detected at line 55
 []
  []
 
-[210] [211] [212] [213] [214] [215] [216] (./figures/fig_layout_3d.tex)
+[211] [212] [213] [214] [215] [216] [217] (./figures/fig_layout_3d.tex)
 (./figures/fig_layout_2d.tex)
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -1484,9 +1478,9 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 247.
 
-[217] [218] [219] [220] (./figures/fig_edge_angles.tex) [221] [222]
-(../src/IntrinsicConnection.h) (../src/IntrinsicConnection.h [223])
-(../src/IntrinsicConnection.h) [224]
+[218] [219] [220] [221] (./figures/fig_edge_angles.tex) [222] [223]
+(../src/IntrinsicConnection.h) (../src/IntrinsicConnection.h [224])
+(../src/IntrinsicConnection.h) [225]
 Underfull \hbox (badness 1325) in paragraph at lines 435--437
 \OT1/cmr/m/it/10 ents $\OT1/cmr/m/n/10 (\OMS/cmtt/m/n/10 ^^@[]\OML/cmm/m/it/10 
 ; \OMS/cmtt/m/n/10 ^^@[]\OML/cmm/m/it/10 ; \OMS/cmtt/m/n/10 ^^@[]\OT1/cmr/m/n/1
@@ -1502,8 +1496,8 @@ Underfull \hbox (badness 1057) in paragraph at lines 435--437
  Propo-si-
  []
 
-[225] [226] (./figures/fig_cone_rescale.tex) [227] [228] (../src/ga_fem.cpp)
-[229]
+[226] [227] (./figures/fig_cone_rescale.tex) [228] [229] (../src/ga_fem.cpp)
+[230]
 Overfull \hbox (7.31247pt too wide) detected at line 543
 \OML/cmm/m/it/10 ^^R\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 e[]\OT1/cmr/m/n/10 ) = 0 
 + \OML/cmm/m/it/10 [];  ^^R\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 e[]\OT1/cmr/m/n/1
@@ -1513,8 +1507,8 @@ OT1/cmr/m/n/10 + \OML/cmm/m/it/10 [] \OT1/cmr/m/n/10 + [] + \OML/cmm/m/it/10 
 []:
  []
 
-[230] (../src/IntrinsicConnection.h [231]) [232] (../src/IntrinsicConnection.h
-[233]) [234] (../src/ga_fem.cpp) [235]
+[231] (../src/IntrinsicConnection.h [232]) [233] (../src/IntrinsicConnection.h
+[234]) [235] (../src/ga_fem.cpp) [236]
 Overfull \hbox (5.84282pt too wide) detected at line 658
 []
  []
@@ -1522,17 +1516,17 @@ Overfull \hbox (5.84282pt too wide) detected at line 658
 (./figures/fig_projection.tex)
 Underfull \vbox (badness 1014) has occurred while \output is active []
 
- [236]
-[237] (./figures/fig_two_frames.tex) [238] (./figures/fig_corner_angles.tex)
-[239] [240] (./figures/fig_corner_fan.tex) [241] (./figures/fig_corner_fit.tex)
-[242]
+ [237]
+[238] (./figures/fig_two_frames.tex) [239] (./figures/fig_corner_angles.tex)
+[240] [241] (./figures/fig_corner_fan.tex) [242] (./figures/fig_corner_fit.tex)
+[243]
 Overfull \hbox (7.16562pt too wide) detected at line 803
 []
  []
 
-[243] [244] (./figures/fig_fan_corners.tex) (./figures/fig_corner_map.tex)
-[245] (../src/IntrinsicConnection.h) [246] [247]
-(./figures/fig_around_vertex.tex) [248]
+[244] [245] (./figures/fig_fan_corners.tex) (./figures/fig_corner_map.tex)
+[246] (../src/IntrinsicConnection.h) [247] [248]
+(./figures/fig_around_vertex.tex) [249]
 Overfull \hbox (5.60716pt too wide) detected at line 942
 []
  []
@@ -1540,9 +1534,9 @@ Overfull \hbox (5.60716pt too wide) detected at line 942
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [249]
-[250] [251] [252] [253] [254]
-Overfull \hbox (5.91098pt too wide) detected at line 1078
+ [250]
+[251] [252] [253] [254] [255] [256]
+Overfull \hbox (5.91098pt too wide) detected at line 1102
 \OML/cmm/m/it/10 a\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 u; v\OT1/cmr/m/n/10 ) = [][
 ] \OML/cmm/m/it/10 u[]v dA \OT1/cmr/m/n/10 + ^^A\OML/cmm/m/it/10 t [][] [] G[] 
 \OT1/cmr/m/n/10 (\OML/cmm/m/it/10 D[]u\OT1/cmr/m/n/10 )[](\OML/cmm/m/it/10 D[]v
@@ -1551,30 +1545,33 @@ Overfull \hbox (5.91098pt too wide) detected at line 1078
  dA:
  []
 
-[255]
-Underfull \hbox (badness 2913) in paragraph at lines 1119--1120
+[257]
+Underfull \hbox (badness 2913) in paragraph at lines 1143--1144
  []\OT1/cmr/b/n/10 Symmetric and pos-i-tive def-i-nite.[] \OT1/cmr/m/n/10 Trans
 -pose the in-te-grand of ([][]32.2[][]):
  []
 
-[256] [257]
-Underfull \hbox (badness 1320) in paragraph at lines 1170--1170
+[258]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [259]
+Underfull \hbox (badness 1320) in paragraph at lines 1194--1194
 []|$\OML/cmm/m/it/8 T[]Q[]T[]$\OT1/cmr/m/n/8 , ([][]4.7[][]): frames and
  []
 
-
-Underfull \hbox (badness 1314) in paragraph at lines 1195--1196
+[260]
+Underfull \hbox (badness 1314) in paragraph at lines 1219--1220
  []\OT1/cmr/b/n/10 The code.[] \OT1/cmr/m/n/10 The in-trin-sic el-e-ment is the
  func-tion \OT1/cmtt/m/n/10 AssembleStiffness-
  []
 
-(../src/FEM.cpp [258])
+(../src/FEM.cpp) [261] (../src/FEM.cpp [262]) (../src/IntrinsicConnection.h
+[263]) [264] (../src/ga_fem.cpp) (../src/ga_fem.cpp [265]) [266]
+(../src/ga_fem.cpp) [267] (../src/ga_fem.cpp)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [259]
-(../src/FEM.cpp) [260] (../src/IntrinsicConnection.h) [261] (../src/ga_fem.cpp
-[262]) (../src/ga_fem.cpp) [263] (../src/ga_fem.cpp [264]) (../src/ga_fem.cpp
-[265]) [266] (../src/ga_fem.cpp) (./figures/fig_intrinsic_plots.tex
+ [268]
+(../src/ga_fem.cpp) (./figures/fig_intrinsic_plots.tex
 Package pgfplots info on input line 5: Using 'lua backend=false' for axis: xmod
 e=log unsupported (yet).
 Package pgfplots info on input line 5: Using 'lua backend=false' for axis: ymod
@@ -1586,40 +1583,43 @@ PGFPlots: reading {data/sphere_convergence.csv}
 Package pgfplots info on input line 15: Using 'lua backend=false' for axis: xmo
 de=log unsupported (yet).
 PGFPlots: reading {data/cactus_intrinsic.csv}
-) [267]
-[268]
-Underfull \hbox (badness 1789) in paragraph at lines 1380--1381
+) [269]
+Underfull \vbox (badness 1412) has occurred while \output is active []
+
+ [270]
+[271]
+Underfull \hbox (badness 1789) in paragraph at lines 1404--1405
  []\OT1/cmr/b/n/10 The code.[] \OT1/cmtt/m/n/10 IntrinsicConnection.h \OT1/cmr/
 m/n/10 com-putes each cor-ner ro-ta-tion as
  []
 
 
-Underfull \hbox (badness 5359) in paragraph at lines 1380--1381
+Underfull \hbox (badness 5359) in paragraph at lines 1404--1405
 \OT1/cmtt/m/n/10 std::polar(1.0, rho)\OT1/cmr/m/n/10 , the unit com-plex num-be
 r $\OML/cmm/m/it/10 e[]$ \OT1/cmr/m/n/10 (line 132);
  []
 
-(../src/ga_fem.cpp [269]) [270]
-Underfull \hbox (badness 10000) in paragraph at lines 1410--1410
+(../src/ga_fem.cpp [272])
+Underfull \hbox (badness 10000) in paragraph at lines 1434--1434
 []|\OT1/cmr/m/n/8 where cur-va-ture
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1417--1417
+Underfull \hbox (badness 10000) in paragraph at lines 1441--1441
 []|\OT1/cmr/m/n/8 corner ro-ta-tion
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1418--1418
+Underfull \hbox (badness 10000) in paragraph at lines 1442--1442
 []|\OT1/cmr/m/n/8 intrinsically flat
  []
 
-) (./parts_applications.tex [271] [272] [273
+[273]) (./parts_applications.tex [274] [275
 
 
-] [274
+] [276
 
-] [275]
+] [277]
 Overfull \hbox (1.66286pt too wide) detected at line 79
 []
  []
@@ -1637,75 +1637,75 @@ MS/cmtt/m/n/10 r\OML/cmm/m/it/10 ^^^[] \OMS/cmtt/m/n/10 ^^A r\OML/cmm/m/it/10 ^
 ^^[]$\OT1/cmr/m/n/10 , the scalar fac-tor
  []
 
-[276] [277] (../src/showcase.cpp) (../src/showcase.cpp) (../src/showcase.cpp
-[278]) (../src/showcase.cpp)
+[278] [279] (../src/showcase.cpp) (../src/showcase.cpp) (../src/showcase.cpp
+[280]) (../src/showcase.cpp)
 Underfull \hbox (badness 1675) in paragraph at lines 138--139
 \OMS/cmtt/m/n/10 r\OML/cmm/m/it/10 ^^^[]\OT1/cmr/m/n/10 ) \OML/cmm/m/it/10 e[]$
 \OT1/cmr/m/n/10 ], as-sem-bled ex-actly as in \OT1/cmtt/m/n/10 intrinsicform::s
 olve \OT1/cmr/m/n/10 (Sec-
  []
 
-[279] (../src/showcase.cpp) [280] (../src/showcase.cpp)
+[281] (../src/showcase.cpp) [282] (../src/showcase.cpp)
 Underfull \hbox (badness 1521) in paragraph at lines 159--160
 \OT1/cmr/m/n/10 above by a small path tracer, \OT1/cmtt/m/n/10 showcase[]render
 .cpp\OT1/cmr/m/n/10 , which in-cludes
  []
 
-<../showcase/showcase_cactus.png, id=4729, 903.375pt x 903.375pt>
+<../showcase/showcase_cactus.png, id=4738, 903.375pt x 903.375pt>
 File: ../showcase/showcase_cactus.png Graphic file (type png)
 <use ../showcase/showcase_cactus.png>
 Package pdftex.def Info: ../showcase/showcase_cactus.png  used on input line 16
 4.
 (pdftex.def)             Requested size: 139.81624pt x 139.81491pt.
-<../showcase/showcase_cactus_zoom.png, id=4730, 903.375pt x 903.375pt>
+<../showcase/showcase_cactus_zoom.png, id=4739, 903.375pt x 903.375pt>
 File: ../showcase/showcase_cactus_zoom.png Graphic file (type png)
 <use ../showcase/showcase_cactus_zoom.png>
 Package pdftex.def Info: ../showcase/showcase_cactus_zoom.png  used on input li
 ne 165.
 (pdftex.def)             Requested size: 139.81624pt x 139.81491pt.
-[281] (../src/showcase.cpp)
-<../showcase/showcase_whole.png, id=4770, 1606.0pt x 1003.75pt>
+[283] (../src/showcase.cpp)
+<../showcase/showcase_whole.png, id=4780, 1606.0pt x 1003.75pt>
 File: ../showcase/showcase_whole.png Graphic file (type png)
 <use ../showcase/showcase_whole.png>
 Package pdftex.def Info: ../showcase/showcase_whole.png  used on input line 176
 .
 (pdftex.def)             Requested size: 332.89726pt x 208.05215pt.
- [282 <../showcase/showcase_cactus.png> <../showcase/showcase_cactus_zoom.png>]
-<../showcase/showcase_atlas.png, id=4789, 1606.0pt x 1003.75pt>
+ [284 <../showcase/showcase_cactus.png> <../showcase/showcase_cactus_zoom.png>]
+<../showcase/showcase_atlas.png, id=4799, 1606.0pt x 1003.75pt>
 File: ../showcase/showcase_atlas.png Graphic file (type png)
 <use ../showcase/showcase_atlas.png>
 Package pdftex.def Info: ../showcase/showcase_atlas.png  used on input line 184
 .
 (pdftex.def)             Requested size: 332.89726pt x 208.05215pt.
- [283 <../showcase/showcase_whole.png>]
-(../src/showcase.cpp [284 <../showcase/showcase_atlas.png>])
-<../showcase/showcase_miura.png, id=4813, 1606.0pt x 762.85pt>
+ [285 <../showcase/showcase_whole.png>]
+(../src/showcase.cpp [286 <../showcase/showcase_atlas.png>])
+<../showcase/showcase_miura.png, id=4823, 1606.0pt x 762.85pt>
 File: ../showcase/showcase_miura.png Graphic file (type png)
 <use ../showcase/showcase_miura.png>
 Package pdftex.def Info: ../showcase/showcase_miura.png  used on input line 199
 .
 (pdftex.def)             Requested size: 316.25137pt x 150.21599pt.
- [285] [286 <../showcase/showcase_miura.png>] (../src/showcase_render.cpp) [287
+ [287] [288 <../showcase/showcase_miura.png>] (../src/showcase_render.cpp) [289
 ]
-<../showcase/showcase_smiley_cactus.png, id=4900, 1606.0pt x 1003.75pt>
+<../showcase/showcase_smiley_cactus.png, id=4910, 1606.0pt x 1003.75pt>
 File: ../showcase/showcase_smiley_cactus.png Graphic file (type png)
 <use ../showcase/showcase_smiley_cactus.png>
 Package pdftex.def Info: ../showcase/showcase_smiley_cactus.png  used on input 
 line 238.
 (pdftex.def)             Requested size: 332.89726pt x 208.05215pt.
-<../showcase/showcase_smiley_armadillo.png, id=4901, 1606.0pt x 1003.75pt>
+<../showcase/showcase_smiley_armadillo.png, id=4911, 1606.0pt x 1003.75pt>
 File: ../showcase/showcase_smiley_armadillo.png Graphic file (type png)
 <use ../showcase/showcase_smiley_armadillo.png>
 Package pdftex.def Info: ../showcase/showcase_smiley_armadillo.png  used on inp
 ut line 244.
 (pdftex.def)             Requested size: 332.89726pt x 208.05215pt.
-<../showcase/showcase_smiley_miura.png, id=4907, 1606.0pt x 762.85pt>
+<../showcase/showcase_smiley_miura.png, id=4917, 1606.0pt x 762.85pt>
 File: ../showcase/showcase_smiley_miura.png Graphic file (type png)
 <use ../showcase/showcase_smiley_miura.png>
 Package pdftex.def Info: ../showcase/showcase_smiley_miura.png  used on input l
 ine 254.
 (pdftex.def)             Requested size: 332.89726pt x 158.11964pt.
-) [288 <../showcase/showcase_smiley_cactus.png>] [289 <../showcase/showcase_smi
+) [290 <../showcase/showcase_smiley_cactus.png>] [291 <../showcase/showcase_smi
 ley_armadillo.png> <../showcase/showcase_smiley_miura.png>] (./fembasic2d.bbl
 Underfull \hbox (badness 10000) in paragraph at lines 52--57
 []\OT1/cmr/m/n/9 M. C. Lopez Be-lon. Project on github. Avail-able at
@@ -1717,7 +1717,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 52--57
 egoes,
  []
 
-) [290] (./fembasic2d.aux)
+) [292] (./fembasic2d.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
@@ -1732,9 +1732,9 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
  ) 
 Here is how much of TeX's memory you used:
- 46353 strings out of 474116
- 1001789 string characters out of 5743682
- 4033911 words of memory out of 5000000
+ 46355 strings out of 474116
+ 1001805 string characters out of 5743682
+ 4035577 words of memory out of 5000000
  65353 multiletter control sequences out of 15000+600000
  571581 words of font info for 87 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
@@ -1773,10 +1773,10 @@ ype1/public/amsfonts/cm/cmtt9.pfb></usr/local/texlive/2024/texmf-dist/fonts/typ
 e1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2024/texmf-dist/fonts
 /type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2024/texmf-dist/f
 onts/type1/public/cm-super/sfrm0900.pfb>
-Output written on fembasic2d.pdf (290 pages, 13809491 bytes).
+Output written on fembasic2d.pdf (292 pages, 13817976 bytes).
 PDF statistics:
- 5960 PDF objects out of 6186 (max. 8388607)
- 5251 compressed objects within 53 object streams
- 2347 named destinations out of 2487 (max. 500000)
+ 5969 PDF objects out of 6186 (max. 8388607)
+ 5258 compressed objects within 53 object streams
+ 2349 named destinations out of 2487 (max. 500000)
  1098 words of extra memory for PDF output out of 10000 (max. 10000000)
 

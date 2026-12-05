@@ -658,7 +658,7 @@ D'^*D'u' &= -\frac{1}{\sqrt{\det G}} \sum_{k,l} D'_k\Big(\sqrt{\det G}\; G^{kl}\
 \end{align*}
 Every term of~(\ref{eqn:r3_strong}) is multiplied by $R(-\gamma)$ under a change of frame, so the equation holds in every frame if it holds in one.
 
-\emph{The source condition} is~(\ref{eqn:dirichlet_problem})~[\,$U + \Delta t\,\nabla^*\nabla U = 0 \text{ off } s,\ U(s) = U_s$\,]: $u^0 = 0$, and the value $u(s) = u_s$ is prescribed at the source.
+\emph{The source condition} is~(\ref{eqn:dirichlet_problem})~[\,$U + \Delta t\,\nabla^*\nabla U = 0 \text{ off } s,\ U(s) = U_s$\,]. The \emph{source} is one chosen vertex $s$ of the mesh, where the vector we want to parallel transport is given: the input of the method is a tangent vector $u_s$ at $s$, and the output is a tangent field whose direction at every other point is the parallel transport of $u_s$ to that point. So $u^0 = 0$, and the value $u(s) = u_s$ is prescribed at the source: the two coordinates of the field at $s$ are known, and are not unknowns of the problem.
 
 \subsection{Stage 2: the function spaces}
 \label{section:r3_stage2}

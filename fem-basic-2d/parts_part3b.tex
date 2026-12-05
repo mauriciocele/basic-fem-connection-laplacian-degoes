@@ -1070,7 +1070,31 @@ u_h = \sum_j \Phi_j\, u_j ,
 \end{equation}
 which on each face is the trial field~(\ref{eqn:trial}). The column $u_j$ is the value of the field at the vertex $j$, in the chart of the vertex: at $x_j$ only the hat $\phi_j$ is nonzero, it is $1$ there, and the face coordinates $R(\rho_j^f)u_j$ are the vertex coordinates turned into the face.
 
-\paragraph{The test functions.} For every vertex $i$ other than the source $s$, the two test fields $v = \Phi_i\varepsilon_1$ and $v = \Phi_i\varepsilon_2$, that is, $v = \Phi_i\varepsilon_k$ with $k = 1, 2$. They vanish at the source, as the weak form requires.
+\paragraph{The test functions.} The weak form must hold for every test field of the discrete space, and a test field is a sum like the solution,
+\begin{equation*}
+v_h = \sum_{i \neq s} \Phi_i\, v_i ,
+\end{equation*}
+with a column $v_i = (v_{i,1}, v_{i,2})$ of two arbitrary numbers at each vertex other than the source. (The source $s$ is the vertex where the input vector $u_s$ is given, Stage 1; there the solution is known, $u_s$ is not an unknown, and no equation is written for it, so the test fields vanish at $s$, as the weak form requires.) Write the weak form as one quantity that must be zero, the \emph{residual}
+\begin{equation*}
+r(v) = a(u, v) - l(v) .
+\end{equation*}
+We substitute both sums, $u = u_h = \sum_j \Phi_j u_j$ and $v = v_h$, and use that $a$ is linear in each of its two arguments and $l$ is linear in its argument:
+\begin{align*}
+a(u_h, v_h) &= \sum_{i \neq s}\ \sum_j a(\Phi_j u_j,\ \Phi_i v_i) && \text{(linear in both arguments),} \\
+l(v_h) &= \sum_{i \neq s} l(\Phi_i v_i) && \text{(linear).}
+\end{align*}
+Each term $a(\Phi_ju_j, \Phi_iv_i)$ is linear in the column $u_j$ and in the column $v_i$, so it is $v_i^T\mathrm A_{ij}\,u_j$ for a $2 \times 2$ matrix $\mathrm A_{ij}$ that depends only on the basis; likewise $l(\Phi_iv_i) = v_i^T\mathrm b_i$ for a column $\mathrm b_i$ of two numbers. (Their entries are $a(\Phi_j\varepsilon_l, \Phi_i\varepsilon_m)$ and $l(\Phi_i\varepsilon_m)$, with $\varepsilon_1 = (1, 0)^T$ and $\varepsilon_2 = (0, 1)^T$; Steps 1 to 3 below compute them.) Subtract and factor each $v_i^T$:
+\begin{equation*}
+r(v_h) = \sum_{i \neq s} v_i^T\Big(\sum_j \mathrm A_{ij}\,u_j - \mathrm b_i\Big) = \sum_{i \neq s} v_i^T w_i, \qquad w_i = \sum_j \mathrm A_{ij}\,u_j - \mathrm b_i ,
+\end{equation*}
+a column $w_i$ of two numbers for each free vertex. The weak form asks for $r(v_h) = 0$ for every choice of the columns $v_i$.
+
+\emph{What ``for every choice'' means.} It does not ask for this for one choice, where positive and negative terms could cancel. With $w_1 = (5, 0)^T$ and $w_2 = (-5, 0)^T$, the choice $v_1 = v_2 = (1, 0)^T$ gives $5 + (-5) = 0$, although neither $w_1$ nor $w_2$ is zero. It asks for every choice: all ones, any mixture of positive and negative numbers, and every other choice. Among them are the special choices that we pick on purpose because they isolate one entry: $v_i = \varepsilon_m$ at one vertex $i$ and $v_j = 0$ at all the others. For such a choice the sum is the single number $\varepsilon_m^Tw_i$, entry $m$ of $w_i$, with nothing left to cancel against; in the example, $v_1 = \varepsilon_1$ and all others $0$ give $5 \neq 0$, and the weak form fails although the choice of all ones gave $0$. So:
+\begin{itemize}
+\item If $r(v_h) = 0$ for every choice, the special choices give $w_i = 0$ at every vertex $i \neq s$.
+\item Conversely, if every $w_i = 0$, then $r(v_h) = \sum v_i^T 0 = 0$ for every choice.
+\end{itemize}
+The discrete weak form is the linear system $w_i = 0$ for $i \neq s$, two rows per free vertex. The special choice $v_i = \varepsilon_m$, all others $0$, is the test field $v_h = \Phi_i\varepsilon_m$: row $m$ of vertex $i$ is the weak form tested with the single field $\Phi_i\varepsilon_m$, as in Part~\ref{part:matrix} (Stage 4). This uses only the linearity of $a$ and $l$; the hat fields need not be orthogonal to each other, and they are not, since neighboring hats overlap. To compute $\mathrm A_{ij}$ and $\mathrm b_i$ we now write out these rows, testing with $v = \Phi_i\varepsilon_m$; we shall find $\mathrm A_{ij} = \mathrm M_{ij} + \Delta t\,\mathrm L_{ij}$ and $\mathrm b_i = \sum_j \mathrm M_{ij}u^0_j$.
 
 \paragraph{Substitution.} The weak form~(\ref{eqn:r3_weak}) is $a(u, v) = l(v)$, with the forms~(\ref{eqn:r3_bilinear}), shown again,
 \begin{equation*}
@@ -1110,7 +1134,7 @@ with the $2\times 2$ blocks
 \end{equation}
 integrals of matrix valued functions, taken entry by entry. On the right, with the source field interpolated, $u^0 = \sum_j \Phi_ju^0_j$, the same two steps give $l(\Phi_i\varepsilon_m) = \varepsilon_m^T\sum_j \mathrm M_{ij}u^0_j$.
 
-\emph{Step 3: the two tests give the two rows.} Move everything to the left and call $w = \sum_j (\mathrm M_{ij} + \Delta t\,\mathrm L_{ij})u_j - \sum_j \mathrm M_{ij}u^0_j$, a column of two numbers. The equation of the test $m$ is $\varepsilon_m^Tw = 0$, that is, the entry $m$ of $w$ vanishes. The two tests $m = 1, 2$ together ask $w = 0$:
+\emph{Step 3: the two tests give the two rows.} Move everything to the left and call $w = \sum_j (\mathrm M_{ij} + \Delta t\,\mathrm L_{ij})u_j - \sum_j \mathrm M_{ij}u^0_j$, a column of two numbers. The equation of the test $m$ is $\varepsilon_m^Tw = 0$. Here $\varepsilon_1 = (1, 0)^T$ and $\varepsilon_2 = (0, 1)^T$ are the two columns of the identity matrix, so $\varepsilon_m^T$ is the row $(1, 0)$ or $(0, 1)$, and multiplying a column by it picks one entry: $\varepsilon_1^Tw = (1, 0)\binom{w_1}{w_2} = 1\cdot w_1 + 0\cdot w_2 = w_1$ and $\varepsilon_2^Tw = (0, 1)\binom{w_1}{w_2} = w_2$. So the equation of the test $m$ says that the entry $m$ of $w$ vanishes. The two tests $m = 1, 2$ together ask $w = 0$:
 \begin{equation*}
 \sum_j (\mathrm M_{ij} + \Delta t\, \mathrm L_{ij})\,u_j = \sum_j \mathrm M_{ij}\,u^0_j \qquad \text{for every vertex } i \ne s ,
 \end{equation*}
