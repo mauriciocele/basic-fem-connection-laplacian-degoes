@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex fembasic2d"] 1796405062.92875 "fembasic2d.aux" "fembasic2d.bbl" "fembasic2d" 1796405169.6563 0
-  "./fembasic2d.bib" 1793138712.69453 64030 393e9d1c1ad861d1b0e39bbad78ae7c7 ""
+["bibtex fembasic2d"] 1796432543.45829 "fembasic2d.aux" "fembasic2d.bbl" "fembasic2d" 1796432558.71478 0
+  "./fembasic2d.bib" 1796432509.96187 64360 e142691ff4da575f58f049f278c3a8eb ""
   "/usr/local/texlive/2024/texmf-dist/bibtex/bst/base/abbrv.bst" 1292289607 20329 b5fed53e10044d0f8112183785c759b1 ""
-  "fembasic2d.aux" 1796405169.18177 217458 be13d4c77af4b63422e5e489b38c24c6 "pdflatex"
+  "fembasic2d.aux" 1796432558.2814 217549 64e2f785ada7875357019063c904e65c "pdflatex"
   (generated)
   "fembasic2d.bbl"
   "fembasic2d.blg"
   (rewritten before read)
-["pdflatex"] 1796405153.95256 "fembasic2d.tex" "fembasic2d.pdf" "fembasic2d" 1796405169.65689 0
+["pdflatex"] 1796432543.58735 "fembasic2d.tex" "fembasic2d.pdf" "fembasic2d" 1796432558.71537 0
   "../showcase/showcase_atlas.png" 1793834629.91569 1472556 08113ed806bbc34c8af566f7db3d2901 ""
   "../showcase/showcase_cactus.png" 1793833170.93619 744910 1c4639fe5991e98bf4309b7282d4e4f3 ""
   "../showcase/showcase_cactus_zoom.png" 1793833170.93775 1049942 ee5346997d7659ded563c1cb5c42b0f0 ""
@@ -288,10 +288,10 @@
   "data/cactus_intrinsic.csv" 1796163074.02115 17984 9b5a7f462ca52f8a81f9f645f4ad7cec ""
   "data/sphere_convergence.csv" 1793051754.16468 657 f19a8d23d032e44de572d44c18633d68 ""
   "data/sphere_vectors.csv" 1793051753.35996 292156 a78dddbda430f8afc437abb0fee66ce3 ""
-  "fembasic2d.aux" 1796405169.18177 217458 be13d4c77af4b63422e5e489b38c24c6 "pdflatex"
-  "fembasic2d.bbl" 1796405063.08562 1892 2d4bd81b325e36f4265aa7d6377152b9 "bibtex fembasic2d"
+  "fembasic2d.aux" 1796432558.2814 217549 64e2f785ada7875357019063c904e65c "pdflatex"
+  "fembasic2d.bbl" 1796432543.58158 2088 e0bf82c79023ec698de922e74ef30650 "bibtex fembasic2d"
   "fembasic2d.tex" 1793836160.72784 11087 1adb6311feb93bdebd9e32b64d317c7b ""
-  "fembasic2d.toc" 1796405169.20786 53036 20c4936986fd6f5ef9eb07c2069ae857 "pdflatex"
+  "fembasic2d.toc" 1796432558.30743 53036 20c4936986fd6f5ef9eb07c2069ae857 "pdflatex"
   "figures/fig_around_vertex.tex" 1796405153.81726 2547 06a3f1d978832011867c5eb2b27509c0 ""
   "figures/fig_assembly.tex" 1792881721.64375 1208 05a53242ba938334ec4672b9f888ad28 ""
   "figures/fig_cactus_result.tex" 1793138481.96503 102385 34e0739594eafff56896f436d83286a3 ""
@@ -330,12 +330,12 @@
   "figures/fig_unfold.tex" 1793138481.93126 1295 39941512331b2f0b3494053af46a9d90 ""
   "figures/fig_worked_triangle.tex" 1793138481.93223 1148 6be7e8aeca1dbac9441d4866442b37a1 ""
   "parts_applications.tex" 1794187989.56275 33869 3499097e5aa1f48ac6b462f109332b99 ""
-  "parts_part1a.tex" 1796164254.42233 142694 149a1f80804ba7c2879957c57a8aba4a ""
-  "parts_part1b.tex" 1794187989.56361 134251 9ca92667fe3b790885ad3fde08b10d9c ""
+  "parts_part1a.tex" 1796432510.73558 142880 f3a78ed5a671cf176731dae8c1dfef6e ""
+  "parts_part1b.tex" 1796432510.73639 134515 f418a520860fe8a37b26f996e16cdcdc ""
   "parts_part2a.tex" 1793748318.32494 93428 a77228837ec2817944a97f072c310e52 ""
   "parts_part2b.tex" 1796164254.42322 106873 ded18a7f080fda735fe9752ed2e72470 ""
   "parts_part3a.tex" 1796080904.01105 100766 f6788364b34ab969eb374b638cc2a915 ""
-  "parts_part3b.tex" 1796405047.63429 180894 ef629d56bf159062e78c3ee13a6f6404 ""
+  "parts_part3b.tex" 1796432510.7372 181111 5a325a92732c66cae6bfaf8fcccf5fda ""
   (generated)
   "fembasic2d.aux"
   "fembasic2d.log"

@@ -470,7 +470,7 @@ Line~271 computes $a\cdot c$, here $n_i\cdot n_f$. Lines~273--274 catch the case
 \label{eqn:connection}
 R_i^f = T_f^T\, Q_{i \to f}\, T_i ,
 \end{equation}
-of sizes $2\times 3$, $3\times 3$ and $3 \times 2$, which is a $2\times 2$ matrix. It is \code{Rvf}$(v_i, f)$:
+of sizes $2\times 3$, $3\times 3$ and $3 \times 2$, which is a $2\times 2$ matrix. It is the discrete Levi-Civita connection from a vertex to a face of de Goes, Butts and Desbrun~\cite{deGoes2020}, there defined on arbitrary polygonal faces and here used on triangles. It is \code{Rvf}$(v_i, f)$:
 \lstinputlisting[firstline=282, lastline=287, firstnumber=282]{../src/FEM.cpp}
 Line~286 reads from right to left exactly as~(\ref{eqn:connection}): the stored vertex frame \code{vertex\_tangent\_space[v->ID]} is $T_i$; the call of \code{alignVectors} with the vertex normal \code{v->n} and the face normal \code{face\_normals[f->ID]} is $Q_{i\to f}$, the smallest rotation from $n_i$ to $n_f$; and the transposed face frame, \code{face\_tangent\_space[f->ID].transpose()}, is $T_f^T$. The rotation is recomputed at every call; nothing is cached.
 \begin{figure}[t]

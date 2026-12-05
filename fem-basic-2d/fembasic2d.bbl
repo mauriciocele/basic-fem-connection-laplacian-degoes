@@ -1,5 +1,10 @@
 \begin{thebibliography}{10}
 
+\bibitem{deGoes2020}
+F.~de~Goes, A.~Butts, and M.~Desbrun.
+\newblock Discrete differential operators on polygonal meshes.
+\newblock {\em ACM Transactions on Graphics}, 39(4):110:1--110:14, 2020.
+
 \bibitem{doCarmo1976}
 M.~P. do~Carmo.
 \newblock {\em Differential Geometry of Curves and Surfaces}.
