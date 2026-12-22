@@ -53,7 +53,7 @@ Everything in this part is about one kind of object: a vector that lies flat on 
 
 \subsection{Tangent planes and frames}
 
-Let $\Omega \subset \R^3$ be a smooth surface, and let $n(x)$ be its unit normal at the point $x$: the unit vector perpendicular to the surface there. Near $x$ the surface looks, under a strong magnifying glass, like a plane through $x$ perpendicular to $n(x)$. That plane, moved to the origin, is the \emph{tangent plane} $T_x \Omega$:
+Let $\Omega \subset \R^3$ be a smooth surface, and let $n(x)$ be its unit normal at the point $x$: the unit vector perpendicular to the surface there. Near $x$ the surface is close, to first order in the distance from $x$, to the plane through $x$ perpendicular to $n(x)$. That plane, moved to the origin, is the \emph{tangent plane} $T_x \Omega$:
 \begin{equation*}
 T_x\Omega = \{\, v \in \R^3 : v \cdot n(x) = 0 \,\}.
 \end{equation*}
@@ -165,24 +165,39 @@ X(f) = \frac{d}{ds}\, f(x + sX) \Big|_{s = 0} .
 \end{equation}
 This number is the \emph{directional derivative} of $f$ along $X$ at $x$. If $X$ has unit length, it is the slope of $f$ in that direction: the change of $f$ per unit of distance travelled. For example, for $f(x_1, x_2) = x_1^2 + 3x_2$, the point $x = (1, 2)$ and the direction $X = (1, 1)$, the function along the line is $f(1 + s, 2 + s) = (1 + s)^2 + 6 + 3s$, whose derivative at $s = 0$ is $2 + 3 = 5$. The two \emph{partial derivatives} $\partial f/\partial x_1$ and $\partial f/\partial x_2$ are the special cases $X = (1, 0)$ and $X = (0, 1)$: move along one axis and keep the other coordinate fixed.
 
-\paragraph{The gradient.} The directional derivative depends on $X$ in a simple way: it is linear in $X$. The reason is that a differentiable function looks, under a magnifying glass, like a linear one: near $x$,
+\paragraph{The gradient.} The gradient collects the directional derivatives of $f$ in \emph{all} directions into one vector. That one vector is enough because the directional derivative depends on the direction in a simple way: it is linear in $X$. We show this, and then build the vector.
+
+\emph{Step 1: the directional derivative is linear in the direction.} That $f$ is differentiable at $x$ means that there is a vector $a = (a_1, a_2)$ with
 \begin{equation*}
-f(x + h) \approx f(x) + a_1 h_1 + a_2 h_2 = f(x) + a \cdot h
+f(x + h) = f(x) + a\cdot h + \text{(an error small compared with $|h|$)} \quad \text{as } h \to 0 .
 \end{equation*}
-for some vector $a$, with an error that becomes negligible compared with $|h|$ as $h$ shrinks. Then $f(x + sX) \approx f(x) + s\, (a\cdot X)$, a linear function of $s$ with slope $a\cdot X$, so $X(f) = a\cdot X$. Taking $X = (1, 0)$ and $X = (0, 1)$ shows that the entries of $a$ are the two partial derivatives. This vector is the \emph{gradient} of $f$:
+Put $h = sX$. Then $f(x + sX)$ is $f(x) + s\,(a\cdot X)$ plus an error small compared with $s$, and the derivative with respect to $s$ at $s = 0$ is the coefficient of $s$:
+\begin{equation*}
+X(f) = a\cdot X = a_1X_1 + a_2X_2 ,
+\end{equation*}
+a linear function of the direction $X$.
+
+\emph{Step 2: two directions determine all the others.} Take the two axis directions $\varepsilon_1 = (1, 0)$ and $\varepsilon_2 = (0, 1)$. By Step 1, $\varepsilon_1(f) = a\cdot\varepsilon_1 = a_1$ and $\varepsilon_2(f) = a_2$: the entries of $a$ are the directional derivatives along the two axes, which are the two partial derivatives, $a_1 = \partial f/\partial x_1$ and $a_2 = \partial f/\partial x_2$. Any direction is a combination of the two axes, $X = X_1\varepsilon_1 + X_2\varepsilon_2$, and by linearity its derivative is the same combination of the two partial derivatives:
+\begin{equation*}
+X(f) = X_1\,\frac{\partial f}{\partial x_1} + X_2\,\frac{\partial f}{\partial x_2} .
+\end{equation*}
+So the two numbers $\partial f/\partial x_1$ and $\partial f/\partial x_2$ already contain the directional derivative in every direction.
+
+\emph{Step 3: the gradient.} Collect the two numbers into one vector, the \emph{gradient} of $f$:
 \begin{equation}
 \label{eqn:t1_gradient}
 \nabla f = \Big( \frac{\partial f}{\partial x_1}, \frac{\partial f}{\partial x_2} \Big), \qquad X(f) = \nabla f \cdot X \quad \text{for every direction } X.
 \end{equation}
+The second formula is Step 2 written as a dot product: to get the directional derivative along any $X$, take the dot product of $X$ with the gradient. The components of the gradient are the partial derivatives because the two axes $\varepsilon_1, \varepsilon_2$ are orthonormal; in coordinates whose axes are not orthonormal, such as those of the reference triangle in Part~\ref{part:intrinsic}, the components of the gradient also need the metric (Section~\ref{section:int_triangle}).
 In the example, $\nabla f = (2x_1, 3) = (2, 3)$ at $x = (1, 2)$, and $\nabla f\cdot X = (2, 3)\cdot(1, 1) = 5$, as computed directly. We will write $X\cdot\nabla f$ and $X(f)$ interchangeably.
 
 The gradient has a clear geometric meaning, which we will use in Section~\ref{section:gradients}. Since $X(f) = |\nabla f|\,|X| \cos\angle(\nabla f, X)$, among all unit directions the derivative is largest along $\nabla f$, where it equals $|\nabla f|$, and it is zero along the directions orthogonal to $\nabla f$. So \emph{the gradient points in the direction of steepest increase, its length is the slope in that direction, and it is orthogonal to the level lines}, the curves along which $f$ is constant.
 
-\paragraph{On a surface.} On a surface we cannot move along a straight line, because the line leaves the surface. Instead we move along a curve $x(s)$ drawn on the surface, with $x(0) = x$ and velocity $x'(0) = X$, which is a tangent vector. The directional derivative is defined as before, by differentiating along the curve:
+\paragraph{On a surface.} On a surface we cannot move along a straight line, because the line leaves the surface. Instead we move along a curve $x(s)$ drawn on the surface, with $x(0) = x$ and velocity $x'(0) = X$, which is a tangent vector. The directional derivative of the function $f$, which still has one number as value at each point, is defined as before, by differentiating along the curve:
 \begin{equation*}
 X(f) = \frac{d}{ds}\, f(x(s)) \Big|_{s = 0} .
 \end{equation*}
-To first order the curve is $x + sX$, so the result depends only on the velocity $X$ and not on the rest of the curve, and the same magnifying-glass argument applies: near $x$, $f(y) \approx f(x) + a\cdot (y - x)$ for the points $y$ of the surface, with some vector $a \in \R^3$, and $X(f) = a\cdot X$. Only the tangent part of $a$ matters here, because $X$ is tangent: $a\cdot X = (Pa)\cdot X$ with the projection $P = I - nn^T$ of~(\ref{eqn:frame})~[\,$TT^T = I_3 - nn^T$\,]. So we define the \emph{gradient of $f$ on the surface} as the tangent vector
+To first order the curve is $x + sX$, so the result depends only on the velocity $X$ and not on the rest of the curve, and the argument of Step 1 applies: near $x$, $f(y) = f(x) + a\cdot (y - x)$ plus an error small compared with $|y - x|$, for the points $y$ of the surface, with some vector $a \in \R^3$, and $X(f) = a\cdot X$. Only the tangent part of $a$ matters here, because $X$ is tangent: $a\cdot X = (Pa)\cdot X$ with the projection $P = I - nn^T$ of~(\ref{eqn:frame})~[\,$TT^T = I_3 - nn^T$\,]. The directional derivative $X(f)$ is still a number, one for each tangent direction $X$, and collecting them for all directions gives a vector, as in the plane. So we define the \emph{gradient of $f$ on the surface} as the tangent vector
 \begin{equation*}
 \nabla f \in T_x\Omega, \qquad X(f) = \nabla f\cdot X \quad \text{for every tangent vector } X .
 \end{equation*}
@@ -197,13 +212,27 @@ X(U\cdot V) = D_X U\cdot V + U\cdot D_X V .
 \end{equation*}
 For a pair of functions $u = (u_1, u_2)$, such as the two coordinates of a field, we write $X\cdot\nabla u = (X(u_1), X(u_2))$.
 
-\subsection{The covariant derivative}
+\paragraph{A number, a vector, a matrix.} It is important to keep track of what each derivative is, because the word ``gradient'' suggests the same picture for every kind of field, and the picture changes with the kind of field.
+\begin{itemize}
+\item For a function $f$, with one number as value at each point, the directional derivative $X(f)$ is a \emph{number}. Collecting the directional derivatives in all directions gives the gradient $\nabla f$, a \emph{vector}: one number per direction becomes one vector, through $X(f) = \nabla f\cdot X$.
+\item For a vector field $U$, with a vector as value at each point, the directional derivative $D_XU$ is a \emph{vector}: one number for each component of $U$. Collecting the directional derivatives in all directions gives a \emph{matrix}: the linear map $X \mapsto D_XU$, which takes a direction and returns a vector. For $U$ with values in $\R^3$ this is the $3\times 3$ matrix whose rows are the gradients of the three components of $U$; it is the Jacobian matrix of $U$, and $D_XU$ is this matrix times $X$.
+\end{itemize}
+So ``the derivative in all directions'' is a vector for a function and a matrix for a vector field. The same holds for the covariant derivative of a tangent field defined next: $\nabla_XU$ is a tangent vector for each direction $X$, and collecting it for all directions gives the linear map $\nabla U\colon X \mapsto \nabla_XU$, from tangent vectors to tangent vectors. In a frame $e_1, e_2$ of the tangent plane it is a $2\times 2$ matrix, whose column $k$ holds the two coordinates of $\nabla_{e_k}U$; this is the matrix whose squared entries make up the energy $|\nabla U|^2$ of Section~\ref{section:pde}.
 
-To differentiate a tangent field we would like to compare $U(x + \epsilon X)$ with $U(x)$, but they lie in different tangent planes, and their difference is not a tangent vector. The derivative $D_X U$ just defined is a perfectly good vector of $\R^3$, but it mixes two effects. An example shows them. On the unit sphere, walk along the equator, $x(s) = (\cos s, \sin s, 0)$, holding an arrow that always points straight ahead, $U(s) = x'(s) = (-\sin s, \cos s, 0)$. A walker on the sphere would say that the arrow never turns: it points forward all the time. Yet in space it does change,
+\subsection{The covariant derivative}
+\label{section:r1_covariant}
+
+To differentiate a tangent field we would like to compare $U(x + \epsilon X)$ with $U(x)$, but they lie in different tangent planes, and their difference is not a tangent vector. The derivative $D_X U$ just defined is a perfectly good vector of $\R^3$, but it mixes two effects. An example shows them. On the unit sphere, walk along the equator, $x(s) = (\cos s, \sin s, 0)$, holding an arrow that always points straight ahead, $U(s) = x'(s) = (-\sin s, \cos s, 0)$ (Figure~\ref{fig:equator}). A walker on the sphere would say that the arrow never turns: it points forward all the time. Yet in space it does change,
 \begin{equation*}
 D_{x'} U = \frac{d}{ds} (-\sin s, \cos s, 0) = (-\cos s, -\sin s, 0) = -x(s),
 \end{equation*}
-and this derivative points to the center of the sphere: it is along the normal $n = x$. It is caused entirely by the sphere curving away under the walker, not by the arrow turning on the surface. A derivative that measures only how a field turns \emph{within} the surface must therefore discard the normal part.
+and this derivative points to the center of the sphere: it is along the normal $n = x$. It is caused entirely by the sphere curving away under the walker, not by the arrow turning on the surface.
+\begin{figure}[t]
+\centering
+\adjustbox{max width=0.6\linewidth}{\input{figures/fig_equator}}
+\caption{Walking along the equator of the unit sphere with an arrow $U$ that points straight ahead, along the equator (orange). The arrow does not turn on the surface, yet its derivative in space, $D_{x'}U = -x(s)$ (red), is a nonzero vector: it points to the center, because the sphere curves away under the walker. This vector is perpendicular to the sphere: it lies along the normal $n = x$, with no component in the tangent plane. The covariant derivative keeps only the tangent component, $(I - nn^T)D_{x'}U = -x - (n\cdot(-x))\,n = -x + x = 0$. So the vector $D_{x'}U$ is not zero, but its tangent component is, and $\nabla_{x'}U = 0$: on the surface the arrow does not change.}
+\label{fig:equator}
+\end{figure} A derivative that measures only how a field turns \emph{within} the surface must therefore discard the normal part.
 
 That is easy to do with the projection $P = I - n n^T$ of~(\ref{eqn:frame})~[\,$TT^T = I_3 - nn^T$\,]. Every vector of $\R^3$ splits into a tangent part and a normal part:
 \begin{equation*}
@@ -222,7 +251,14 @@ the two forms being equal by $T T^T = I - n n^T$, (\ref{eqn:frame})~[\,$T = [\,t
 \label{fig:covariant}
 \end{figure}
 
-This is the \emph{Levi-Civita connection} of a surface in $\R^3$ \cite{doCarmo1976}. The name ``connection'' says what it does: it connects the tangent planes at nearby points, by telling us which change of a vector counts as a real change. Two of its properties will be used repeatedly.
+\paragraph{Connection and covariant derivative: two different objects.} Two notions are at work here, and we keep them apart.
+\begin{itemize}
+\item The \emph{connection} is a rule of transport: it says how a tangent vector is carried from the tangent plane at one point to the tangent plane at a nearby point, so that the two can be compared. Carrying a vector along a curve by this rule is \emph{parallel transport} (Section~\ref{section:r1_parallel}). The rule given by the tangent part of the ordinary derivative, the one used above, is the \emph{Levi-Civita connection} of the surface \cite{doCarmo1976}: its transport keeps lengths and angles, and it is the only such rule without torsion, a property we do not need here. The name ``connection'' says what it does: it connects the tangent planes at nearby points.
+\item The \emph{covariant derivative} $\nabla_XU$ is a rate of change: how fast the tangent field $U$ changes along the direction $X$. It is computed with the connection: carry the vector of the field at a nearby point back into the tangent plane at the point, subtract the vector of the field there, and divide by the length of the step, in the limit of a small step. Only after the transport do the two vectors lie in one plane, where they can be subtracted.
+\end{itemize}
+Each of the two determines the other. Given the rule of transport, the limit just described gives $\nabla_XU$ for every field $U$ and direction $X$. Given the operator $\nabla$, the rule that produces $\nabla_XU$ for every $U$ and $X$, the transport along a curve is recovered by asking for the fields whose covariant derivative along the curve is zero (Section~\ref{section:r1_parallel}). They are still different objects: a rule for carrying vectors, and a rate of change computed with it. A warning about names: many textbooks call the operator $\nabla$ itself ``the connection'' (an \emph{affine} or \emph{Koszul} connection), only because each determines the other. In these notes \emph{connection} always means the rule of transport, and \emph{covariant derivative} the rate of change computed with it.
+
+Two properties of the covariant derivative will be used repeatedly.
 
 \paragraph{It is compatible with the metric.} We want a product rule for the inner product of two tangent fields that uses only covariant derivatives, because the energy of Section~\ref{section:pde} is built from inner products. Let $U, V$ be tangent fields and $X$ a tangent direction. The ordinary product rule gives $X(U\cdot V) = D_X U \cdot V + U \cdot D_X V$. Now split $D_X U$ into $\nabla_X U$ plus its normal part $(n\cdot D_X U)\, n$. The normal part has no inner product with $V$, because $V$ is tangent:
 \begin{equation*}
@@ -327,7 +363,7 @@ using $\cos\alpha = 1 + O(\alpha^2)$ and $\sin\alpha = \alpha + O(\alpha^3)$, an
 
 \begin{example}
 \label{ex:polar_frame}
-The plane with the polar frame $t = e_r = (\cos\varphi, \sin\varphi, 0)$, $b = e_\varphi = (-\sin\varphi, \cos\varphi, 0)$, $n = e_z$, where $\varphi$ is the polar angle of the point. Moving along $X$ changes the polar angle at the rate $X\cdot\nabla\varphi$, and by the chain rule of one variable
+Figure~\ref{fig:polar_frame} shows the situation. The plane with the polar frame $t = e_r = (\cos\varphi, \sin\varphi, 0)$, $b = e_\varphi = (-\sin\varphi, \cos\varphi, 0)$, $n = e_z$, where $\varphi$ is the polar angle of the point. Moving along $X$ changes the polar angle at the rate $X\cdot\nabla\varphi$, and by the chain rule of one variable
 \begin{align*}
 D_X e_r &= (X\cdot\nabla\varphi)\, \frac{d}{d\varphi}(\cos\varphi, \sin\varphi, 0) \\
 &= (X\cdot\nabla\varphi)\, (-\sin\varphi, \cos\varphi, 0) = (X\cdot\nabla\varphi)\, e_\varphi , \\
@@ -345,15 +381,28 @@ T^T\nabla_X U &= \big((X\cdot\nabla\varphi)(-\sin\varphi, -\cos\varphi)\big) + \
 \end{align*}
 the change of the coordinates is exactly cancelled by the turning of the frame, as it must be for a field that does not change. Here the plane is flat and $D_X T$ has no normal part, so $T T^T D_X T = D_X T$; on a curved surface the two differ by the second fundamental form.
 \end{example}
+\begin{figure}[t]
+\centering
+\adjustbox{max width=0.9\linewidth}{\input{figures/fig_polar_frame}}
+\caption{Worked example~\ref{ex:polar_frame}. At each point of the plane the polar frame (blue $e_r$, pointing away from the origin, and green $e_\varphi$, a quarter turn from it) is turned by the polar angle $\varphi$ of the point (red), so it turns as the point moves around the origin. The constant field $U = e_x$ (orange) points the same way everywhere. Its coordinates in the polar frame are its components along $e_r$ and $e_\varphi$ (dashed): $u = (\cos\varphi, -\sin\varphi)$. They change from point to point although $U$ does not; the covariant derivative must cancel this apparent change, and the example checks that it does.}
+\label{fig:polar_frame}
+\end{figure}
 On a flat piece of surface with a constant frame, $D_X T = 0$, so $\omega = 0$, and the covariant derivative is the ordinary derivative of the coordinates. This is the situation inside one face of a mesh, and it is what will make the finite element computation simple.
 
 \subsection{Parallel transport}
+\label{section:r1_parallel}
 
-We can now say what it means to carry a vector along the surface without turning it. A field $U$ is \emph{parallel} along a curve $\gamma(s)$ if it does not change along it in the sense of the connection,
+We can now say what it means to carry a vector along the surface without turning it.
+
+\emph{The curve and its velocity.} Let $\gamma$ be a curve drawn on the surface: $\gamma(s)$ is a point of the surface for each value of the parameter $s$, for example the time or the distance walked. Its derivative $\gamma'(s) = d\gamma/ds$ is the velocity of the curve at $\gamma(s)$, a tangent vector of the surface there (it is tangent because the curve stays on the surface). A \emph{field along the curve} gives a tangent vector $U(s)$ at each point $\gamma(s)$.
+
+\emph{The question.} When is such a field ``the same vector, carried along without turning''? In the plane the answer is clear: the arrows are parallel when they do not change, $dU/ds = 0$. On a curved surface this is impossible: the arrows must stay tangent, and the tangent plane turns as the curve moves, so in space the arrows must change at least as much as is needed to stay tangent. The equator of Figure~\ref{fig:equator} shows it: the forward arrow changes in space by $D_{\gamma'}U = -x$, but only along the normal, which is the change forced by the sphere curving away. The change a walker on the surface could see is the tangent part, and for this arrow it is zero.
+
+\emph{The definition.} So we call a field \emph{parallel} along the curve when its rate of change has no tangent part: its derivative in space may point along the normal, as the bending of the surface forces, but not along the surface. The tangent part of the rate of change along the velocity $\gamma'$ is the covariant derivative $\nabla_{\gamma'}U$ of Section~\ref{section:r1_covariant}. So the field is parallel when
 \begin{equation*}
-\nabla_{\gamma'} U = 0 .
+\nabla_{\gamma'} U = 0 \qquad\text{at every point of the curve.}
 \end{equation*}
-The forward arrow of the walker on the equator is an example. In a frame this reads, by~(\ref{eqn:covariant_frame})~[\,$T^T\nabla_X U = X\cdot\nabla u + \omega(X)\,u$\,] with $X = \gamma'$,
+This is a definition, not a result: it says what ``not turning on the surface'' means. In the plane, where there is no normal part, it is $dU/ds = 0$ again. The forward arrow of the walker on the equator is an example: $D_{\gamma'}U = -x$ is normal, so $\nabla_{\gamma'}U = 0$. In a frame this reads, by~(\ref{eqn:covariant_frame})~[\,$T^T\nabla_X U = X\cdot\nabla u + \omega(X)\,u$\,] with $X = \gamma'$,
 \begin{equation*}
 \frac{du}{ds} + \omega(\gamma')\, u = 0 ,
 \end{equation*}

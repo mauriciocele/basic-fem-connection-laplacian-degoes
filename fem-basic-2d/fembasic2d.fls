@@ -436,6 +436,16 @@ INPUT ./figures/fig_one_ring.tex
 INPUT ./figures/fig_one_ring.tex
 INPUT ./figures/fig_one_ring.tex
 INPUT figures/fig_one_ring.tex
+INPUT ./figures/fig_equator.tex
+INPUT ./figures/fig_equator.tex
+INPUT ./figures/fig_equator.tex
+INPUT ./figures/fig_equator.tex
+INPUT figures/fig_equator.tex
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmmi9.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmsy9.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex9.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT ./figures/fig_covariant.tex
 INPUT ./figures/fig_covariant.tex
 INPUT ./figures/fig_covariant.tex
@@ -444,6 +454,13 @@ INPUT figures/fig_covariant.tex
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmti8.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmss10.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmss8.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmss8.tfm
+INPUT ./figures/fig_polar_frame.tex
+INPUT ./figures/fig_polar_frame.tex
+INPUT ./figures/fig_polar_frame.tex
+INPUT ./figures/fig_polar_frame.tex
+INPUT figures/fig_polar_frame.tex
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmss9.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmss8.tfm
 INPUT ./figures/fig_unfold.tex
 INPUT ./figures/fig_unfold.tex
@@ -473,7 +490,6 @@ INPUT ./figures/fig_holonomy_cone.tex
 INPUT ./figures/fig_holonomy_cone.tex
 INPUT ./figures/fig_holonomy_cone.tex
 INPUT figures/fig_holonomy_cone.tex
-INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmss8.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmss8.tfm
 INPUT ./figures/fig_sphere_holonomy.tex
 INPUT ./figures/fig_sphere_holonomy.tex
@@ -671,6 +687,11 @@ INPUT ../src/IntrinsicConnection.h
 INPUT ../src/IntrinsicConnection.h
 INPUT ../src/IntrinsicConnection.h
 INPUT ../src/IntrinsicConnection.h
+INPUT ./figures/fig_sphere_chart.tex
+INPUT ./figures/fig_sphere_chart.tex
+INPUT ./figures/fig_sphere_chart.tex
+INPUT ./figures/fig_sphere_chart.tex
+INPUT figures/fig_sphere_chart.tex
 INPUT ./parts_part3b.tex
 INPUT ./parts_part3b.tex
 INPUT ./parts_part3b.tex
@@ -886,6 +907,7 @@ INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pf
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb
@@ -900,6 +922,7 @@ INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pf
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb

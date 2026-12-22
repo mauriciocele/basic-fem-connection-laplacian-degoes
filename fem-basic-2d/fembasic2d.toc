@@ -17,539 +17,541 @@
 \contentsline {subsection}{\tocsubsection {}{4.1}{Derivatives of functions on a surface}}{16}{subsection.4.1}%
 \contentsline {paragraph}{\tocparagraph {}{}{The directional derivative in the plane.}}{16}{section*.14}%
 \contentsline {paragraph}{\tocparagraph {}{}{The gradient.}}{17}{section*.15}%
-\contentsline {paragraph}{\tocparagraph {}{}{On a surface.}}{17}{section*.16}%
+\contentsline {paragraph}{\tocparagraph {}{}{On a surface.}}{18}{section*.16}%
 \contentsline {paragraph}{\tocparagraph {}{}{Vectors and products.}}{18}{section*.17}%
-\contentsline {subsection}{\tocsubsection {}{4.2}{The covariant derivative}}{18}{subsection.4.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{It is compatible with the metric.}}{19}{section*.19}%
-\contentsline {paragraph}{\tocparagraph {}{}{It is linear in $X$.}}{20}{section*.20}%
-\contentsline {paragraph}{\tocparagraph {}{}{In a frame.}}{20}{section*.21}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why $T^T D_X T$ and not $T T^T D_X T$.}}{21}{section*.22}%
-\contentsline {paragraph}{\tocparagraph {}{}{The entries of $\omega $.}}{22}{section*.23}%
-\contentsline {subsection}{\tocsubsection {}{4.3}{Parallel transport}}{23}{subsection.4.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{Transport is a rotation.}}{24}{section*.24}%
-\contentsline {paragraph}{\tocparagraph {}{}{The covariant derivative compares transported vectors.}}{24}{section*.25}%
-\contentsline {subsection}{\tocsubsection {}{4.4}{The discrete connection (an ingredient of Stage 5)}}{25}{subsection.4.4}%
-\contentsline {paragraph}{\tocparagraph {}{}{The discrete transport.}}{25}{section*.26}%
-\contentsline {paragraph}{\tocparagraph {}{}{The smallest rotation as a matrix.}}{25}{section*.28}%
-\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{27}{section*.29}%
-\contentsline {paragraph}{\tocparagraph {}{}{The discrete connection.}}{28}{section*.30}%
-\contentsline {paragraph}{\tocparagraph {}{}{$R_i^f$ is a rotation of the plane.}}{28}{section*.32}%
-\contentsline {paragraph}{\tocparagraph {}{}{Transport between two vertices.}}{30}{section*.33}%
-\contentsline {section}{\tocsection {}{5}{Stage 1. The PDE: the Connection Laplacian and the Vector Heat Equation}}{32}{section.5}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{32}{section*.35}%
-\contentsline {subsection}{\tocsubsection {}{5.1}{The Dirichlet energy}}{32}{subsection.5.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{Integrals over a surface.}}{32}{section*.36}%
-\contentsline {paragraph}{\tocparagraph {}{}{The two expressions of $|\nabla U|^2$.}}{33}{section*.37}%
-\contentsline {paragraph}{\tocparagraph {}{}{The derivative of the energy.}}{33}{section*.38}%
-\contentsline {subsection}{\tocsubsection {}{5.2}{The divergence theorem}}{34}{subsection.5.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{In one variable.}}{34}{section*.39}%
-\contentsline {paragraph}{\tocparagraph {}{}{Flux.}}{35}{section*.40}%
-\contentsline {paragraph}{\tocparagraph {}{}{Divergence.}}{35}{section*.41}%
-\contentsline {paragraph}{\tocparagraph {}{}{A check.}}{36}{section*.42}%
-\contentsline {paragraph}{\tocparagraph {}{}{On a surface.}}{36}{section*.43}%
-\contentsline {subsection}{\tocsubsection {}{5.3}{Green's identity and the connection Laplacian}}{36}{subsection.5.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{36}{section*.44}%
-\contentsline {paragraph}{\tocparagraph {}{}{The idea.}}{36}{section*.45}%
-\contentsline {paragraph}{\tocparagraph {}{}{What it gives.}}{38}{section*.47}%
-\contentsline {paragraph}{\tocparagraph {}{}{What the Laplacian measures.}}{39}{section*.48}%
-\contentsline {subsection}{\tocsubsection {}{5.4}{The vector heat equation}}{39}{subsection.5.4}%
-\contentsline {subsection}{\tocsubsection {}{5.5}{Backward Euler}}{40}{subsection.5.5}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why backward.}}{40}{section*.50}%
-\contentsline {paragraph}{\tocparagraph {}{}{The boundary condition used by the code.}}{41}{section*.51}%
-\contentsline {paragraph}{\tocparagraph {}{}{What Stage 1 produced.}}{42}{section*.52}%
-\contentsline {section}{\tocsection {}{6}{Stage 2. The Function Spaces}}{42}{section.6}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{42}{section*.53}%
-\contentsline {paragraph}{\tocparagraph {}{}{Assumptions.}}{43}{section*.54}%
-\contentsline {paragraph}{\tocparagraph {}{}{Fields as vectors with infinitely many entries.}}{43}{section*.55}%
-\contentsline {paragraph}{\tocparagraph {}{}{Adding the derivative: the space $H^1$.}}{43}{section*.56}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why the strong form asks for more.}}{44}{section*.57}%
-\contentsline {paragraph}{\tocparagraph {}{}{Complete spaces: why $H^1$ and not the smooth fields.}}{44}{section*.58}%
-\contentsline {paragraph}{\tocparagraph {}{}{The problem in two abbreviations.}}{44}{section*.59}%
-\contentsline {paragraph}{\tocparagraph {}{}{Symmetric.}}{45}{section*.60}%
-\contentsline {paragraph}{\tocparagraph {}{}{Bounded.}}{45}{section*.61}%
-\contentsline {paragraph}{\tocparagraph {}{}{Coercive.}}{46}{section*.62}%
-\contentsline {paragraph}{\tocparagraph {}{}{The linear form is bounded.}}{46}{section*.63}%
-\contentsline {paragraph}{\tocparagraph {}{}{Exactly one solution: the theorems of Lax--Milgram and Riesz.}}{46}{section*.64}%
-\contentsline {paragraph}{\tocparagraph {}{}{Stability in the energy norm.}}{47}{section*.65}%
-\contentsline {paragraph}{\tocparagraph {}{}{The best approximation: Galerkin and C\'ea.}}{47}{section*.66}%
-\contentsline {paragraph}{\tocparagraph {}{}{Conformity.}}{48}{section*.67}%
-\contentsline {paragraph}{\tocparagraph {}{}{The source condition, honestly.}}{49}{section*.68}%
-\contentsline {paragraph}{\tocparagraph {}{}{What Stage 2 produced.}}{49}{section*.69}%
-\contentsline {section}{\tocsection {}{7}{Stage 3. The Variational Form}}{49}{section.7}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{49}{section*.70}%
-\contentsline {paragraph}{\tocparagraph {}{}{The energy.}}{50}{section*.71}%
-\contentsline {paragraph}{\tocparagraph {}{}{The condition for a minimum.}}{50}{section*.72}%
-\contentsline {paragraph}{\tocparagraph {}{}{The condition is also sufficient.}}{51}{section*.73}%
-\contentsline {paragraph}{\tocparagraph {}{}{What the energy says.}}{51}{section*.74}%
-\contentsline {paragraph}{\tocparagraph {}{}{Back to the strong form.}}{51}{section*.75}%
-\contentsline {paragraph}{\tocparagraph {}{}{What Stage 3 produced.}}{52}{section*.77}%
-\contentsline {section}{\tocsection {}{8}{Stage 4. The Weak Form (Galerkin)}}{52}{section.8}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{52}{section*.78}%
-\contentsline {paragraph}{\tocparagraph {}{}{The obstacle.}}{53}{section*.79}%
-\contentsline {paragraph}{\tocparagraph {}{}{Test fields.}}{53}{section*.80}%
-\contentsline {paragraph}{\tocparagraph {}{}{Integration by parts.}}{53}{section*.81}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why the boundary term vanishes.}}{54}{section*.84}%
-\contentsline {paragraph}{\tocparagraph {}{}{Which test fields.}}{54}{section*.85}%
-\contentsline {paragraph}{\tocparagraph {}{}{The same steps in one variable.}}{54}{section*.86}%
-\contentsline {paragraph}{\tocparagraph {}{}{What has been gained.}}{55}{section*.87}%
-\contentsline {paragraph}{\tocparagraph {}{}{The weak form and the energy.}}{55}{section*.88}%
-\contentsline {paragraph}{\tocparagraph {}{}{What Stage 4 produced.}}{55}{section*.89}%
-\contentsline {section}{\tocsection {}{9}{Stage 5. The Discretization: the Mesh and Piecewise Linear Tangent Fields}}{55}{section.9}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{55}{section*.92}%
-\contentsline {subsection}{\tocsubsection {}{9.1}{The mesh and what it provides}}{56}{subsection.9.1}%
-\contentsline {subsection}{\tocsubsection {}{9.2}{The scalar hat functions}}{57}{subsection.9.2}%
-\contentsline {subsection}{\tocsubsection {}{9.3}{Why the vector case needs a connection}}{57}{subsection.9.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{The basis.}}{59}{section*.95}%
-\contentsline {subsection}{\tocsubsection {}{9.4}{How the differential geometry fits into the finite element machinery}}{60}{subsection.9.4}%
-\contentsline {paragraph}{\tocparagraph {}{}{What is extrinsic in this part.}}{61}{section*.96}%
-\contentsline {subsection}{\tocsubsection {}{9.5}{Is the space conforming?}}{61}{subsection.9.5}%
-\contentsline {subsection}{\tocsubsection {}{9.6}{The covariant derivative of a basis function}}{62}{subsection.9.6}%
-\contentsline {paragraph}{\tocparagraph {}{}{Where the connection went.}}{64}{section*.98}%
-\contentsline {paragraph}{\tocparagraph {}{}{What Stage 5 produced.}}{64}{section*.99}%
-\contentsline {section}{\tocsection {}{10}{Stage 6. The Discrete Solution and the Test Functions}}{64}{section.10}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{64}{section*.100}%
-\contentsline {paragraph}{\tocparagraph {}{}{The discrete solution.}}{64}{section*.103}%
-\contentsline {paragraph}{\tocparagraph {}{}{The test functions.}}{65}{section*.105}%
-\contentsline {paragraph}{\tocparagraph {}{}{Substituting.}}{66}{section*.106}%
-\contentsline {paragraph}{\tocparagraph {}{}{The right side with the interpolated data.}}{67}{section*.108}%
-\contentsline {paragraph}{\tocparagraph {}{}{The matrix form.}}{68}{section*.109}%
-\contentsline {paragraph}{\tocparagraph {}{}{The Galerkin equations as a minimization.}}{69}{section*.110}%
-\contentsline {paragraph}{\tocparagraph {}{}{Sparsity.}}{70}{section*.112}%
-\contentsline {paragraph}{\tocparagraph {}{}{What Stage 6 produced.}}{70}{section*.113}%
-\contentsline {section}{\tocsection {}{11}{Stage 7. The Element Integrals}}{70}{section.11}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{70}{section*.114}%
-\contentsline {paragraph}{\tocparagraph {}{}{The stiffness block of a face.}}{70}{section*.116}%
-\contentsline {paragraph}{\tocparagraph {}{}{The inner product of two rank-one matrices.}}{71}{section*.117}%
-\contentsline {paragraph}{\tocparagraph {}{}{Substituting.}}{71}{section*.118}%
-\contentsline {paragraph}{\tocparagraph {}{}{Integrating.}}{71}{section*.119}%
-\contentsline {paragraph}{\tocparagraph {}{}{The discrete Laplacian compares a vector with its transported neighbors.}}{72}{section*.120}%
-\contentsline {paragraph}{\tocparagraph {}{}{In one variable.}}{73}{section*.122}%
-\contentsline {paragraph}{\tocparagraph {}{}{Symmetry and positivity.}}{73}{section*.123}%
-\contentsline {paragraph}{\tocparagraph {}{}{What remains.}}{74}{section*.124}%
-\contentsline {section}{\tocsection {}{12}{Stage 7, Continued: Shape Functions and Their Gradients on a Triangle in Space}}{74}{section.12}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{74}{section*.125}%
-\contentsline {subsection}{\tocsubsection {}{12.1}{The reference triangle}}{74}{subsection.12.1}%
-\contentsline {subsection}{\tocsubsection {}{12.2}{The map to a face in space}}{75}{subsection.12.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{The hats are the shape functions in other coordinates.}}{75}{section*.127}%
-\contentsline {paragraph}{\tocparagraph {}{}{The chain rule for an affine map.}}{76}{section*.128}%
-\contentsline {paragraph}{\tocparagraph {}{}{Two equations for the gradient.}}{76}{section*.129}%
-\contentsline {paragraph}{\tocparagraph {}{}{Solving them.}}{77}{section*.130}%
-\contentsline {paragraph}{\tocparagraph {}{}{The Gram matrix and its inverse.}}{77}{section*.131}%
-\contentsline {paragraph}{\tocparagraph {}{}{The three gradients written out.}}{77}{section*.132}%
-\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{78}{section*.133}%
-\contentsline {paragraph}{\tocparagraph {}{}{The gradients as a reciprocal frame.}}{79}{section*.134}%
-\contentsline {paragraph}{\tocparagraph {}{}{Face coordinates.}}{79}{section*.135}%
-\contentsline {subsection}{\tocsubsection {}{12.3}{A check: the cotangent formula}}{81}{subsection.12.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{Summing over the faces of an edge.}}{84}{section*.138}%
-\contentsline {section}{\tocsection {}{13}{Stage 7, Completed: The Element Matrices}}{84}{section.13}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{84}{section*.140}%
-\contentsline {subsection}{\tocsubsection {}{13.1}{The element stiffness matrix}}{84}{subsection.13.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{Exactness of the integration.}}{86}{section*.141}%
-\contentsline {subsection}{\tocsubsection {}{13.2}{The element mass matrix and its lumping}}{86}{subsection.13.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{From the face to the reference triangle.}}{87}{section*.142}%
-\contentsline {paragraph}{\tocparagraph {}{}{The six integrals over the reference triangle.}}{87}{section*.143}%
-\contentsline {paragraph}{\tocparagraph {}{}{Lumping.}}{88}{section*.144}%
-\contentsline {paragraph}{\tocparagraph {}{}{What Stage 7 produced.}}{90}{section*.145}%
-\contentsline {section}{\tocsection {}{14}{Stage 8. Assembly}}{90}{section.14}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{90}{section*.146}%
-\contentsline {paragraph}{\tocparagraph {}{}{From local to global indices.}}{90}{section*.147}%
-\contentsline {paragraph}{\tocparagraph {}{}{What $P_f^T\mathrm L^f P_f$ is, entry by entry.}}{91}{section*.148}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why the sum is the global matrix.}}{91}{section*.149}%
-\contentsline {paragraph}{\tocparagraph {}{}{In code.}}{91}{section*.150}%
-\contentsline {paragraph}{\tocparagraph {}{}{Accumulation.}}{93}{section*.152}%
-\contentsline {paragraph}{\tocparagraph {}{}{Structure.}}{94}{section*.153}%
-\contentsline {section}{\tocsection {}{15}{Stage 8, Continued: The Linear System and Its Solution}}{96}{section.15}%
-\contentsline {subsection}{\tocsubsection {}{15.1}{The system the code solves}}{96}{subsection.15.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{The unit square, continued.}}{97}{section*.154}%
-\contentsline {subsection}{\tocsubsection {}{15.2}{The Dirichlet condition}}{97}{subsection.15.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{The source.}}{97}{section*.155}%
-\contentsline {paragraph}{\tocparagraph {}{}{Row replacement.}}{98}{section*.156}%
-\contentsline {paragraph}{\tocparagraph {}{}{The unit square, finished.}}{99}{section*.158}%
-\contentsline {subsection}{\tocsubsection {}{15.3}{The calls in \texttt {main}}}{100}{subsection.15.3}%
-\contentsline {subsection}{\tocsubsection {}{15.4}{From the solution to vectors}}{101}{subsection.15.4}%
-\contentsline {subsection}{\tocsubsection {}{15.5}{What the program computes}}{101}{subsection.15.5}%
-\contentsline {paragraph}{\tocparagraph {}{}{What Stage 8 produced.}}{102}{section*.159}%
-\contentsline {section}{\tocsection {}{16}{Summary: From the Equations to the Code}}{103}{section.16}%
-\contentsline {paragraph}{\tocparagraph {}{}{The recipe once more.}}{104}{section*.163}%
-\contentsline {part}{\tocpart {Part}{II}{The Same Derivation in Geometric Algebra, and What Is Intrinsic}}{107}{part.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{The recipe.}}{108}{section*.164}%
-\contentsline {paragraph}{\tocparagraph {}{}{Curved surfaces.}}{108}{section*.165}%
-\contentsline {section}{\tocsection {}{17}{The Tools: the Geometric Algebra of Space}}{108}{section.17}%
-\contentsline {paragraph}{\tocparagraph {}{}{The product of two vectors.}}{108}{section*.166}%
-\contentsline {paragraph}{\tocparagraph {}{}{The pseudoscalar.}}{109}{section*.167}%
-\contentsline {paragraph}{\tocparagraph {}{}{A vector times a bivector.}}{109}{section*.168}%
-\contentsline {paragraph}{\tocparagraph {}{}{Squares and inverses of bivectors.}}{110}{section*.169}%
-\contentsline {paragraph}{\tocparagraph {}{}{The reverse.}}{110}{section*.170}%
-\contentsline {paragraph}{\tocparagraph {}{}{Rotors.}}{110}{section*.171}%
-\contentsline {paragraph}{\tocparagraph {}{}{The scalar part.}}{110}{section*.172}%
-\contentsline {section}{\tocsection {}{18}{Stage 1: The PDE (Strong Form) in Geometric Algebra}}{110}{section.18}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{110}{section*.173}%
-\contentsline {subsection}{\tocsubsection {}{18.1}{The tangent plane as a bivector}}{111}{subsection.18.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{The tangent bivector.}}{111}{section*.174}%
-\contentsline {paragraph}{\tocparagraph {}{}{The same plane, written with a frame.}}{111}{section*.175}%
-\contentsline {paragraph}{\tocparagraph {}{}{Its square.}}{111}{section*.176}%
-\contentsline {paragraph}{\tocparagraph {}{}{Tangency.}}{111}{section*.177}%
-\contentsline {paragraph}{\tocparagraph {}{}{The projection, step by step.}}{112}{section*.178}%
-\contentsline {paragraph}{\tocparagraph {}{}{A check in coordinates.}}{112}{section*.179}%
-\contentsline {subsection}{\tocsubsection {}{18.2}{The tangent plane is the complex plane}}{113}{subsection.18.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{Right multiplication is a quarter turn.}}{113}{section*.180}%
-\contentsline {paragraph}{\tocparagraph {}{}{Complex numbers of the plane.}}{113}{section*.181}%
-\contentsline {paragraph}{\tocparagraph {}{}{The exponential.}}{113}{section*.182}%
-\contentsline {paragraph}{\tocparagraph {}{}{Spinor coordinates.}}{114}{section*.183}%
-\contentsline {paragraph}{\tocparagraph {}{}{Changing the frame vector.}}{115}{section*.184}%
-\contentsline {paragraph}{\tocparagraph {}{}{The algebra in code.}}{115}{section*.186}%
-\contentsline {subsection}{\tocsubsection {}{18.3}{The vector derivative and the covariant derivative}}{116}{subsection.18.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{116}{section*.187}%
-\contentsline {paragraph}{\tocparagraph {}{}{The directional derivative.}}{117}{section*.188}%
-\contentsline {paragraph}{\tocparagraph {}{}{The vector derivative.}}{117}{section*.189}%
-\contentsline {paragraph}{\tocparagraph {}{}{The Gauss formula.}}{118}{section*.190}%
-\contentsline {paragraph}{\tocparagraph {}{}{The cylinder.}}{118}{section*.191}%
-\contentsline {paragraph}{\tocparagraph {}{}{Metric compatibility.}}{119}{section*.192}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why the covariant derivative is intrinsic.}}{119}{section*.193}%
-\contentsline {subsection}{\tocsubsection {}{18.4}{Spinor coordinates and the connection form}}{119}{subsection.18.4}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{119}{section*.194}%
-\contentsline {paragraph}{\tocparagraph {}{}{The frame field and its turning.}}{119}{section*.195}%
-\contentsline {paragraph}{\tocparagraph {}{}{The second frame vector.}}{120}{section*.196}%
-\contentsline {paragraph}{\tocparagraph {}{}{The covariant derivative of a field.}}{120}{section*.197}%
-\contentsline {paragraph}{\tocparagraph {}{}{Frame independence.}}{121}{section*.198}%
-\contentsline {paragraph}{\tocparagraph {}{}{Frames with holes.}}{123}{section*.199}%
-\contentsline {paragraph}{\tocparagraph {}{}{In the discrete setting.}}{123}{section*.200}%
-\contentsline {subsection}{\tocsubsection {}{18.5}{The vector heat equation and its backward Euler step}}{123}{subsection.18.5}%
-\contentsline {paragraph}{\tocparagraph {}{}{The connection Laplacian on spinors.}}{123}{section*.202}%
-\contentsline {paragraph}{\tocparagraph {}{}{What $D^*D$ does.}}{124}{section*.203}%
-\contentsline {paragraph}{\tocparagraph {}{}{Lengths, the energy and the heat equation.}}{125}{section*.204}%
-\contentsline {paragraph}{\tocparagraph {}{}{One backward Euler step.}}{125}{section*.205}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we have.}}{126}{section*.207}%
-\contentsline {section}{\tocsection {}{19}{Stage 2: The Function Spaces}}{126}{section.19}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{126}{section*.208}%
-\contentsline {paragraph}{\tocparagraph {}{}{The inner product of two spinors.}}{126}{section*.209}%
-\contentsline {paragraph}{\tocparagraph {}{}{Square-integrable fields.}}{127}{section*.210}%
-\contentsline {paragraph}{\tocparagraph {}{}{The Sobolev space $H^1$.}}{127}{section*.211}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why a Hilbert space.}}{128}{section*.212}%
-\contentsline {paragraph}{\tocparagraph {}{}{The strong form needs more.}}{128}{section*.213}%
-\contentsline {paragraph}{\tocparagraph {}{}{The bilinear form and the linear form.}}{128}{section*.214}%
-\contentsline {paragraph}{\tocparagraph {}{}{What the theorems give.}}{129}{section*.215}%
-\contentsline {paragraph}{\tocparagraph {}{}{A caveat about the source.}}{129}{section*.216}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we have.}}{129}{section*.217}%
-\contentsline {section}{\tocsection {}{20}{Stage 3: The Variational Form}}{130}{section.20}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{130}{section*.218}%
-\contentsline {paragraph}{\tocparagraph {}{}{The energy.}}{130}{section*.219}%
-\contentsline {paragraph}{\tocparagraph {}{}{Its derivative in a direction.}}{130}{section*.220}%
-\contentsline {paragraph}{\tocparagraph {}{}{Stationarity.}}{131}{section*.221}%
-\contentsline {paragraph}{\tocparagraph {}{}{Minimizing $J$ and the PDE.}}{131}{section*.222}%
-\contentsline {section}{\tocsection {}{21}{Stage 4: The Weak Form (Galerkin)}}{131}{section.21}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{131}{section*.223}%
-\contentsline {subsection}{\tocsubsection {}{21.1}{The divergence theorem of geometric calculus}}{132}{subsection.21.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{The fundamental theorem.}}{132}{section*.224}%
-\contentsline {paragraph}{\tocparagraph {}{}{A check in the plane.}}{132}{section*.225}%
-\contentsline {paragraph}{\tocparagraph {}{}{The divergence theorem on a surface.}}{133}{section*.226}%
-\contentsline {subsection}{\tocsubsection {}{21.2}{Green's identity for the covariant derivative of spinors}}{134}{subsection.21.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{The product rule for spinors.}}{134}{section*.227}%
-\contentsline {paragraph}{\tocparagraph {}{}{The field to which we apply the divergence theorem.}}{134}{section*.228}%
-\contentsline {paragraph}{\tocparagraph {}{}{Integrating.}}{135}{section*.229}%
-\contentsline {paragraph}{\tocparagraph {}{}{$D^*D$ is positive, and the heat flow decreases $E$.}}{136}{section*.231}%
-\contentsline {subsection}{\tocsubsection {}{21.3}{The weak form}}{136}{subsection.21.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 1: test the equation.}}{136}{section*.232}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 2: integrate by parts.}}{136}{section*.234}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 3: the boundary term.}}{137}{section*.235}%
-\contentsline {paragraph}{\tocparagraph {}{}{Back to the strong form.}}{137}{section*.236}%
-\contentsline {paragraph}{\tocparagraph {}{}{The source.}}{138}{section*.237}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we have.}}{138}{section*.238}%
-\contentsline {section}{\tocsection {}{22}{Stage 5: The Discretization: the Mesh and the Finite-Dimensional Space}}{138}{section.22}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{138}{section*.239}%
-\contentsline {subsection}{\tocsubsection {}{22.1}{Tangent bivectors of the faces and the vertices}}{138}{subsection.22.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{A face.}}{138}{section*.241}%
-\contentsline {paragraph}{\tocparagraph {}{}{A vertex.}}{139}{section*.243}%
-\contentsline {subsection}{\tocsubsection {}{22.2}{The rotor between two planes}}{140}{subsection.22.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want, and why this rotor.}}{140}{section*.246}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 1: the sandwich by one unit vector is a reflection.}}{140}{section*.248}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 2: a product of two unit vectors is a rotor.}}{141}{section*.249}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 3: the right two vectors, and $m\,a\,m = c$.}}{141}{section*.250}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 4: its formula.}}{142}{section*.251}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 5: checks, factor by factor.}}{142}{section*.252}%
-\contentsline {paragraph}{\tocparagraph {}{}{From a vertex to a face.}}{143}{section*.253}%
-\contentsline {subsection}{\tocsubsection {}{22.3}{Why the smallest rotor: rolling without twisting}}{143}{subsection.22.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{143}{section*.254}%
-\contentsline {paragraph}{\tocparagraph {}{}{The rotor of one small step.}}{144}{section*.255}%
-\contentsline {paragraph}{\tocparagraph {}{}{The rotor equation.}}{144}{section*.256}%
-\contentsline {paragraph}{\tocparagraph {}{}{How a rotated vector changes.}}{144}{section*.257}%
-\contentsline {paragraph}{\tocparagraph {}{}{The rotor follows the normal.}}{145}{section*.258}%
-\contentsline {paragraph}{\tocparagraph {}{}{The carried vector is parallel.}}{146}{section*.259}%
-\contentsline {subsection}{\tocsubsection {}{22.4}{The connection angle}}{146}{subsection.22.4}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{146}{section*.262}%
-\contentsline {paragraph}{\tocparagraph {}{}{The product of two unit vectors of a plane.}}{146}{section*.263}%
-\contentsline {paragraph}{\tocparagraph {}{}{Transport is multiplication.}}{147}{section*.264}%
-\contentsline {paragraph}{\tocparagraph {}{}{The matrix of the multiplication.}}{148}{section*.265}%
-\contentsline {paragraph}{\tocparagraph {}{}{Transport between two vertices.}}{148}{section*.266}%
-\contentsline {paragraph}{\tocparagraph {}{}{In the code.}}{149}{section*.267}%
-\contentsline {subsection}{\tocsubsection {}{22.5}{Intrinsic and extrinsic geometry of the discrete transport}}{152}{subsection.22.5}%
-\contentsline {paragraph}{\tocparagraph {}{}{What an inhabitant of the surface can measure.}}{152}{section*.268}%
-\contentsline {paragraph}{\tocparagraph {}{}{Across an edge, the transport is intrinsic.}}{152}{section*.269}%
-\contentsline {paragraph}{\tocparagraph {}{}{Through a vertex, it is not.}}{152}{section*.270}%
-\contentsline {paragraph}{\tocparagraph {}{}{Holonomy.}}{153}{section*.271}%
-\contentsline {paragraph}{\tocparagraph {}{}{Rolling sees only the normals.}}{153}{section*.272}%
-\contentsline {paragraph}{\tocparagraph {}{}{Curvature.}}{153}{section*.273}%
-\contentsline {paragraph}{\tocparagraph {}{}{On a mesh.}}{153}{section*.274}%
-\contentsline {subsection}{\tocsubsection {}{22.6}{Spinor hat functions}}{154}{subsection.22.6}%
-\contentsline {paragraph}{\tocparagraph {}{}{The scalar hats.}}{154}{section*.275}%
-\contentsline {paragraph}{\tocparagraph {}{}{The basis.}}{154}{section*.276}%
-\contentsline {paragraph}{\tocparagraph {}{}{The trial field.}}{154}{section*.278}%
-\contentsline {paragraph}{\tocparagraph {}{}{Is the space conforming?}}{155}{section*.279}%
-\contentsline {paragraph}{\tocparagraph {}{}{The covariant derivative of the trial field.}}{155}{section*.280}%
-\contentsline {section}{\tocsection {}{23}{Stage 6: The Discrete Solution and the Test Functions}}{156}{section.23}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{156}{section*.282}%
-\contentsline {paragraph}{\tocparagraph {}{}{The discrete solution and the tests.}}{156}{section*.283}%
-\contentsline {paragraph}{\tocparagraph {}{}{The fields on one face.}}{156}{section*.284}%
-\contentsline {paragraph}{\tocparagraph {}{}{The reverses of the test terms.}}{157}{section*.288}%
-\contentsline {paragraph}{\tocparagraph {}{}{Two abbreviations.}}{157}{section*.289}%
-\contentsline {paragraph}{\tocparagraph {}{}{The mass integrand.}}{157}{section*.290}%
-\contentsline {paragraph}{\tocparagraph {}{}{The stiffness integrand.}}{158}{section*.291}%
-\contentsline {paragraph}{\tocparagraph {}{}{The right side.}}{158}{section*.292}%
-\contentsline {paragraph}{\tocparagraph {}{}{Collecting.}}{158}{section*.293}%
-\contentsline {paragraph}{\tocparagraph {}{}{Two real tests make one complex equation.}}{159}{section*.294}%
-\contentsline {paragraph}{\tocparagraph {}{}{Galerkin orthogonality and the best approximation.}}{159}{section*.295}%
-\contentsline {section}{\tocsection {}{24}{Stage 7: The Element Integrals}}{160}{section.24}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{160}{section*.297}%
-\contentsline {subsection}{\tocsubsection {}{24.1}{The reference triangle, the chain rule and the reciprocal frame}}{160}{subsection.24.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{The map and the chain rule.}}{160}{section*.298}%
-\contentsline {paragraph}{\tocparagraph {}{}{The reciprocal frame.}}{161}{section*.300}%
-\contentsline {paragraph}{\tocparagraph {}{}{The reciprocal frame in geometric algebra.}}{161}{section*.301}%
-\contentsline {paragraph}{\tocparagraph {}{}{One vertex at a time.}}{163}{section*.302}%
-\contentsline {paragraph}{\tocparagraph {}{}{The cotangent formula.}}{164}{section*.303}%
-\contentsline {paragraph}{\tocparagraph {}{}{In the code.}}{165}{section*.304}%
-\contentsline {subsection}{\tocsubsection {}{24.2}{The element matrices}}{167}{subsection.24.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{The area element.}}{167}{section*.305}%
-\contentsline {paragraph}{\tocparagraph {}{}{The stiffness integrals.}}{167}{section*.306}%
-\contentsline {paragraph}{\tocparagraph {}{}{The mass integrals.}}{167}{section*.307}%
-\contentsline {paragraph}{\tocparagraph {}{}{The element matrices.}}{168}{section*.308}%
-\contentsline {section}{\tocsection {}{25}{Stage 8: Assembly and the Hermitian System}}{168}{section.25}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{168}{section*.310}%
-\contentsline {subsection}{\tocsubsection {}{25.1}{Assembly and the system}}{169}{subsection.25.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{Assembly.}}{169}{section*.311}%
-\contentsline {paragraph}{\tocparagraph {}{}{The matrix is Hermitian.}}{169}{section*.313}%
-\contentsline {paragraph}{\tocparagraph {}{}{The matrix is positive semidefinite.}}{169}{section*.314}%
-\contentsline {paragraph}{\tocparagraph {}{}{The system.}}{170}{section*.315}%
-\contentsline {subsection}{\tocsubsection {}{25.2}{The program}}{170}{subsection.25.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{The complex system.}}{170}{section*.316}%
-\contentsline {paragraph}{\tocparagraph {}{}{The real system.}}{172}{section*.317}%
-\contentsline {subsection}{\tocsubsection {}{25.3}{The same system as in Part\nonbreakingspace \ref {part:matrix}}}{173}{subsection.25.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{A complex number is a $2\times 2$ block.}}{173}{section*.318}%
-\contentsline {paragraph}{\tocparagraph {}{}{The complex system written in real numbers.}}{173}{section*.319}%
-\contentsline {paragraph}{\tocparagraph {}{}{The blocks, entry by entry.}}{173}{section*.320}%
-\contentsline {paragraph}{\tocparagraph {}{}{The comparison.}}{174}{section*.323}%
-\contentsline {subsection}{\tocsubsection {}{25.4}{From the spinors back to vectors}}{175}{subsection.25.4}%
-\contentsline {section}{\tocsection {}{26}{Dictionary}}{175}{section.26}%
-\contentsline {part}{\tocpart {Part}{III}{The Intrinsic Method: Everything from Edge Lengths}}{177}{part.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{The same machine, in the same language.}}{178}{section*.325}%
-\contentsline {paragraph}{\tocparagraph {}{}{Rotations of the plane, used everywhere.}}{179}{section*.326}%
-\contentsline {paragraph}{\tocparagraph {}{}{The plan.}}{180}{section*.327}%
-\contentsline {section}{\tocsection {}{27}{What It Means to Be Intrinsic}}{180}{section.27}%
-\contentsline {subsection}{\tocsubsection {}{27.1}{A folded sheet of paper}}{180}{subsection.27.1}%
-\contentsline {subsection}{\tocsubsection {}{27.2}{Intrinsic quantities of a mesh}}{181}{subsection.27.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{In the code.}}{182}{section*.329}%
-\contentsline {section}{\tocsection {}{28}{Stages 1 to 4 in Flat Charts}}{183}{section.28}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{183}{section*.330}%
-\contentsline {subsection}{\tocsubsection {}{28.1}{The idea: compute in flat planes, keep the geometry in the metric and the rotations}}{183}{subsection.28.1}%
-\contentsline {subsection}{\tocsubsection {}{28.2}{The Jacobian of a chart and the metric}}{184}{subsection.28.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{The Jacobian.}}{184}{section*.331}%
-\contentsline {paragraph}{\tocparagraph {}{}{The metric.}}{184}{section*.332}%
-\contentsline {paragraph}{\tocparagraph {}{}{Only the metric is intrinsic.}}{185}{section*.333}%
-\contentsline {paragraph}{\tocparagraph {}{}{What the finite element method needs from the metric.}}{185}{section*.334}%
-\contentsline {subsection}{\tocsubsection {}{28.3}{Frames, coordinates and the connection form}}{187}{subsection.28.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{Coordinates in a chart.}}{187}{section*.335}%
-\contentsline {paragraph}{\tocparagraph {}{}{The connection form.}}{187}{section*.336}%
-\contentsline {paragraph}{\tocparagraph {}{}{The covariant derivative.}}{187}{section*.337}%
-\contentsline {paragraph}{\tocparagraph {}{}{What the two terms mean.}}{189}{section*.338}%
-\contentsline {paragraph}{\tocparagraph {}{}{The connection form comes from the metric.}}{190}{section*.339}%
-\contentsline {paragraph}{\tocparagraph {}{}{Parallel transport in a chart.}}{190}{section*.340}%
-\contentsline {paragraph}{\tocparagraph {}{}{The integral as a sum of small turns.}}{193}{section*.341}%
-\contentsline {paragraph}{\tocparagraph {}{}{The integral does not depend on the speed of the walk.}}{193}{section*.342}%
-\contentsline {paragraph}{\tocparagraph {}{}{Example: the polar chart of the plane.}}{193}{section*.343}%
-\contentsline {subsection}{\tocsubsection {}{28.4}{Changes of frame and the invariance of the energy}}{194}{subsection.28.4}%
-\contentsline {paragraph}{\tocparagraph {}{}{Turning the frame.}}{194}{section*.344}%
-\contentsline {paragraph}{\tocparagraph {}{}{Invariance of the energy.}}{195}{section*.345}%
-\contentsline {paragraph}{\tocparagraph {}{}{Changing the coordinates of the chart.}}{196}{section*.346}%
-\contentsline {paragraph}{\tocparagraph {}{}{From one chart to another.}}{196}{section*.347}%
-\contentsline {subsection}{\tocsubsection {}{28.5}{Curvature: the curl of the connection form}}{196}{subsection.28.5}%
-\contentsline {paragraph}{\tocparagraph {}{}{When can a chart be flat?}}{196}{section*.348}%
-\contentsline {paragraph}{\tocparagraph {}{}{What the curl measures.}}{197}{section*.349}%
-\contentsline {paragraph}{\tocparagraph {}{}{The curl is the curvature.}}{198}{section*.350}%
-\contentsline {paragraph}{\tocparagraph {}{}{Holonomy.}}{199}{section*.351}%
-\contentsline {paragraph}{\tocparagraph {}{}{What this means for a mesh.}}{200}{section*.352}%
-\contentsline {subsection}{\tocsubsection {}{28.6}{Stage 1: the PDE (strong form)}}{200}{subsection.28.6}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{200}{section*.353}%
-\contentsline {subsection}{\tocsubsection {}{28.7}{Stage 2: the function spaces}}{201}{subsection.28.7}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{201}{section*.354}%
-\contentsline {paragraph}{\tocparagraph {}{}{Square integrable fields.}}{201}{section*.355}%
-\contentsline {paragraph}{\tocparagraph {}{}{Fields with square integrable covariant derivatives.}}{201}{section*.356}%
-\contentsline {paragraph}{\tocparagraph {}{}{The forms of the problem.}}{202}{section*.357}%
-\contentsline {paragraph}{\tocparagraph {}{}{What the theorems say, and why they apply.}}{203}{section*.358}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why the weak form needs less.}}{203}{section*.359}%
-\contentsline {paragraph}{\tocparagraph {}{}{Conforming spaces.}}{203}{section*.360}%
-\contentsline {paragraph}{\tocparagraph {}{}{The assumptions, plainly.}}{204}{section*.361}%
-\contentsline {subsection}{\tocsubsection {}{28.8}{Stage 3: the variational form}}{204}{subsection.28.8}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{204}{section*.362}%
-\contentsline {paragraph}{\tocparagraph {}{}{The first variation, term by term.}}{205}{section*.364}%
-\contentsline {paragraph}{\tocparagraph {}{}{Minimizing is solving.}}{205}{section*.365}%
-\contentsline {subsection}{\tocsubsection {}{28.9}{Stage 4: the weak form (Galerkin)}}{206}{subsection.28.9}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{206}{section*.366}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we got, and what Stage 5 must supply.}}{209}{section*.368}%
-\contentsline {section}{\tocsection {}{29}{Stage 5, the Faces: Flat Charts Known Only by Their Edge Lengths}}{210}{section.29}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{210}{section*.369}%
-\contentsline {subsection}{\tocsubsection {}{29.1}{The metric of a face is its Gram matrix}}{210}{subsection.29.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{Lengths and angles.}}{210}{section*.370}%
-\contentsline {paragraph}{\tocparagraph {}{}{Entry by entry.}}{211}{section*.371}%
-\contentsline {paragraph}{\tocparagraph {}{}{Rigid motions do not change it.}}{211}{section*.372}%
-\contentsline {paragraph}{\tocparagraph {}{}{The metric from the three lengths.}}{211}{section*.373}%
-\contentsline {subsection}{\tocsubsection {}{29.2}{The area depends only on the Gram matrix}}{212}{subsection.29.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{The area.}}{212}{section*.374}%
-\contentsline {subsection}{\tocsubsection {}{29.3}{A map from the reference triangle into a plane}}{212}{subsection.29.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{212}{section*.375}%
-\contentsline {paragraph}{\tocparagraph {}{}{The condition on $M$.}}{213}{section*.376}%
-\contentsline {paragraph}{\tocparagraph {}{}{The names in differential geometry.}}{213}{section*.377}%
-\contentsline {paragraph}{\tocparagraph {}{}{A square root of the metric.}}{214}{section*.378}%
-\contentsline {paragraph}{\tocparagraph {}{}{Many square roots, one for each frame.}}{215}{section*.379}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why the Cholesky factor.}}{215}{section*.380}%
-\contentsline {paragraph}{\tocparagraph {}{}{The Cholesky algorithm, entry by entry.}}{216}{section*.381}%
-\contentsline {paragraph}{\tocparagraph {}{}{The square root is real.}}{217}{section*.382}%
-\contentsline {paragraph}{\tocparagraph {}{}{The meaning of the entries.}}{217}{section*.383}%
-\contentsline {paragraph}{\tocparagraph {}{}{The face in the plane.}}{218}{section*.384}%
-\contentsline {subsection}{\tocsubsection {}{29.4}{Everything a face needs, from $M$}}{218}{subsection.29.4}%
-\contentsline {paragraph}{\tocparagraph {}{}{The area.}}{218}{section*.386}%
-\contentsline {paragraph}{\tocparagraph {}{}{A check: Heron's formula.}}{219}{section*.387}%
-\contentsline {paragraph}{\tocparagraph {}{}{The gradients.}}{220}{section*.388}%
-\contentsline {paragraph}{\tocparagraph {}{}{The face frame and the directions of the edges.}}{222}{section*.389}%
-\contentsline {paragraph}{\tocparagraph {}{}{The corner angles.}}{222}{section*.391}%
-\contentsline {paragraph}{\tocparagraph {}{}{The connection form of a face vanishes.}}{224}{section*.392}%
-\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{224}{section*.393}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we got.}}{227}{section*.394}%
-\contentsline {section}{\tocsection {}{30}{Stage 5, the Vertices: the Stretched Cone as a Flat Chart}}{227}{section.30}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{227}{section*.395}%
-\contentsline {subsection}{\tocsubsection {}{30.1}{The cone around a vertex}}{228}{subsection.30.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{The angle defect is a curvature.}}{228}{section*.397}%
-\contentsline {paragraph}{\tocparagraph {}{}{The defects add up to $2\pi \chi $.}}{229}{section*.398}%
-\contentsline {subsection}{\tocsubsection {}{30.2}{Why a vertex has no tangent plane}}{230}{subsection.30.2}%
-\contentsline {subsection}{\tocsubsection {}{30.3}{Directions at a vertex as angles}}{231}{subsection.30.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{Half edges.}}{232}{section*.399}%
-\contentsline {paragraph}{\tocparagraph {}{}{Turning around a vertex.}}{232}{section*.400}%
-\contentsline {paragraph}{\tocparagraph {}{}{Which corner lies between two steps.}}{232}{section*.402}%
-\contentsline {paragraph}{\tocparagraph {}{}{Boundary vertices.}}{233}{section*.403}%
-\contentsline {paragraph}{\tocparagraph {}{}{The fan of a vertex in the code.}}{233}{section*.404}%
-\contentsline {subsection}{\tocsubsection {}{30.4}{The stretched cone}}{233}{subsection.30.4}%
-\contentsline {paragraph}{\tocparagraph {}{}{The vertex chart.}}{234}{section*.405}%
-\contentsline {paragraph}{\tocparagraph {}{}{Where the defect went.}}{234}{section*.406}%
-\contentsline {paragraph}{\tocparagraph {}{}{Boundary vertices.}}{234}{section*.407}%
-\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{234}{section*.408}%
-\contentsline {subsection}{\tocsubsection {}{30.5}{What the vertex normal does instead}}{235}{subsection.30.5}%
-\contentsline {paragraph}{\tocparagraph {}{}{How to read the tables of the two examples.}}{235}{section*.409}%
-\contentsline {section}{\tocsection {}{31}{Stage 5, the Corner Rotations: from a Vertex Chart into a Face Chart}}{238}{section.31}%
-\contentsline {subsection}{\tocsubsection {}{31.1}{What the finite element method needs}}{238}{subsection.31.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{One arrow, two frames.}}{239}{section*.411}%
-\contentsline {subsection}{\tocsubsection {}{31.2}{The exact correspondence is not a rotation}}{240}{subsection.31.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{Two pictures of one corner.}}{240}{section*.414}%
-\contentsline {paragraph}{\tocparagraph {}{}{Test directions inside the corner.}}{240}{section*.415}%
-\contentsline {paragraph}{\tocparagraph {}{}{The picture: the stretching opens the corner like a fan.}}{242}{section*.416}%
-\contentsline {paragraph}{\tocparagraph {}{}{The same in a formula.}}{242}{section*.418}%
-\contentsline {subsection}{\tocsubsection {}{31.3}{The best rotation: match the bisectors}}{243}{subsection.31.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{We must choose one rotation.}}{243}{section*.419}%
-\contentsline {paragraph}{\tocparagraph {}{}{Three natural candidates.}}{243}{section*.420}%
-\contentsline {paragraph}{\tocparagraph {}{}{Best on average: adding up the errors.}}{243}{section*.422}%
-\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{246}{section*.425}%
-\contentsline {subsection}{\tocsubsection {}{31.4}{Going around the vertex}}{248}{subsection.31.4}%
-\contentsline {paragraph}{\tocparagraph {}{}{Operation 1: moving an arrow, by parallel transport.}}{249}{section*.426}%
-\contentsline {paragraph}{\tocparagraph {}{}{Operation 2: one vertex arrow, written in every face frame.}}{249}{section*.427}%
-\contentsline {paragraph}{\tocparagraph {}{}{The comparison.}}{249}{section*.428}%
-\contentsline {paragraph}{\tocparagraph {}{}{The data.}}{249}{section*.430}%
-\contentsline {paragraph}{\tocparagraph {}{}{The two routes.}}{249}{section*.431}%
-\contentsline {paragraph}{\tocparagraph {}{}{The extra rotation.}}{250}{section*.432}%
-\contentsline {paragraph}{\tocparagraph {}{}{Once around.}}{251}{section*.433}%
-\contentsline {paragraph}{\tocparagraph {}{}{Where the curvature sits.}}{252}{section*.434}%
-\contentsline {paragraph}{\tocparagraph {}{}{Changes of frame on the mesh.}}{252}{section*.435}%
-\contentsline {subsection}{\tocsubsection {}{31.5}{Stage 5 completed: the finite element space}}{253}{subsection.31.5}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{253}{section*.436}%
-\contentsline {paragraph}{\tocparagraph {}{}{The basis functions.}}{253}{section*.437}%
-\contentsline {paragraph}{\tocparagraph {}{}{Their derivatives.}}{253}{section*.439}%
-\contentsline {paragraph}{\tocparagraph {}{}{Conformity.}}{254}{section*.440}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we got.}}{255}{section*.441}%
-\contentsline {section}{\tocsection {}{32}{Stages 6 to 8: the Discrete Solution, the Element Integrals and the Assembly}}{255}{section.32}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why nothing else changes.}}{255}{section*.442}%
-\contentsline {subsection}{\tocsubsection {}{32.1}{Stage 6: the discrete solution and the test functions}}{255}{subsection.32.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{255}{section*.443}%
-\contentsline {paragraph}{\tocparagraph {}{}{The discrete solution.}}{256}{section*.444}%
-\contentsline {paragraph}{\tocparagraph {}{}{The test functions.}}{256}{section*.445}%
-\contentsline {paragraph}{\tocparagraph {}{}{Substitution.}}{257}{section*.446}%
-\contentsline {paragraph}{\tocparagraph {}{}{Symmetric and positive definite.}}{258}{section*.447}%
-\contentsline {paragraph}{\tocparagraph {}{}{The choice of frames does not matter.}}{258}{section*.448}%
-\contentsline {subsection}{\tocsubsection {}{32.2}{Stage 7: the element integrals}}{258}{subsection.32.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{258}{section*.449}%
-\contentsline {paragraph}{\tocparagraph {}{}{The stiffness.}}{259}{section*.450}%
-\contentsline {paragraph}{\tocparagraph {}{}{The mass.}}{260}{section*.451}%
-\contentsline {paragraph}{\tocparagraph {}{}{The element matrices.}}{260}{section*.452}%
-\contentsline {paragraph}{\tocparagraph {}{}{The element written out.}}{260}{section*.453}%
-\contentsline {paragraph}{\tocparagraph {}{}{The frame of the face cancels.}}{261}{section*.454}%
-\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{261}{section*.455}%
-\contentsline {subsection}{\tocsubsection {}{32.3}{Stage 8: assembly and the linear system}}{262}{subsection.32.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{262}{section*.456}%
-\contentsline {paragraph}{\tocparagraph {}{}{The assembly.}}{262}{section*.457}%
-\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{262}{section*.458}%
-\contentsline {paragraph}{\tocparagraph {}{}{The same reference direction as Part\nonbreakingspace \ref {part:matrix}.}}{263}{section*.459}%
-\contentsline {paragraph}{\tocparagraph {}{}{Drawing the result.}}{263}{section*.460}%
-\contentsline {section}{\tocsection {}{33}{Experiments}}{264}{section.33}%
-\contentsline {subsection}{\tocsubsection {}{33.1}{Where the experiments compare: inside the faces}}{264}{subsection.33.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{The exact vectors.}}{265}{section*.461}%
-\contentsline {paragraph}{\tocparagraph {}{}{The source vector.}}{266}{section*.462}%
-\contentsline {subsection}{\tocsubsection {}{33.2}{Folded sheets: exact bendings}}{266}{subsection.33.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why the Miura-ori is intrinsically flat.}}{266}{section*.463}%
-\contentsline {paragraph}{\tocparagraph {}{}{How to read the table.}}{267}{section*.464}%
-\contentsline {subsection}{\tocsubsection {}{33.3}{The sphere: convergence}}{268}{subsection.33.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{How to read the table.}}{268}{section*.465}%
-\contentsline {subsection}{\tocsubsection {}{33.4}{The cactus: how large is the choice?}}{269}{subsection.33.4}%
-\contentsline {paragraph}{\tocparagraph {}{}{The numbers.}}{269}{section*.466}%
-\contentsline {section}{\tocsection {}{34}{Part III with Complex Numbers}}{270}{section.34}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{270}{section*.468}%
-\contentsline {subsection}{\tocsubsection {}{34.1}{The dictionary}}{271}{subsection.34.1}%
-\contentsline {paragraph}{\tocparagraph {}{}{A column is a complex number.}}{271}{section*.469}%
-\contentsline {paragraph}{\tocparagraph {}{}{The quarter turn is the multiplication by $\mathrm i$.}}{271}{section*.470}%
-\contentsline {paragraph}{\tocparagraph {}{}{A rotation is the multiplication by a unit complex number.}}{271}{section*.471}%
-\contentsline {paragraph}{\tocparagraph {}{}{The transpose is the conjugate.}}{271}{section*.472}%
-\contentsline {paragraph}{\tocparagraph {}{}{The inner product is a real part.}}{271}{section*.473}%
-\contentsline {paragraph}{\tocparagraph {}{}{The continuous problem.}}{271}{section*.474}%
-\contentsline {subsection}{\tocsubsection {}{34.2}{The discrete system}}{272}{subsection.34.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{The element.}}{272}{section*.475}%
-\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{272}{section*.476}%
-\contentsline {paragraph}{\tocparagraph {}{}{A check.}}{273}{section*.477}%
-\contentsline {section}{\tocsection {}{35}{Summary: Two Ways to Give a Vertex a Plane}}{273}{section.35}%
-\contentsline {paragraph}{\tocparagraph {}{}{The recipe, in the intrinsic way.}}{274}{section*.479}%
+\contentsline {paragraph}{\tocparagraph {}{}{A number, a vector, a matrix.}}{19}{section*.18}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{The covariant derivative}}{19}{subsection.4.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{Connection and covariant derivative: two different objects.}}{20}{section*.21}%
+\contentsline {paragraph}{\tocparagraph {}{}{It is compatible with the metric.}}{21}{section*.22}%
+\contentsline {paragraph}{\tocparagraph {}{}{It is linear in $X$.}}{22}{section*.23}%
+\contentsline {paragraph}{\tocparagraph {}{}{In a frame.}}{22}{section*.24}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why $T^T D_X T$ and not $T T^T D_X T$.}}{23}{section*.25}%
+\contentsline {paragraph}{\tocparagraph {}{}{The entries of $\omega $.}}{24}{section*.26}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{Parallel transport}}{25}{subsection.4.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{Transport is a rotation.}}{27}{section*.28}%
+\contentsline {paragraph}{\tocparagraph {}{}{The covariant derivative compares transported vectors.}}{27}{section*.29}%
+\contentsline {subsection}{\tocsubsection {}{4.4}{The discrete connection (an ingredient of Stage 5)}}{28}{subsection.4.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{The discrete transport.}}{28}{section*.30}%
+\contentsline {paragraph}{\tocparagraph {}{}{The smallest rotation as a matrix.}}{28}{section*.32}%
+\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{30}{section*.33}%
+\contentsline {paragraph}{\tocparagraph {}{}{The discrete connection.}}{31}{section*.34}%
+\contentsline {paragraph}{\tocparagraph {}{}{$R_i^f$ is a rotation of the plane.}}{31}{section*.36}%
+\contentsline {paragraph}{\tocparagraph {}{}{Transport between two vertices.}}{33}{section*.37}%
+\contentsline {section}{\tocsection {}{5}{Stage 1. The PDE: the Connection Laplacian and the Vector Heat Equation}}{35}{section.5}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{35}{section*.39}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{The Dirichlet energy}}{35}{subsection.5.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{Integrals over a surface.}}{35}{section*.40}%
+\contentsline {paragraph}{\tocparagraph {}{}{The two expressions of $|\nabla U|^2$.}}{36}{section*.41}%
+\contentsline {paragraph}{\tocparagraph {}{}{The derivative of the energy.}}{36}{section*.42}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{The divergence theorem}}{37}{subsection.5.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{In one variable.}}{37}{section*.43}%
+\contentsline {paragraph}{\tocparagraph {}{}{Flux.}}{38}{section*.44}%
+\contentsline {paragraph}{\tocparagraph {}{}{Divergence.}}{38}{section*.45}%
+\contentsline {paragraph}{\tocparagraph {}{}{A check.}}{39}{section*.46}%
+\contentsline {paragraph}{\tocparagraph {}{}{On a surface.}}{39}{section*.47}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{Green's identity and the connection Laplacian}}{39}{subsection.5.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{39}{section*.48}%
+\contentsline {paragraph}{\tocparagraph {}{}{The idea.}}{39}{section*.49}%
+\contentsline {paragraph}{\tocparagraph {}{}{What it gives.}}{41}{section*.51}%
+\contentsline {paragraph}{\tocparagraph {}{}{What the Laplacian measures.}}{42}{section*.52}%
+\contentsline {subsection}{\tocsubsection {}{5.4}{The vector heat equation}}{42}{subsection.5.4}%
+\contentsline {subsection}{\tocsubsection {}{5.5}{Backward Euler}}{43}{subsection.5.5}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why backward.}}{43}{section*.54}%
+\contentsline {paragraph}{\tocparagraph {}{}{The boundary condition used by the code.}}{44}{section*.55}%
+\contentsline {paragraph}{\tocparagraph {}{}{What Stage 1 produced.}}{45}{section*.56}%
+\contentsline {section}{\tocsection {}{6}{Stage 2. The Function Spaces}}{45}{section.6}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{45}{section*.57}%
+\contentsline {paragraph}{\tocparagraph {}{}{Assumptions.}}{46}{section*.58}%
+\contentsline {paragraph}{\tocparagraph {}{}{Fields as vectors with infinitely many entries.}}{46}{section*.59}%
+\contentsline {paragraph}{\tocparagraph {}{}{Adding the derivative: the space $H^1$.}}{46}{section*.60}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why the strong form asks for more.}}{47}{section*.61}%
+\contentsline {paragraph}{\tocparagraph {}{}{Complete spaces: why $H^1$ and not the smooth fields.}}{47}{section*.62}%
+\contentsline {paragraph}{\tocparagraph {}{}{The problem in two abbreviations.}}{47}{section*.63}%
+\contentsline {paragraph}{\tocparagraph {}{}{Symmetric.}}{48}{section*.64}%
+\contentsline {paragraph}{\tocparagraph {}{}{Bounded.}}{48}{section*.65}%
+\contentsline {paragraph}{\tocparagraph {}{}{Coercive.}}{49}{section*.66}%
+\contentsline {paragraph}{\tocparagraph {}{}{The linear form is bounded.}}{49}{section*.67}%
+\contentsline {paragraph}{\tocparagraph {}{}{Exactly one solution: the theorems of Lax--Milgram and Riesz.}}{49}{section*.68}%
+\contentsline {paragraph}{\tocparagraph {}{}{Stability in the energy norm.}}{50}{section*.69}%
+\contentsline {paragraph}{\tocparagraph {}{}{The best approximation: Galerkin and C\'ea.}}{50}{section*.70}%
+\contentsline {paragraph}{\tocparagraph {}{}{Conformity.}}{51}{section*.71}%
+\contentsline {paragraph}{\tocparagraph {}{}{The source condition, honestly.}}{52}{section*.72}%
+\contentsline {paragraph}{\tocparagraph {}{}{What Stage 2 produced.}}{52}{section*.73}%
+\contentsline {section}{\tocsection {}{7}{Stage 3. The Variational Form}}{52}{section.7}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{52}{section*.74}%
+\contentsline {paragraph}{\tocparagraph {}{}{The energy.}}{53}{section*.75}%
+\contentsline {paragraph}{\tocparagraph {}{}{The condition for a minimum.}}{53}{section*.76}%
+\contentsline {paragraph}{\tocparagraph {}{}{The condition is also sufficient.}}{54}{section*.77}%
+\contentsline {paragraph}{\tocparagraph {}{}{What the energy says.}}{54}{section*.78}%
+\contentsline {paragraph}{\tocparagraph {}{}{Back to the strong form.}}{54}{section*.79}%
+\contentsline {paragraph}{\tocparagraph {}{}{What Stage 3 produced.}}{55}{section*.81}%
+\contentsline {section}{\tocsection {}{8}{Stage 4. The Weak Form (Galerkin)}}{55}{section.8}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{55}{section*.82}%
+\contentsline {paragraph}{\tocparagraph {}{}{The obstacle.}}{56}{section*.83}%
+\contentsline {paragraph}{\tocparagraph {}{}{Test fields.}}{56}{section*.84}%
+\contentsline {paragraph}{\tocparagraph {}{}{Integration by parts.}}{56}{section*.85}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why the boundary term vanishes.}}{57}{section*.88}%
+\contentsline {paragraph}{\tocparagraph {}{}{Which test fields.}}{57}{section*.89}%
+\contentsline {paragraph}{\tocparagraph {}{}{The same steps in one variable.}}{57}{section*.90}%
+\contentsline {paragraph}{\tocparagraph {}{}{What has been gained.}}{58}{section*.91}%
+\contentsline {paragraph}{\tocparagraph {}{}{The weak form and the energy.}}{58}{section*.92}%
+\contentsline {paragraph}{\tocparagraph {}{}{What Stage 4 produced.}}{58}{section*.93}%
+\contentsline {section}{\tocsection {}{9}{Stage 5. The Discretization: the Mesh and Piecewise Linear Tangent Fields}}{58}{section.9}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{58}{section*.96}%
+\contentsline {subsection}{\tocsubsection {}{9.1}{The mesh and what it provides}}{59}{subsection.9.1}%
+\contentsline {subsection}{\tocsubsection {}{9.2}{The scalar hat functions}}{60}{subsection.9.2}%
+\contentsline {subsection}{\tocsubsection {}{9.3}{Why the vector case needs a connection}}{60}{subsection.9.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{The basis.}}{62}{section*.99}%
+\contentsline {subsection}{\tocsubsection {}{9.4}{How the differential geometry fits into the finite element machinery}}{63}{subsection.9.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{What is extrinsic in this part.}}{64}{section*.100}%
+\contentsline {subsection}{\tocsubsection {}{9.5}{Is the space conforming?}}{64}{subsection.9.5}%
+\contentsline {subsection}{\tocsubsection {}{9.6}{The covariant derivative of a basis function}}{65}{subsection.9.6}%
+\contentsline {paragraph}{\tocparagraph {}{}{Where the connection went.}}{67}{section*.102}%
+\contentsline {paragraph}{\tocparagraph {}{}{What Stage 5 produced.}}{67}{section*.103}%
+\contentsline {section}{\tocsection {}{10}{Stage 6. The Discrete Solution and the Test Functions}}{67}{section.10}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{67}{section*.104}%
+\contentsline {paragraph}{\tocparagraph {}{}{The discrete solution.}}{67}{section*.107}%
+\contentsline {paragraph}{\tocparagraph {}{}{The test functions.}}{68}{section*.109}%
+\contentsline {paragraph}{\tocparagraph {}{}{Substituting.}}{69}{section*.110}%
+\contentsline {paragraph}{\tocparagraph {}{}{The right side with the interpolated data.}}{70}{section*.112}%
+\contentsline {paragraph}{\tocparagraph {}{}{The matrix form.}}{71}{section*.113}%
+\contentsline {paragraph}{\tocparagraph {}{}{The Galerkin equations as a minimization.}}{72}{section*.114}%
+\contentsline {paragraph}{\tocparagraph {}{}{Sparsity.}}{73}{section*.116}%
+\contentsline {paragraph}{\tocparagraph {}{}{What Stage 6 produced.}}{73}{section*.117}%
+\contentsline {section}{\tocsection {}{11}{Stage 7. The Element Integrals}}{73}{section.11}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{73}{section*.118}%
+\contentsline {paragraph}{\tocparagraph {}{}{The stiffness block of a face.}}{73}{section*.120}%
+\contentsline {paragraph}{\tocparagraph {}{}{The inner product of two rank-one matrices.}}{74}{section*.121}%
+\contentsline {paragraph}{\tocparagraph {}{}{Substituting.}}{74}{section*.122}%
+\contentsline {paragraph}{\tocparagraph {}{}{Integrating.}}{74}{section*.123}%
+\contentsline {paragraph}{\tocparagraph {}{}{The discrete Laplacian compares a vector with its transported neighbors.}}{75}{section*.124}%
+\contentsline {paragraph}{\tocparagraph {}{}{In one variable.}}{76}{section*.126}%
+\contentsline {paragraph}{\tocparagraph {}{}{Symmetry and positivity.}}{76}{section*.127}%
+\contentsline {paragraph}{\tocparagraph {}{}{What remains.}}{77}{section*.128}%
+\contentsline {section}{\tocsection {}{12}{Stage 7, Continued: Shape Functions and Their Gradients on a Triangle in Space}}{77}{section.12}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{77}{section*.129}%
+\contentsline {subsection}{\tocsubsection {}{12.1}{The reference triangle}}{77}{subsection.12.1}%
+\contentsline {subsection}{\tocsubsection {}{12.2}{The map to a face in space}}{78}{subsection.12.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{The hats are the shape functions in other coordinates.}}{78}{section*.131}%
+\contentsline {paragraph}{\tocparagraph {}{}{The chain rule for an affine map.}}{79}{section*.132}%
+\contentsline {paragraph}{\tocparagraph {}{}{Two equations for the gradient.}}{79}{section*.133}%
+\contentsline {paragraph}{\tocparagraph {}{}{Solving them.}}{80}{section*.134}%
+\contentsline {paragraph}{\tocparagraph {}{}{The Gram matrix and its inverse.}}{80}{section*.135}%
+\contentsline {paragraph}{\tocparagraph {}{}{The three gradients written out.}}{80}{section*.136}%
+\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{81}{section*.137}%
+\contentsline {paragraph}{\tocparagraph {}{}{The gradients as a reciprocal frame.}}{82}{section*.138}%
+\contentsline {paragraph}{\tocparagraph {}{}{Face coordinates.}}{82}{section*.139}%
+\contentsline {subsection}{\tocsubsection {}{12.3}{A check: the cotangent formula}}{84}{subsection.12.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{Summing over the faces of an edge.}}{87}{section*.142}%
+\contentsline {section}{\tocsection {}{13}{Stage 7, Completed: The Element Matrices}}{87}{section.13}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{87}{section*.144}%
+\contentsline {subsection}{\tocsubsection {}{13.1}{The element stiffness matrix}}{87}{subsection.13.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{Exactness of the integration.}}{89}{section*.145}%
+\contentsline {subsection}{\tocsubsection {}{13.2}{The element mass matrix and its lumping}}{89}{subsection.13.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{From the face to the reference triangle.}}{90}{section*.146}%
+\contentsline {paragraph}{\tocparagraph {}{}{The six integrals over the reference triangle.}}{90}{section*.147}%
+\contentsline {paragraph}{\tocparagraph {}{}{Lumping.}}{91}{section*.148}%
+\contentsline {paragraph}{\tocparagraph {}{}{What Stage 7 produced.}}{93}{section*.149}%
+\contentsline {section}{\tocsection {}{14}{Stage 8. Assembly}}{93}{section.14}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{93}{section*.150}%
+\contentsline {paragraph}{\tocparagraph {}{}{From local to global indices.}}{93}{section*.151}%
+\contentsline {paragraph}{\tocparagraph {}{}{What $P_f^T\mathrm L^f P_f$ is, entry by entry.}}{94}{section*.152}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why the sum is the global matrix.}}{94}{section*.153}%
+\contentsline {paragraph}{\tocparagraph {}{}{In code.}}{94}{section*.154}%
+\contentsline {paragraph}{\tocparagraph {}{}{Accumulation.}}{96}{section*.156}%
+\contentsline {paragraph}{\tocparagraph {}{}{Structure.}}{97}{section*.157}%
+\contentsline {section}{\tocsection {}{15}{Stage 8, Continued: The Linear System and Its Solution}}{99}{section.15}%
+\contentsline {subsection}{\tocsubsection {}{15.1}{The system the code solves}}{99}{subsection.15.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{The unit square, continued.}}{100}{section*.158}%
+\contentsline {subsection}{\tocsubsection {}{15.2}{The Dirichlet condition}}{100}{subsection.15.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{The source.}}{100}{section*.159}%
+\contentsline {paragraph}{\tocparagraph {}{}{Row replacement.}}{101}{section*.160}%
+\contentsline {paragraph}{\tocparagraph {}{}{The unit square, finished.}}{102}{section*.162}%
+\contentsline {subsection}{\tocsubsection {}{15.3}{The calls in \texttt {main}}}{103}{subsection.15.3}%
+\contentsline {subsection}{\tocsubsection {}{15.4}{From the solution to vectors}}{104}{subsection.15.4}%
+\contentsline {subsection}{\tocsubsection {}{15.5}{What the program computes}}{104}{subsection.15.5}%
+\contentsline {paragraph}{\tocparagraph {}{}{What Stage 8 produced.}}{105}{section*.163}%
+\contentsline {section}{\tocsection {}{16}{Summary: From the Equations to the Code}}{106}{section.16}%
+\contentsline {paragraph}{\tocparagraph {}{}{The recipe once more.}}{107}{section*.167}%
+\contentsline {part}{\tocpart {Part}{II}{The Same Derivation in Geometric Algebra, and What Is Intrinsic}}{110}{part.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{The recipe.}}{111}{section*.168}%
+\contentsline {paragraph}{\tocparagraph {}{}{Curved surfaces.}}{111}{section*.169}%
+\contentsline {section}{\tocsection {}{17}{The Tools: the Geometric Algebra of Space}}{111}{section.17}%
+\contentsline {paragraph}{\tocparagraph {}{}{The product of two vectors.}}{111}{section*.170}%
+\contentsline {paragraph}{\tocparagraph {}{}{The pseudoscalar.}}{112}{section*.171}%
+\contentsline {paragraph}{\tocparagraph {}{}{A vector times a bivector.}}{112}{section*.172}%
+\contentsline {paragraph}{\tocparagraph {}{}{Squares and inverses of bivectors.}}{113}{section*.173}%
+\contentsline {paragraph}{\tocparagraph {}{}{The reverse.}}{113}{section*.174}%
+\contentsline {paragraph}{\tocparagraph {}{}{Rotors.}}{113}{section*.175}%
+\contentsline {paragraph}{\tocparagraph {}{}{The scalar part.}}{113}{section*.176}%
+\contentsline {section}{\tocsection {}{18}{Stage 1: The PDE (Strong Form) in Geometric Algebra}}{113}{section.18}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{113}{section*.177}%
+\contentsline {subsection}{\tocsubsection {}{18.1}{The tangent plane as a bivector}}{114}{subsection.18.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{The tangent bivector.}}{114}{section*.178}%
+\contentsline {paragraph}{\tocparagraph {}{}{The same plane, written with a frame.}}{114}{section*.179}%
+\contentsline {paragraph}{\tocparagraph {}{}{Its square.}}{114}{section*.180}%
+\contentsline {paragraph}{\tocparagraph {}{}{Tangency.}}{114}{section*.181}%
+\contentsline {paragraph}{\tocparagraph {}{}{The projection, step by step.}}{115}{section*.182}%
+\contentsline {paragraph}{\tocparagraph {}{}{A check in coordinates.}}{115}{section*.183}%
+\contentsline {subsection}{\tocsubsection {}{18.2}{The tangent plane is the complex plane}}{116}{subsection.18.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{Right multiplication is a quarter turn.}}{116}{section*.184}%
+\contentsline {paragraph}{\tocparagraph {}{}{Complex numbers of the plane.}}{116}{section*.185}%
+\contentsline {paragraph}{\tocparagraph {}{}{The exponential.}}{116}{section*.186}%
+\contentsline {paragraph}{\tocparagraph {}{}{Spinor coordinates.}}{117}{section*.187}%
+\contentsline {paragraph}{\tocparagraph {}{}{Changing the frame vector.}}{118}{section*.188}%
+\contentsline {paragraph}{\tocparagraph {}{}{The algebra in code.}}{118}{section*.190}%
+\contentsline {subsection}{\tocsubsection {}{18.3}{The vector derivative and the covariant derivative}}{119}{subsection.18.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{119}{section*.191}%
+\contentsline {paragraph}{\tocparagraph {}{}{The directional derivative.}}{120}{section*.192}%
+\contentsline {paragraph}{\tocparagraph {}{}{The vector derivative.}}{120}{section*.193}%
+\contentsline {paragraph}{\tocparagraph {}{}{The Gauss formula.}}{121}{section*.194}%
+\contentsline {paragraph}{\tocparagraph {}{}{The cylinder.}}{121}{section*.195}%
+\contentsline {paragraph}{\tocparagraph {}{}{Metric compatibility.}}{122}{section*.196}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why the covariant derivative is intrinsic.}}{122}{section*.197}%
+\contentsline {subsection}{\tocsubsection {}{18.4}{Spinor coordinates and the connection form}}{122}{subsection.18.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{122}{section*.198}%
+\contentsline {paragraph}{\tocparagraph {}{}{The frame field and its turning.}}{122}{section*.199}%
+\contentsline {paragraph}{\tocparagraph {}{}{The second frame vector.}}{123}{section*.200}%
+\contentsline {paragraph}{\tocparagraph {}{}{The covariant derivative of a field.}}{123}{section*.201}%
+\contentsline {paragraph}{\tocparagraph {}{}{Frame independence.}}{124}{section*.202}%
+\contentsline {paragraph}{\tocparagraph {}{}{Frames with holes.}}{126}{section*.203}%
+\contentsline {paragraph}{\tocparagraph {}{}{In the discrete setting.}}{126}{section*.204}%
+\contentsline {subsection}{\tocsubsection {}{18.5}{The vector heat equation and its backward Euler step}}{126}{subsection.18.5}%
+\contentsline {paragraph}{\tocparagraph {}{}{The connection Laplacian on spinors.}}{126}{section*.206}%
+\contentsline {paragraph}{\tocparagraph {}{}{What $D^*D$ does.}}{127}{section*.207}%
+\contentsline {paragraph}{\tocparagraph {}{}{Lengths, the energy and the heat equation.}}{128}{section*.208}%
+\contentsline {paragraph}{\tocparagraph {}{}{One backward Euler step.}}{128}{section*.209}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we have.}}{129}{section*.211}%
+\contentsline {section}{\tocsection {}{19}{Stage 2: The Function Spaces}}{129}{section.19}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{129}{section*.212}%
+\contentsline {paragraph}{\tocparagraph {}{}{The inner product of two spinors.}}{129}{section*.213}%
+\contentsline {paragraph}{\tocparagraph {}{}{Square-integrable fields.}}{130}{section*.214}%
+\contentsline {paragraph}{\tocparagraph {}{}{The Sobolev space $H^1$.}}{130}{section*.215}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why a Hilbert space.}}{131}{section*.216}%
+\contentsline {paragraph}{\tocparagraph {}{}{The strong form needs more.}}{131}{section*.217}%
+\contentsline {paragraph}{\tocparagraph {}{}{The bilinear form and the linear form.}}{131}{section*.218}%
+\contentsline {paragraph}{\tocparagraph {}{}{What the theorems give.}}{132}{section*.219}%
+\contentsline {paragraph}{\tocparagraph {}{}{A caveat about the source.}}{132}{section*.220}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we have.}}{132}{section*.221}%
+\contentsline {section}{\tocsection {}{20}{Stage 3: The Variational Form}}{133}{section.20}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{133}{section*.222}%
+\contentsline {paragraph}{\tocparagraph {}{}{The energy.}}{133}{section*.223}%
+\contentsline {paragraph}{\tocparagraph {}{}{Its derivative in a direction.}}{133}{section*.224}%
+\contentsline {paragraph}{\tocparagraph {}{}{Stationarity.}}{134}{section*.225}%
+\contentsline {paragraph}{\tocparagraph {}{}{Minimizing $J$ and the PDE.}}{134}{section*.226}%
+\contentsline {section}{\tocsection {}{21}{Stage 4: The Weak Form (Galerkin)}}{134}{section.21}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{134}{section*.227}%
+\contentsline {subsection}{\tocsubsection {}{21.1}{The divergence theorem of geometric calculus}}{135}{subsection.21.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{The fundamental theorem.}}{135}{section*.228}%
+\contentsline {paragraph}{\tocparagraph {}{}{A check in the plane.}}{135}{section*.229}%
+\contentsline {paragraph}{\tocparagraph {}{}{The divergence theorem on a surface.}}{136}{section*.230}%
+\contentsline {subsection}{\tocsubsection {}{21.2}{Green's identity for the covariant derivative of spinors}}{137}{subsection.21.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{The product rule for spinors.}}{137}{section*.231}%
+\contentsline {paragraph}{\tocparagraph {}{}{The field to which we apply the divergence theorem.}}{137}{section*.232}%
+\contentsline {paragraph}{\tocparagraph {}{}{Integrating.}}{138}{section*.233}%
+\contentsline {paragraph}{\tocparagraph {}{}{$D^*D$ is positive, and the heat flow decreases $E$.}}{139}{section*.235}%
+\contentsline {subsection}{\tocsubsection {}{21.3}{The weak form}}{139}{subsection.21.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 1: test the equation.}}{139}{section*.236}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 2: integrate by parts.}}{139}{section*.238}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 3: the boundary term.}}{140}{section*.239}%
+\contentsline {paragraph}{\tocparagraph {}{}{Back to the strong form.}}{140}{section*.240}%
+\contentsline {paragraph}{\tocparagraph {}{}{The source.}}{141}{section*.241}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we have.}}{141}{section*.242}%
+\contentsline {section}{\tocsection {}{22}{Stage 5: The Discretization: the Mesh and the Finite-Dimensional Space}}{141}{section.22}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{141}{section*.243}%
+\contentsline {subsection}{\tocsubsection {}{22.1}{Tangent bivectors of the faces and the vertices}}{141}{subsection.22.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{A face.}}{141}{section*.245}%
+\contentsline {paragraph}{\tocparagraph {}{}{A vertex.}}{142}{section*.247}%
+\contentsline {subsection}{\tocsubsection {}{22.2}{The rotor between two planes}}{143}{subsection.22.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want, and why this rotor.}}{143}{section*.250}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 1: the sandwich by one unit vector is a reflection.}}{143}{section*.252}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 2: a product of two unit vectors is a rotor.}}{144}{section*.253}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 3: the right two vectors, and $m\,a\,m = c$.}}{144}{section*.254}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 4: its formula.}}{145}{section*.255}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 5: checks, factor by factor.}}{145}{section*.256}%
+\contentsline {paragraph}{\tocparagraph {}{}{From a vertex to a face.}}{146}{section*.257}%
+\contentsline {subsection}{\tocsubsection {}{22.3}{Why the smallest rotor: rolling without twisting}}{146}{subsection.22.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{146}{section*.258}%
+\contentsline {paragraph}{\tocparagraph {}{}{The rotor of one small step.}}{147}{section*.259}%
+\contentsline {paragraph}{\tocparagraph {}{}{The rotor equation.}}{147}{section*.260}%
+\contentsline {paragraph}{\tocparagraph {}{}{How a rotated vector changes.}}{147}{section*.261}%
+\contentsline {paragraph}{\tocparagraph {}{}{The rotor follows the normal.}}{148}{section*.262}%
+\contentsline {paragraph}{\tocparagraph {}{}{The carried vector is parallel.}}{149}{section*.263}%
+\contentsline {subsection}{\tocsubsection {}{22.4}{The connection angle}}{149}{subsection.22.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{149}{section*.266}%
+\contentsline {paragraph}{\tocparagraph {}{}{The product of two unit vectors of a plane.}}{149}{section*.267}%
+\contentsline {paragraph}{\tocparagraph {}{}{Transport is multiplication.}}{150}{section*.268}%
+\contentsline {paragraph}{\tocparagraph {}{}{The matrix of the multiplication.}}{151}{section*.269}%
+\contentsline {paragraph}{\tocparagraph {}{}{Transport between two vertices.}}{151}{section*.270}%
+\contentsline {paragraph}{\tocparagraph {}{}{In the code.}}{152}{section*.271}%
+\contentsline {subsection}{\tocsubsection {}{22.5}{Intrinsic and extrinsic geometry of the discrete transport}}{155}{subsection.22.5}%
+\contentsline {paragraph}{\tocparagraph {}{}{What an inhabitant of the surface can measure.}}{155}{section*.272}%
+\contentsline {paragraph}{\tocparagraph {}{}{Across an edge, the transport is intrinsic.}}{155}{section*.273}%
+\contentsline {paragraph}{\tocparagraph {}{}{Through a vertex, it is not.}}{155}{section*.274}%
+\contentsline {paragraph}{\tocparagraph {}{}{Holonomy.}}{156}{section*.275}%
+\contentsline {paragraph}{\tocparagraph {}{}{Rolling sees only the normals.}}{156}{section*.276}%
+\contentsline {paragraph}{\tocparagraph {}{}{Curvature.}}{156}{section*.277}%
+\contentsline {paragraph}{\tocparagraph {}{}{On a mesh.}}{156}{section*.278}%
+\contentsline {subsection}{\tocsubsection {}{22.6}{Spinor hat functions}}{157}{subsection.22.6}%
+\contentsline {paragraph}{\tocparagraph {}{}{The scalar hats.}}{157}{section*.279}%
+\contentsline {paragraph}{\tocparagraph {}{}{The basis.}}{157}{section*.280}%
+\contentsline {paragraph}{\tocparagraph {}{}{The trial field.}}{157}{section*.282}%
+\contentsline {paragraph}{\tocparagraph {}{}{Is the space conforming?}}{158}{section*.283}%
+\contentsline {paragraph}{\tocparagraph {}{}{The covariant derivative of the trial field.}}{158}{section*.284}%
+\contentsline {section}{\tocsection {}{23}{Stage 6: The Discrete Solution and the Test Functions}}{159}{section.23}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{159}{section*.286}%
+\contentsline {paragraph}{\tocparagraph {}{}{The discrete solution and the tests.}}{159}{section*.287}%
+\contentsline {paragraph}{\tocparagraph {}{}{The fields on one face.}}{159}{section*.288}%
+\contentsline {paragraph}{\tocparagraph {}{}{The reverses of the test terms.}}{160}{section*.292}%
+\contentsline {paragraph}{\tocparagraph {}{}{Two abbreviations.}}{160}{section*.293}%
+\contentsline {paragraph}{\tocparagraph {}{}{The mass integrand.}}{160}{section*.294}%
+\contentsline {paragraph}{\tocparagraph {}{}{The stiffness integrand.}}{161}{section*.295}%
+\contentsline {paragraph}{\tocparagraph {}{}{The right side.}}{161}{section*.296}%
+\contentsline {paragraph}{\tocparagraph {}{}{Collecting.}}{161}{section*.297}%
+\contentsline {paragraph}{\tocparagraph {}{}{Two real tests make one complex equation.}}{162}{section*.298}%
+\contentsline {paragraph}{\tocparagraph {}{}{Galerkin orthogonality and the best approximation.}}{162}{section*.299}%
+\contentsline {section}{\tocsection {}{24}{Stage 7: The Element Integrals}}{163}{section.24}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{163}{section*.301}%
+\contentsline {subsection}{\tocsubsection {}{24.1}{The reference triangle, the chain rule and the reciprocal frame}}{163}{subsection.24.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{The map and the chain rule.}}{163}{section*.302}%
+\contentsline {paragraph}{\tocparagraph {}{}{The reciprocal frame.}}{164}{section*.304}%
+\contentsline {paragraph}{\tocparagraph {}{}{The reciprocal frame in geometric algebra.}}{164}{section*.305}%
+\contentsline {paragraph}{\tocparagraph {}{}{One vertex at a time.}}{166}{section*.306}%
+\contentsline {paragraph}{\tocparagraph {}{}{The cotangent formula.}}{167}{section*.307}%
+\contentsline {paragraph}{\tocparagraph {}{}{In the code.}}{168}{section*.308}%
+\contentsline {subsection}{\tocsubsection {}{24.2}{The element matrices}}{170}{subsection.24.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{The area element.}}{170}{section*.309}%
+\contentsline {paragraph}{\tocparagraph {}{}{The stiffness integrals.}}{170}{section*.310}%
+\contentsline {paragraph}{\tocparagraph {}{}{The mass integrals.}}{170}{section*.311}%
+\contentsline {paragraph}{\tocparagraph {}{}{The element matrices.}}{171}{section*.312}%
+\contentsline {section}{\tocsection {}{25}{Stage 8: Assembly and the Hermitian System}}{171}{section.25}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{171}{section*.314}%
+\contentsline {subsection}{\tocsubsection {}{25.1}{Assembly and the system}}{172}{subsection.25.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{Assembly.}}{172}{section*.315}%
+\contentsline {paragraph}{\tocparagraph {}{}{The matrix is Hermitian.}}{172}{section*.317}%
+\contentsline {paragraph}{\tocparagraph {}{}{The matrix is positive semidefinite.}}{172}{section*.318}%
+\contentsline {paragraph}{\tocparagraph {}{}{The system.}}{173}{section*.319}%
+\contentsline {subsection}{\tocsubsection {}{25.2}{The program}}{173}{subsection.25.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{The complex system.}}{173}{section*.320}%
+\contentsline {paragraph}{\tocparagraph {}{}{The real system.}}{175}{section*.321}%
+\contentsline {subsection}{\tocsubsection {}{25.3}{The same system as in Part\nonbreakingspace \ref {part:matrix}}}{176}{subsection.25.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{A complex number is a $2\times 2$ block.}}{176}{section*.322}%
+\contentsline {paragraph}{\tocparagraph {}{}{The complex system written in real numbers.}}{176}{section*.323}%
+\contentsline {paragraph}{\tocparagraph {}{}{The blocks, entry by entry.}}{176}{section*.324}%
+\contentsline {paragraph}{\tocparagraph {}{}{The comparison.}}{177}{section*.327}%
+\contentsline {subsection}{\tocsubsection {}{25.4}{From the spinors back to vectors}}{178}{subsection.25.4}%
+\contentsline {section}{\tocsection {}{26}{Dictionary}}{178}{section.26}%
+\contentsline {part}{\tocpart {Part}{III}{The Intrinsic Method: Everything from Edge Lengths}}{180}{part.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{The same machine, in the same language.}}{181}{section*.329}%
+\contentsline {paragraph}{\tocparagraph {}{}{Rotations of the plane, used everywhere.}}{182}{section*.330}%
+\contentsline {paragraph}{\tocparagraph {}{}{The plan.}}{183}{section*.331}%
+\contentsline {section}{\tocsection {}{27}{What It Means to Be Intrinsic}}{183}{section.27}%
+\contentsline {subsection}{\tocsubsection {}{27.1}{A folded sheet of paper}}{183}{subsection.27.1}%
+\contentsline {subsection}{\tocsubsection {}{27.2}{Intrinsic quantities of a mesh}}{184}{subsection.27.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{In the code.}}{185}{section*.333}%
+\contentsline {section}{\tocsection {}{28}{Stages 1 to 4 in Flat Charts}}{186}{section.28}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{186}{section*.334}%
+\contentsline {subsection}{\tocsubsection {}{28.1}{The idea: compute in flat planes, keep the geometry in the metric and the rotations}}{186}{subsection.28.1}%
+\contentsline {subsection}{\tocsubsection {}{28.2}{The Jacobian of a chart and the metric}}{187}{subsection.28.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{The Jacobian.}}{187}{section*.335}%
+\contentsline {paragraph}{\tocparagraph {}{}{The metric.}}{187}{section*.336}%
+\contentsline {paragraph}{\tocparagraph {}{}{Only the metric is intrinsic.}}{188}{section*.337}%
+\contentsline {paragraph}{\tocparagraph {}{}{What the finite element method needs from the metric.}}{188}{section*.338}%
+\contentsline {subsection}{\tocsubsection {}{28.3}{Frames, coordinates and the connection form}}{190}{subsection.28.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{Coordinates in a chart.}}{190}{section*.339}%
+\contentsline {paragraph}{\tocparagraph {}{}{The connection form.}}{190}{section*.340}%
+\contentsline {paragraph}{\tocparagraph {}{}{The covariant derivative.}}{190}{section*.341}%
+\contentsline {paragraph}{\tocparagraph {}{}{What the two terms mean.}}{192}{section*.342}%
+\contentsline {paragraph}{\tocparagraph {}{}{The connection form comes from the metric.}}{193}{section*.343}%
+\contentsline {paragraph}{\tocparagraph {}{}{Parallel transport in a chart.}}{193}{section*.344}%
+\contentsline {paragraph}{\tocparagraph {}{}{The integral as a sum of small turns.}}{196}{section*.345}%
+\contentsline {paragraph}{\tocparagraph {}{}{The integral does not depend on the speed of the walk.}}{196}{section*.346}%
+\contentsline {paragraph}{\tocparagraph {}{}{Example: the polar chart of the plane}}{196}{section*.347}%
+\contentsline {subsection}{\tocsubsection {}{28.4}{Changes of frame and the invariance of the energy}}{197}{subsection.28.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{Turning the frame.}}{197}{section*.348}%
+\contentsline {paragraph}{\tocparagraph {}{}{Invariance of the energy.}}{198}{section*.349}%
+\contentsline {paragraph}{\tocparagraph {}{}{Changing the coordinates of the chart.}}{199}{section*.350}%
+\contentsline {paragraph}{\tocparagraph {}{}{From one chart to another.}}{199}{section*.351}%
+\contentsline {subsection}{\tocsubsection {}{28.5}{Curvature: the curl of the connection form}}{199}{subsection.28.5}%
+\contentsline {paragraph}{\tocparagraph {}{}{When can a chart be flat?}}{199}{section*.352}%
+\contentsline {paragraph}{\tocparagraph {}{}{What the curl measures.}}{200}{section*.353}%
+\contentsline {paragraph}{\tocparagraph {}{}{The curl is the curvature.}}{201}{section*.354}%
+\contentsline {paragraph}{\tocparagraph {}{}{Holonomy.}}{202}{section*.356}%
+\contentsline {paragraph}{\tocparagraph {}{}{What this means for a mesh.}}{203}{section*.357}%
+\contentsline {subsection}{\tocsubsection {}{28.6}{Stage 1: the PDE (strong form)}}{203}{subsection.28.6}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{203}{section*.358}%
+\contentsline {subsection}{\tocsubsection {}{28.7}{Stage 2: the function spaces}}{205}{subsection.28.7}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{205}{section*.359}%
+\contentsline {paragraph}{\tocparagraph {}{}{Square integrable fields.}}{205}{section*.360}%
+\contentsline {paragraph}{\tocparagraph {}{}{Fields with square integrable covariant derivatives.}}{205}{section*.361}%
+\contentsline {paragraph}{\tocparagraph {}{}{The forms of the problem.}}{205}{section*.362}%
+\contentsline {paragraph}{\tocparagraph {}{}{What the theorems say, and why they apply.}}{206}{section*.363}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why the weak form needs less.}}{207}{section*.364}%
+\contentsline {paragraph}{\tocparagraph {}{}{Conforming spaces.}}{207}{section*.365}%
+\contentsline {paragraph}{\tocparagraph {}{}{The assumptions, plainly.}}{207}{section*.366}%
+\contentsline {subsection}{\tocsubsection {}{28.8}{Stage 3: the variational form}}{208}{subsection.28.8}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{208}{section*.367}%
+\contentsline {paragraph}{\tocparagraph {}{}{The first variation, term by term.}}{208}{section*.369}%
+\contentsline {paragraph}{\tocparagraph {}{}{Minimizing is solving.}}{209}{section*.370}%
+\contentsline {subsection}{\tocsubsection {}{28.9}{Stage 4: the weak form (Galerkin)}}{209}{subsection.28.9}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{209}{section*.371}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we got, and what Stage 5 must supply.}}{213}{section*.373}%
+\contentsline {section}{\tocsection {}{29}{Stage 5, the Faces: Flat Charts Known Only by Their Edge Lengths}}{213}{section.29}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{213}{section*.374}%
+\contentsline {subsection}{\tocsubsection {}{29.1}{The metric of a face is its Gram matrix}}{214}{subsection.29.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{Lengths and angles.}}{214}{section*.375}%
+\contentsline {paragraph}{\tocparagraph {}{}{Entry by entry.}}{214}{section*.376}%
+\contentsline {paragraph}{\tocparagraph {}{}{Rigid motions do not change it.}}{214}{section*.377}%
+\contentsline {paragraph}{\tocparagraph {}{}{The metric from the three lengths.}}{215}{section*.378}%
+\contentsline {subsection}{\tocsubsection {}{29.2}{The area depends only on the Gram matrix}}{215}{subsection.29.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{The area.}}{216}{section*.379}%
+\contentsline {subsection}{\tocsubsection {}{29.3}{A map from the reference triangle into a plane}}{216}{subsection.29.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{216}{section*.380}%
+\contentsline {paragraph}{\tocparagraph {}{}{The condition on $M$.}}{216}{section*.381}%
+\contentsline {paragraph}{\tocparagraph {}{}{The names in differential geometry.}}{217}{section*.382}%
+\contentsline {paragraph}{\tocparagraph {}{}{A square root of the metric.}}{218}{section*.383}%
+\contentsline {paragraph}{\tocparagraph {}{}{Many square roots, one for each frame.}}{218}{section*.384}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why the Cholesky factor.}}{219}{section*.385}%
+\contentsline {paragraph}{\tocparagraph {}{}{The Cholesky algorithm, entry by entry.}}{220}{section*.386}%
+\contentsline {paragraph}{\tocparagraph {}{}{The square root is real.}}{221}{section*.387}%
+\contentsline {paragraph}{\tocparagraph {}{}{The meaning of the entries.}}{221}{section*.388}%
+\contentsline {paragraph}{\tocparagraph {}{}{The face in the plane.}}{221}{section*.389}%
+\contentsline {subsection}{\tocsubsection {}{29.4}{Everything a face needs, from $M$}}{222}{subsection.29.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{The area.}}{222}{section*.391}%
+\contentsline {paragraph}{\tocparagraph {}{}{A check: Heron's formula.}}{223}{section*.392}%
+\contentsline {paragraph}{\tocparagraph {}{}{The gradients.}}{223}{section*.393}%
+\contentsline {paragraph}{\tocparagraph {}{}{The face frame and the directions of the edges.}}{226}{section*.394}%
+\contentsline {paragraph}{\tocparagraph {}{}{The corner angles.}}{226}{section*.396}%
+\contentsline {paragraph}{\tocparagraph {}{}{The connection form of a face vanishes.}}{227}{section*.397}%
+\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{228}{section*.398}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we got.}}{231}{section*.399}%
+\contentsline {section}{\tocsection {}{30}{Stage 5, the Vertices: the Stretched Cone as a Flat Chart}}{231}{section.30}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{231}{section*.400}%
+\contentsline {subsection}{\tocsubsection {}{30.1}{The cone around a vertex}}{231}{subsection.30.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{The angle defect is a curvature.}}{232}{section*.402}%
+\contentsline {paragraph}{\tocparagraph {}{}{The defects add up to $2\pi \chi $.}}{233}{section*.403}%
+\contentsline {subsection}{\tocsubsection {}{30.2}{Why a vertex has no tangent plane}}{234}{subsection.30.2}%
+\contentsline {subsection}{\tocsubsection {}{30.3}{Directions at a vertex as angles}}{235}{subsection.30.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{Half edges.}}{235}{section*.404}%
+\contentsline {paragraph}{\tocparagraph {}{}{Turning around a vertex.}}{236}{section*.405}%
+\contentsline {paragraph}{\tocparagraph {}{}{Which corner lies between two steps.}}{236}{section*.407}%
+\contentsline {paragraph}{\tocparagraph {}{}{Boundary vertices.}}{236}{section*.408}%
+\contentsline {paragraph}{\tocparagraph {}{}{The fan of a vertex in the code.}}{237}{section*.409}%
+\contentsline {subsection}{\tocsubsection {}{30.4}{The stretched cone}}{237}{subsection.30.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{The vertex chart.}}{237}{section*.410}%
+\contentsline {paragraph}{\tocparagraph {}{}{Where the defect went.}}{238}{section*.411}%
+\contentsline {paragraph}{\tocparagraph {}{}{Boundary vertices.}}{238}{section*.412}%
+\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{238}{section*.413}%
+\contentsline {subsection}{\tocsubsection {}{30.5}{What the vertex normal does instead}}{239}{subsection.30.5}%
+\contentsline {paragraph}{\tocparagraph {}{}{How to read the tables of the two examples.}}{239}{section*.414}%
+\contentsline {section}{\tocsection {}{31}{Stage 5, the Corner Rotations: from a Vertex Chart into a Face Chart}}{241}{section.31}%
+\contentsline {subsection}{\tocsubsection {}{31.1}{What the finite element method needs}}{242}{subsection.31.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{One arrow, two frames.}}{242}{section*.416}%
+\contentsline {subsection}{\tocsubsection {}{31.2}{The exact correspondence is not a rotation}}{243}{subsection.31.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{Two pictures of one corner.}}{243}{section*.419}%
+\contentsline {paragraph}{\tocparagraph {}{}{Test directions inside the corner.}}{244}{section*.420}%
+\contentsline {paragraph}{\tocparagraph {}{}{The picture: the stretching opens the corner like a fan.}}{245}{section*.421}%
+\contentsline {paragraph}{\tocparagraph {}{}{The same in a formula.}}{246}{section*.423}%
+\contentsline {subsection}{\tocsubsection {}{31.3}{The best rotation: match the bisectors}}{247}{subsection.31.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{We must choose one rotation.}}{247}{section*.424}%
+\contentsline {paragraph}{\tocparagraph {}{}{Three natural candidates.}}{247}{section*.425}%
+\contentsline {paragraph}{\tocparagraph {}{}{Best on average: adding up the errors.}}{247}{section*.427}%
+\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{251}{section*.430}%
+\contentsline {subsection}{\tocsubsection {}{31.4}{Going around the vertex}}{252}{subsection.31.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{Operation 1: moving an arrow, by parallel transport.}}{252}{section*.431}%
+\contentsline {paragraph}{\tocparagraph {}{}{Operation 2: one vertex arrow, written in every face frame.}}{252}{section*.432}%
+\contentsline {paragraph}{\tocparagraph {}{}{The comparison.}}{253}{section*.433}%
+\contentsline {paragraph}{\tocparagraph {}{}{The data.}}{253}{section*.435}%
+\contentsline {paragraph}{\tocparagraph {}{}{The two routes.}}{254}{section*.436}%
+\contentsline {paragraph}{\tocparagraph {}{}{The extra rotation.}}{254}{section*.437}%
+\contentsline {paragraph}{\tocparagraph {}{}{Once around.}}{255}{section*.438}%
+\contentsline {paragraph}{\tocparagraph {}{}{Where the curvature sits.}}{255}{section*.439}%
+\contentsline {paragraph}{\tocparagraph {}{}{Changes of frame on the mesh.}}{256}{section*.440}%
+\contentsline {subsection}{\tocsubsection {}{31.5}{Stage 5 completed: the finite element space}}{256}{subsection.31.5}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{256}{section*.441}%
+\contentsline {paragraph}{\tocparagraph {}{}{The basis functions.}}{256}{section*.442}%
+\contentsline {paragraph}{\tocparagraph {}{}{Their derivatives.}}{257}{section*.444}%
+\contentsline {paragraph}{\tocparagraph {}{}{Conformity.}}{257}{section*.445}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we got.}}{259}{section*.446}%
+\contentsline {section}{\tocsection {}{32}{Stages 6 to 8: the Discrete Solution, the Element Integrals and the Assembly}}{259}{section.32}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why nothing else changes.}}{259}{section*.447}%
+\contentsline {subsection}{\tocsubsection {}{32.1}{Stage 6: the discrete solution and the test functions}}{259}{subsection.32.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{259}{section*.448}%
+\contentsline {paragraph}{\tocparagraph {}{}{The discrete solution.}}{259}{section*.449}%
+\contentsline {paragraph}{\tocparagraph {}{}{The test functions.}}{259}{section*.450}%
+\contentsline {paragraph}{\tocparagraph {}{}{Substitution.}}{260}{section*.451}%
+\contentsline {paragraph}{\tocparagraph {}{}{Symmetric and positive definite.}}{262}{section*.452}%
+\contentsline {paragraph}{\tocparagraph {}{}{The choice of frames does not matter.}}{262}{section*.453}%
+\contentsline {subsection}{\tocsubsection {}{32.2}{Stage 7: the element integrals}}{262}{subsection.32.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{262}{section*.454}%
+\contentsline {paragraph}{\tocparagraph {}{}{The stiffness.}}{262}{section*.455}%
+\contentsline {paragraph}{\tocparagraph {}{}{The mass.}}{263}{section*.456}%
+\contentsline {paragraph}{\tocparagraph {}{}{The element matrices.}}{264}{section*.457}%
+\contentsline {paragraph}{\tocparagraph {}{}{The element written out.}}{264}{section*.458}%
+\contentsline {paragraph}{\tocparagraph {}{}{The frame of the face cancels.}}{264}{section*.459}%
+\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{264}{section*.460}%
+\contentsline {subsection}{\tocsubsection {}{32.3}{Stage 8: assembly and the linear system}}{266}{subsection.32.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{266}{section*.461}%
+\contentsline {paragraph}{\tocparagraph {}{}{The assembly.}}{266}{section*.462}%
+\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{266}{section*.463}%
+\contentsline {paragraph}{\tocparagraph {}{}{The same reference direction as Part\nonbreakingspace \ref {part:matrix}.}}{267}{section*.464}%
+\contentsline {paragraph}{\tocparagraph {}{}{Drawing the result.}}{267}{section*.465}%
+\contentsline {section}{\tocsection {}{33}{Experiments}}{268}{section.33}%
+\contentsline {subsection}{\tocsubsection {}{33.1}{Where the experiments compare: inside the faces}}{268}{subsection.33.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{The exact vectors.}}{269}{section*.466}%
+\contentsline {paragraph}{\tocparagraph {}{}{The source vector.}}{270}{section*.467}%
+\contentsline {subsection}{\tocsubsection {}{33.2}{Folded sheets: exact bendings}}{270}{subsection.33.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why the Miura-ori is intrinsically flat.}}{270}{section*.468}%
+\contentsline {paragraph}{\tocparagraph {}{}{How to read the table.}}{271}{section*.469}%
+\contentsline {subsection}{\tocsubsection {}{33.3}{The sphere: convergence}}{271}{subsection.33.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{How to read the table.}}{272}{section*.470}%
+\contentsline {subsection}{\tocsubsection {}{33.4}{The cactus: how large is the choice?}}{272}{subsection.33.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{The numbers.}}{273}{section*.471}%
+\contentsline {section}{\tocsection {}{34}{Part III with Complex Numbers}}{273}{section.34}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{273}{section*.473}%
+\contentsline {subsection}{\tocsubsection {}{34.1}{The dictionary}}{274}{subsection.34.1}%
+\contentsline {paragraph}{\tocparagraph {}{}{A column is a complex number.}}{274}{section*.474}%
+\contentsline {paragraph}{\tocparagraph {}{}{The quarter turn is the multiplication by $\mathrm i$.}}{274}{section*.475}%
+\contentsline {paragraph}{\tocparagraph {}{}{A rotation is the multiplication by a unit complex number.}}{274}{section*.476}%
+\contentsline {paragraph}{\tocparagraph {}{}{The transpose is the conjugate.}}{275}{section*.477}%
+\contentsline {paragraph}{\tocparagraph {}{}{The inner product is a real part.}}{275}{section*.478}%
+\contentsline {paragraph}{\tocparagraph {}{}{The continuous problem.}}{275}{section*.479}%
+\contentsline {subsection}{\tocsubsection {}{34.2}{The discrete system}}{275}{subsection.34.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{The element.}}{275}{section*.480}%
+\contentsline {paragraph}{\tocparagraph {}{}{The code.}}{275}{section*.481}%
+\contentsline {paragraph}{\tocparagraph {}{}{A check.}}{276}{section*.482}%
+\contentsline {section}{\tocsection {}{35}{Summary: Two Ways to Give a Vertex a Plane}}{277}{section.35}%
+\contentsline {paragraph}{\tocparagraph {}{}{The recipe, in the intrinsic way.}}{277}{section*.484}%
 \setcounter {tocdepth}{2}
-\contentsline {part}{\tocpart {}{}{Applications}}{275}{part.4}%
-\contentsline {section}{\tocsection {}{36}{The Logarithmic Map: a Decal, a Folded Sheet and an Atlas}}{276}{section.36}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{276}{section*.480}%
-\contentsline {subsection}{\tocsubsection {}{36.1}{The logarithmic map}}{276}{subsection.36.1}%
-\contentsline {subsection}{\tocsubsection {}{36.2}{The key fact: the angle can be read at the far end}}{277}{subsection.36.2}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 1: parallel transport along a geodesic keeps the angle to the geodesic.}}{277}{section*.481}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 2: the direction of the geodesic at $x$ is the gradient of the distance.}}{277}{section*.482}%
-\contentsline {paragraph}{\tocparagraph {}{}{Step 3: the angle as a complex number.}}{277}{section*.483}%
-\contentsline {subsection}{\tocsubsection {}{36.3}{The distance by the heat method: the recipe once more, for scalars}}{278}{subsection.36.3}%
-\contentsline {paragraph}{\tocparagraph {}{}{The idea.}}{278}{section*.484}%
-\contentsline {paragraph}{\tocparagraph {}{}{(a) The heat step, Stages 1 to 4.}}{278}{section*.485}%
-\contentsline {paragraph}{\tocparagraph {}{}{(a) The heat step, Stages 5 to 8.}}{278}{section*.486}%
-\contentsline {paragraph}{\tocparagraph {}{}{(b) The direction.}}{279}{section*.487}%
-\contentsline {paragraph}{\tocparagraph {}{}{(c) The distance, Stages 1 to 4.}}{279}{section*.488}%
-\contentsline {paragraph}{\tocparagraph {}{}{(c) The distance, Stages 5 to 8.}}{279}{section*.489}%
-\contentsline {paragraph}{\tocparagraph {}{}{In the code.}}{280}{section*.490}%
-\contentsline {subsection}{\tocsubsection {}{36.4}{The direction: the vector heat step}}{281}{subsection.36.4}%
-\contentsline {subsection}{\tocsubsection {}{36.5}{The angle at the vertices}}{282}{subsection.36.5}%
-\contentsline {subsection}{\tocsubsection {}{36.6}{A decal on the cactus}}{283}{subsection.36.6}%
-\contentsline {paragraph}{\tocparagraph {}{}{Why a smooth mesh.}}{283}{section*.492}%
-\contentsline {paragraph}{\tocparagraph {}{}{The whole cactus.}}{284}{section*.493}%
-\contentsline {paragraph}{\tocparagraph {}{}{An atlas of charts.}}{285}{section*.495}%
-\contentsline {subsection}{\tocsubsection {}{36.7}{Graph paper on the folded sheet: extrinsic against intrinsic}}{286}{subsection.36.7}%
-\contentsline {subsection}{\tocsubsection {}{36.8}{A picture over a whole surface}}{288}{subsection.36.8}%
-\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{288}{section*.498}%
-\contentsline {paragraph}{\tocparagraph {}{}{One factorization for every source.}}{288}{section*.499}%
-\contentsline {paragraph}{\tocparagraph {}{}{Where to put the sources.}}{289}{section*.500}%
-\contentsline {paragraph}{\tocparagraph {}{}{Pictures that are not cut.}}{289}{section*.501}%
-\contentsline {paragraph}{\tocparagraph {}{}{What remains.}}{290}{section*.504}%
-\contentsline {paragraph}{\tocparagraph {}{}{The folded sheet.}}{290}{section*.505}%
-\contentsline {paragraph}{\tocparagraph {}{}{What the application shows.}}{290}{section*.507}%
-\contentsline {section}{\tocsection {}{}{References}}{292}{section*.508}%
+\contentsline {part}{\tocpart {}{}{Applications}}{279}{part.4}%
+\contentsline {section}{\tocsection {}{36}{The Logarithmic Map: a Decal, a Folded Sheet and an Atlas}}{280}{section.36}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{280}{section*.485}%
+\contentsline {subsection}{\tocsubsection {}{36.1}{The logarithmic map}}{280}{subsection.36.1}%
+\contentsline {subsection}{\tocsubsection {}{36.2}{The key fact: the angle can be read at the far end}}{281}{subsection.36.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 1: parallel transport along a geodesic keeps the angle to the geodesic.}}{281}{section*.486}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 2: the direction of the geodesic at $x$ is the gradient of the distance.}}{281}{section*.487}%
+\contentsline {paragraph}{\tocparagraph {}{}{Step 3: the angle as a complex number.}}{281}{section*.488}%
+\contentsline {subsection}{\tocsubsection {}{36.3}{The distance by the heat method: the recipe once more, for scalars}}{282}{subsection.36.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{The idea.}}{282}{section*.489}%
+\contentsline {paragraph}{\tocparagraph {}{}{(a) The heat step, Stages 1 to 4.}}{282}{section*.490}%
+\contentsline {paragraph}{\tocparagraph {}{}{(a) The heat step, Stages 5 to 8.}}{282}{section*.491}%
+\contentsline {paragraph}{\tocparagraph {}{}{(b) The direction.}}{283}{section*.492}%
+\contentsline {paragraph}{\tocparagraph {}{}{(c) The distance, Stages 1 to 4.}}{283}{section*.493}%
+\contentsline {paragraph}{\tocparagraph {}{}{(c) The distance, Stages 5 to 8.}}{283}{section*.494}%
+\contentsline {paragraph}{\tocparagraph {}{}{In the code.}}{284}{section*.495}%
+\contentsline {subsection}{\tocsubsection {}{36.4}{The direction: the vector heat step}}{285}{subsection.36.4}%
+\contentsline {subsection}{\tocsubsection {}{36.5}{The angle at the vertices}}{286}{subsection.36.5}%
+\contentsline {subsection}{\tocsubsection {}{36.6}{A decal on the cactus}}{287}{subsection.36.6}%
+\contentsline {paragraph}{\tocparagraph {}{}{Why a smooth mesh.}}{287}{section*.497}%
+\contentsline {paragraph}{\tocparagraph {}{}{The whole cactus.}}{288}{section*.498}%
+\contentsline {paragraph}{\tocparagraph {}{}{An atlas of charts.}}{289}{section*.500}%
+\contentsline {subsection}{\tocsubsection {}{36.7}{Graph paper on the folded sheet: extrinsic against intrinsic}}{290}{subsection.36.7}%
+\contentsline {subsection}{\tocsubsection {}{36.8}{A picture over a whole surface}}{292}{subsection.36.8}%
+\contentsline {paragraph}{\tocparagraph {}{}{What we want.}}{292}{section*.503}%
+\contentsline {paragraph}{\tocparagraph {}{}{One factorization for every source.}}{292}{section*.504}%
+\contentsline {paragraph}{\tocparagraph {}{}{Where to put the sources.}}{293}{section*.505}%
+\contentsline {paragraph}{\tocparagraph {}{}{Pictures that are not cut.}}{293}{section*.506}%
+\contentsline {paragraph}{\tocparagraph {}{}{What remains.}}{294}{section*.509}%
+\contentsline {paragraph}{\tocparagraph {}{}{The folded sheet.}}{294}{section*.510}%
+\contentsline {paragraph}{\tocparagraph {}{}{What the application shows.}}{294}{section*.512}%
+\contentsline {section}{\tocsection {}{}{References}}{296}{section*.513}%

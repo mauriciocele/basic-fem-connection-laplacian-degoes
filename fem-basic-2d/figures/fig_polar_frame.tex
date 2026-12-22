@@ -1,0 +1,28 @@
+% Worked example ex:polar_frame: the polar frame e_r, e_phi of the plane turns with the polar angle phi; the constant
+% field e_x does not turn, so its coordinates (cos phi, -sin phi) in the polar frame change from point to point.
+\begin{tikzpicture}[>=Stealth, font=\small, scale=1.5]
+  \draw[gray!60, ->] (-2.3,0) -- (2.6,0) node[right] {$x_1$};
+  \draw[gray!60, ->] (0,-0.6) -- (0,2.4) node[above] {$x_2$};
+  \fill (0,0) circle (1pt) node[below left] {$0$};
+  \draw[gray!40, dashed] (1.7,0) arc (0:150:1.7);
+  % three points, each with its polar frame (blue, green) and the constant field e_x (orange)
+  \foreach \p in {10, 55, 125} {
+    \coordinate (P) at (\p:1.7);
+    \draw[gray!50] (0,0) -- (P);
+    \fill (P) circle (1pt);
+    \draw[blue!60!black, thick, ->] (P) -- ++(\p:0.6);
+    \draw[green!45!black, thick, ->] (P) -- ++(\p+90:0.6);
+    \draw[orange!80!black, very thick, ->] (P) -- ++(0:0.6);
+  }
+  % labels at the middle point
+  \coordinate (P) at (55:1.7);
+  \node[blue!60!black] at ($(P)+(55:0.78)$) {$e_r$};
+  \node[green!45!black] at ($(P)+(145:0.78)$) {$e_\varphi$};
+  \node[orange!80!black, right] at ($(P)+(0:0.6)$) {$U = e_x$};
+  % the polar angle
+  \draw[red!70!black, ->] (0.45,0) arc (0:55:0.45);
+  \node[red!70!black] at (28:0.65) {$\varphi$};
+  % the coordinates of e_x at the middle point: projections on e_r and e_phi
+  \draw[blue!60!black, dashed] ($(P)+(0:0.6)$) -- ($(P)+(55:{0.6*cos(55)})$);
+  \draw[green!45!black, dashed] ($(P)+(0:0.6)$) -- ($(P)+(145:{-0.6*sin(55)})$);
+\end{tikzpicture}

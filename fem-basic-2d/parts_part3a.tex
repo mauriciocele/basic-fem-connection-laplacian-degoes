@@ -320,7 +320,7 @@ D_au = a_1\big(\partial_1u + \theta_1\,\mathcal Ju\big) + a_2\big(\partial_2u + 
 \end{equation*}
 So the two derivatives along the axes, $D_1u$ and $D_2u$, determine the derivative along every direction, as the two partial derivatives of a function determine its directional derivatives. This is why the weak form of Stage 4 needs only $D_1$ and $D_2$.
 
-\emph{Example: a constant field in polar coordinates.} Take the plane with the polar chart $\xi = (r, \varphi)$, $x = (r\cos\varphi, r\sin\varphi)$, and the polar frame $t = e_r = (\cos\varphi, \sin\varphi)$, $b = e_\varphi = (-\sin\varphi, \cos\varphi)$ of Example~\ref{ex:polar_frame}. The frame does not depend on $r$, so $\partial_1t = 0$ and $\theta_1 = 0$; along $\varphi$, $\partial_2t = (-\sin\varphi, \cos\varphi) = e_\varphi$, so $\theta_2 = e_\varphi\cdot e_\varphi = 1$: the frame turns by one radian per radian of $\varphi$. The constant field $U = e_x$ has the coordinates
+\emph{Example: a constant field in polar coordinates} (Figure~\ref{fig:polar_frame}). Take the plane with the polar chart $\xi = (r, \varphi)$, $x = (r\cos\varphi, r\sin\varphi)$, and the polar frame $t = e_r = (\cos\varphi, \sin\varphi)$, $b = e_\varphi = (-\sin\varphi, \cos\varphi)$ of Example~\ref{ex:polar_frame}. The frame does not depend on $r$, so $\partial_1t = 0$ and $\theta_1 = 0$; along $\varphi$, $\partial_2t = (-\sin\varphi, \cos\varphi) = e_\varphi$, so $\theta_2 = e_\varphi\cdot e_\varphi = 1$: the frame turns by one radian per radian of $\varphi$. The constant field $U = e_x$ has the coordinates
 \begin{equation*}
 u = (e_r\cdot e_x,\ e_\varphi\cdot e_x) = (\cos\varphi,\ -\sin\varphi) ,
 \end{equation*}
@@ -427,7 +427,7 @@ The sum is a Riemann sum of $\tau$, and as $N \to \infty$ it tends to the integr
 
 \paragraph{The integral does not depend on the speed of the walk.} With $d\xi_k = \xi_k'(\sigma)\,d\sigma$, the integral is often written $\int_\xi \theta = \int_\xi \big(\theta_1\, d\xi_1 + \theta_2\, d\xi_2\big)$, without the parameter. This is justified: walk the same path at another speed, $\tilde\xi(\tilde s) = \xi(s(\tilde s))$ with $s(\tilde s)$ increasing. By the chain rule $\tilde\xi_k' = \xi_k'\, \frac{ds}{d\tilde s}$, so the integrand gets the factor $\frac{ds}{d\tilde s}$, and the substitution $\sigma = s(\tilde\sigma)$, $d\sigma = \frac{ds}{d\tilde s}\,d\tilde\sigma$, removes it. Only the path matters, not how fast it is walked. Reversing the direction of the walk changes the sign of every $\xi_k'$ and so of the integral: going back undoes the rotation.
 
-\paragraph{Example: the polar chart of the plane.} Go back to the chart of the example \emph{a constant field in polar coordinates} above: the flat plane with $\xi = (r, \psi)$, $x(r, \psi) = (r\cos\psi,\ r\sin\psi,\ 0)$, and the polar frame $t = e_r$, $b = e_\psi$. (We write $\psi$ for the polar angle here, because $\varphi$ now names the turning angle~(\ref{eqn:r3_turn_angle}).) That example found
+\paragraph{Example: the polar chart of the plane} (Figure~\ref{fig:polar_frame}). Go back to the chart of the example \emph{a constant field in polar coordinates} above: the flat plane with $\xi = (r, \psi)$, $x(r, \psi) = (r\cos\psi,\ r\sin\psi,\ 0)$, and the polar frame $t = e_r$, $b = e_\psi$. (We write $\psi$ for the polar angle here, because $\varphi$ now names the turning angle~(\ref{eqn:r3_turn_angle}).) That example found
 \begin{equation*}
 \theta_1 = e_\psi\cdot\partial_r e_r = 0, \qquad \theta_2 = e_\psi\cdot\partial_\psi e_r = e_\psi\cdot e_\psi = 1 .
 \end{equation*}
@@ -601,7 +601,13 @@ Differentiate $t\cdot n = 0$ and $b\cdot n = 0$: $n\cdot\partial_kt = -t\cdot\pa
 \end{align*}
 The last line: $C^TC = (T^T h)^T(T^T h) = h^T TT^T h = h^Th = G$, because $TT^T$ is the projection onto the tangent plane, where the columns of $h$ lie; so $(\det C)^2 = \det G$, and $\det C > 0$ for a chart with the orientation of the frame. The third line uses that $S_Tc_1$, $S_Tc_2$ are the columns of $S_TC$, and $\det(XY) = \det X\det Y$. This is~(\ref{eqn:r3_field_strength}): the curl of the connection form is minus the Gaussian curvature, measured per unit of flat area. The left side is computed from $\theta$, which the metric and the frame determine; so $K$ is intrinsic, which is Gauss's Theorema Egregium.
 
-\emph{Example: the unit sphere.} Take the chart $(\xi_1, \xi_2) = (\vartheta, \varphi)$ of colatitude and longitude, $x = (\sin\vartheta\cos\varphi, \sin\vartheta\sin\varphi, \cos\vartheta)$. Then
+\begin{figure}[t]
+\centering
+\adjustbox{max width=\linewidth}{\input{figures/fig_sphere_chart}}
+\caption{The unit sphere in the chart of colatitude $\vartheta$ and longitude $\varphi$. (a) The point $x(\vartheta, \varphi)$: $\vartheta$ is its angle from the north pole, measured along its meridian (blue), and $\varphi$ is the angle of the meridian from the $x_1$ axis, measured in the plane of the equator. The frame at the point: $t = \partial_\vartheta x$ points south along the meridian, and $b = e_\varphi$ points east along the circle of colatitude $\vartheta$ (green). (b) The cap $\vartheta \le \vartheta_0$ and the frame at points of its boundary circle (orange). Walking east along the circle, the frame turns relative to parallel transport at the rate $\theta(\partial_\varphi) = \cos\vartheta_0$ per radian of longitude; after the full circle the holonomy is the area of the cap, $2\pi(1 - \cos\vartheta_0)$.}
+\label{fig:sphere_chart}
+\end{figure}
+\emph{Example: the unit sphere.} Take the chart $(\xi_1, \xi_2) = (\vartheta, \varphi)$ of colatitude and longitude (Figure~\ref{fig:sphere_chart}), $x = (\sin\vartheta\cos\varphi, \sin\vartheta\sin\varphi, \cos\vartheta)$. Then
 \begin{equation*}
 \partial_1 x = (\cos\vartheta\cos\varphi,\, \cos\vartheta\sin\varphi,\, -\sin\vartheta), \quad \partial_2 x = (-\sin\vartheta\sin\varphi,\, \sin\vartheta\cos\varphi,\, 0) ,
 \end{equation*}
@@ -623,7 +629,7 @@ u_{\text{end}} = R\Big(\int K\, dA\Big)\; u_{\text{start}} .
 \end{equation}
 The vector comes back turned counterclockwise by the total curvature enclosed, as Part~\ref{part:matrix} found (Example~\ref{ex:holonomy}), and now from the metric alone.
 
-\emph{Example: a cap of the unit sphere.} Take $P' = [0, \vartheta_0]\times[0, 2\pi]$ in the chart above. Its boundary, walked counterclockwise, has four sides. The bottom ($\varphi = 0$) and the top ($\varphi = 2\pi$) are the same meridian on the sphere and carry $\theta_1 = 0$, so they give nothing. The right side ($\vartheta = \vartheta_0$, $\varphi$ from $0$ to $2\pi$) is the circle of colatitude $\vartheta_0$ and gives $\int_0^{2\pi}\cos\vartheta_0\, d\varphi = 2\pi\cos\vartheta_0$. The left side ($\vartheta = 0$, $\varphi$ from $2\pi$ to $0$) is the pole itself, where the frame $t = \partial_\vartheta x$ is singular, and gives $\int_{2\pi}^0 \cos 0\, d\varphi = -2\pi$. The right side of~(\ref{eqn:r3_stokes}) is $\int_0^{2\pi}\!\int_0^{\vartheta_0} (-\sin\vartheta)\, d\vartheta\, d\varphi = -2\pi(1 - \cos\vartheta_0)$, and indeed $2\pi\cos\vartheta_0 - 2\pi = -2\pi(1 - \cos\vartheta_0)$. A vector carried once around the circle alone returns, by~(\ref{eqn:r3_transport}), multiplied by
+\emph{Example: a cap of the unit sphere.} Take $P' = [0, \vartheta_0]\times[0, 2\pi]$ in the chart above (Figure~\ref{fig:sphere_chart}, right). Its boundary, walked counterclockwise, has four sides. The bottom ($\varphi = 0$) and the top ($\varphi = 2\pi$) are the same meridian on the sphere and carry $\theta_1 = 0$, so they give nothing. The right side ($\vartheta = \vartheta_0$, $\varphi$ from $0$ to $2\pi$) is the circle of colatitude $\vartheta_0$ and gives $\int_0^{2\pi}\cos\vartheta_0\, d\varphi = 2\pi\cos\vartheta_0$. The left side ($\vartheta = 0$, $\varphi$ from $2\pi$ to $0$) is the pole itself, where the frame $t = \partial_\vartheta x$ is singular, and gives $\int_{2\pi}^0 \cos 0\, d\varphi = -2\pi$. The right side of~(\ref{eqn:r3_stokes}) is $\int_0^{2\pi}\!\int_0^{\vartheta_0} (-\sin\vartheta)\, d\vartheta\, d\varphi = -2\pi(1 - \cos\vartheta_0)$, and indeed $2\pi\cos\vartheta_0 - 2\pi = -2\pi(1 - \cos\vartheta_0)$. A vector carried once around the circle alone returns, by~(\ref{eqn:r3_transport}), multiplied by
 \begin{equation*}
 R(-2\pi\cos\vartheta_0) = R(-2\pi\cos\vartheta_0 + 2\pi) = R\big(2\pi(1 - \cos\vartheta_0)\big) ,
 \end{equation*}

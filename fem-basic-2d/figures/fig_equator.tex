@@ -1,0 +1,18 @@
+% the walk along the equator of the unit sphere with an arrow pointing straight ahead: U = x'(s) is tangent; its
+% derivative in space, D_{x'}U = -x(s), points to the center, along the normal: the sphere curves away under the walker
+\begin{tikzpicture}[>=Stealth, font=\small, scale=1.8]
+  \shade[ball color=blue!8, opacity=0.6] (0,0) circle (1.5);
+  \draw[gray!70] (0,0) circle (1.5);
+  \draw[gray!70!black, thick] (-1.5,0) arc (180:360:1.5 and 0.45);
+  \draw[gray!50, dashed] (1.5,0) arc (0:180:1.5 and 0.45);
+  \fill (0,0) circle (0.9pt) node[above] {center $0$};
+  \node[gray!60!black, anchor=east] at (-1.52,0.05) {equator};
+  % the walker at the front of the equator
+  \coordinate (X) at (0,-0.45);
+  \fill (X) circle (1.3pt);
+  \node[below left] at (X) {$x(s)$};
+  \draw[orange!80!black, very thick, ->] (X) -- ++(0.9,0) node[right, align=left] {$U = x'(s)$\\(straight ahead)};
+  \draw[gray!70!black, thick, ->] (X) -- ++(0,-0.6) node[below] {$n = x(s)$, outward};
+  \draw[red!70!black, very thick, ->] (X) -- (0,-0.05);
+  \node[red!70!black, anchor=east] at (-0.05,-0.22) {$D_{x'}U = -x(s)$};
+\end{tikzpicture}
